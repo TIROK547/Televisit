@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     
     # Local apps
     'users',
-    # 'apps.doctors',      # Add these as you create them
+    'doctors',
     # 'apps.appointments',
     # 'apps.chat',
     # 'apps.payments',
