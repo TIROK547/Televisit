@@ -1,0 +1,84 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual env
+venv/
+env/
+.venv/
+.env/
+
+# IDE
+.vscode/
+.idea/
+
+# Django / Flask stuff
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+staticfiles/
+media/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Cache
+.cache/
+pytest_cache/
+pip-wheel-metadata/
+
+# Environment variables
+*.env
+*.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local tools
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# Dependencies
+/node_modules
+
+# Build output
+/build
+/dist
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Cache
+/.parcel-cache
+/.cache
+.next/
+out/
+
+# Generated files
+coverage/

@@ -17,7 +17,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             'date_of_birth', 'age', 'gender',
             'address_line1', 'address_line2', 'city', 'state', 'country', 'postal_code',
             'latitude', 'longitude',
-            'language_preference', 'timezone',
+            'language_preference', 'time_zone',
             'created_at', 'updated_at'
         ]
         read_only_fields = ['created_at', 'updated_at', 'age', 'full_name']

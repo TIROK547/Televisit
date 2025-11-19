@@ -31,7 +31,7 @@ class RegisterView(APIView):
 
             # Create email verification token
             verification_token = EmailVerificationToken.objects.create(user=user)
-
+            
             # Send verification email (async via Celery)
             send_verification_email.delay(user.id, str(verification_token.token))
 

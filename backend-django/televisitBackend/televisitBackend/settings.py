@@ -32,7 +32,7 @@ INSTALLED_APPS = [
     'channels',
     
     # Local apps
-    'apps.users',
+    'users',
     # 'apps.doctors',      # Add these as you create them
     # 'apps.appointments',
     # 'apps.chat',
@@ -50,7 +50,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'config.urls'
+ROOT_URLCONF = 'televisitBackend.urls'
 
 TEMPLATES = [
     {
@@ -68,8 +68,8 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'config.wsgi.application'
-ASGI_APPLICATION = 'config.asgi.application'
+WSGI_APPLICATION = 'televisitBackend.wsgi.application'
+ASGI_APPLICATION = 'televisitBackend.asgi.application'
 
 # Database
 DATABASES = {

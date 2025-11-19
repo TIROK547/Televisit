@@ -116,7 +116,7 @@ class Profile(models.Model):
 
     # Preferences
     language_preference = models.CharField(max_length=10, default='en', choices=[('en', 'English'), ('fa', 'فارسی')])
-    timezone = models.CharField(max_length=50, default='UTC')
+    time_zone = models.CharField(max_length=50, default='UTC')
 
     # Metadata
     created_at = models.DateTimeField(default=timezone.now)
