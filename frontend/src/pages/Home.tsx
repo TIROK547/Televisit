@@ -19,7 +19,7 @@ const Home: React.FC = () => {
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-600 hover:text-gray-900 transition">Features</a>
               <a href="#how-it-works" className="text-gray-600 hover:text-gray-900 transition">How it Works</a>
-              <a href="#doctors" className="text-gray-600 hover:text-gray-900 transition">Find Doctors</a>
+              <a href="/doctors" className="text-gray-600 hover:text-gray-900 transition">Find Doctors</a>
               <Link to="/login" className="text-gray-600 hover:text-gray-900 transition">Sign In</Link>
               <Link to="/register" className="btn-primary">Get Started</Link>
             </div>

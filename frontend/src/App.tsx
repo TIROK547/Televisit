@@ -4,6 +4,10 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import DoctorsList from './pages/DoctorsList';
+import DoctorDetail from './pages/DoctorDetail';
+import BookingPage from './pages/BookingPage';
+import EmergencyBooking from './pages/EmergencyBooking';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -56,6 +60,28 @@ function App() {
               <PublicRoute>
                 <Register />
               </PublicRoute>
+            }
+          />
+          
+          {/* Doctors - Public */}
+          <Route path="/doctors" element={<DoctorsList />} />
+          <Route path="/doctors/:id" element={<DoctorDetail />} />
+          
+          {/* Booking - Protected */}
+          <Route
+            path="/book/:doctorId"
+            element={
+              <ProtectedRoute>
+                <BookingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/emergency"
+            element={
+              <ProtectedRoute>
+                <EmergencyBooking />
+              </ProtectedRoute>
             }
           />
 
