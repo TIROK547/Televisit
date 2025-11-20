@@ -3,9 +3,9 @@ from django.utils import timezone
 from datetime import timedelta
 import pytz
 from .models import Appointment, EmergencyBooking, AppointmentNote
-from apps.doctors.models import ScheduleSlot
-from apps.doctors.serializers import ScheduleSlotSerializer
-
+from doctors.models import ScheduleSlot
+from doctors.serializers import ScheduleSlotSerializer
+import requests
 
 class AppointmentSerializer(serializers.ModelSerializer):
     """Full appointment serializer"""
@@ -253,28 +253,9 @@ class EmergencyBookingSerializer(serializers.Serializer):
         return emergency_booking
 
     def check_emergency_with_ai(self, symptoms_text):
-        """
-        Call AI emergency detection service
-        TODO: Integrate with FastAPI AI service
-        """
-        # Placeholder - will be replaced with actual AI call
-        import random
-
-        # Simulate AI response
-        emergency_keywords = [
-            'chest pain', 'heart attack', 'stroke', 'bleeding',
-            'unconscious', 'severe', 'can\'t breathe', 'choking'
-        ]
-
-        is_emergency = any(kw in symptoms_text.lower() for kw in emergency_keywords)
-
-        return {
-            'is_emergency': is_emergency,
-            'urgency_score': 5 if is_emergency else random.randint(2, 4),
-            'recommended_action': 'immediate_booking' if is_emergency else 'schedule_soon',
-            'confidence': 0.85,
-            'keywords_detected': [kw for kw in emergency_keywords if kw in symptoms_text.lower()]
-        }
+        url = "http://localhost:8001/predict"
+        res = requests.post(url, json={"symptoms": symptoms_text})
+        return res.json()
 
     def find_nearest_slots(self, patient_timezone='UTC', count=3):
         """Find nearest available slots for emergency booking"""
