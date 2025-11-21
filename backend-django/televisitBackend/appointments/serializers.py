@@ -5,7 +5,7 @@ import pytz
 from .models import Appointment, EmergencyBooking, AppointmentNote
 from doctors.models import ScheduleSlot
 from doctors.serializers import ScheduleSlotSerializer
-import requests
+
 
 class AppointmentSerializer(serializers.ModelSerializer):
     """Full appointment serializer"""
@@ -253,9 +253,44 @@ class EmergencyBookingSerializer(serializers.Serializer):
         return emergency_booking
 
     def check_emergency_with_ai(self, symptoms_text):
-        url = "http://localhost:8001/predict"
-        res = requests.post(url, json={"symptoms": symptoms_text})
-        return res.json()
+        """
+        Call AI emergency detection service (FastAPI)
+        Returns: {is_emergency: bool, accuracy: float}
+        """
+        try:
+            import requests
+
+            # Call FastAPI AI service
+            ai_service_url = 'http://localhost:8001/api/triage/emergency'  # FastAPI URL
+
+            response = requests.post(
+                ai_service_url,
+                json={'text': symptoms_text},
+                timeout=10
+            )
+
+            if response.status_code == 200:
+                ai_result = response.json()
+                return {
+                    'is_emergency': ai_result.get('is_emergency', False),
+                    'accuracy': ai_result.get('accuracy', 0.0),
+                    'urgency_score': 5 if ai_result.get('is_emergency') else 3,
+                }
+            else:
+                # Fallback if AI service fails
+                return {
+                    'is_emergency': False,
+                    'accuracy': 0.0,
+                    'urgency_score': 3,
+                }
+        except Exception as e:
+            # Fallback if AI service is unavailable
+            print(f"AI service error: {e}")
+            return {
+                'is_emergency': False,
+                'accuracy': 0.0,
+                'urgency_score': 3,
+            }
 
     def find_nearest_slots(self, patient_timezone='UTC', count=3):
         """Find nearest available slots for emergency booking"""

@@ -138,10 +138,11 @@ class DoctorProfileAdmin(admin.ModelAdmin):
 
     def rating_display(self, obj):
         stars = '⭐' * int(obj.rating_average)
+        rating = f"{obj.rating_average:.1f}"
         return format_html(
-            '{} <small>({:.1f}/5)</small>',
+            '{} <small>({}/5)</small>',
             stars,
-            obj.rating_average
+            rating
         )
 
     rating_display.short_description = 'Rating'

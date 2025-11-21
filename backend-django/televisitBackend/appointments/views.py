@@ -12,7 +12,7 @@ from .serializers import (
     EmergencyBookingSerializer, EmergencyBookingResponseSerializer,
     CancelAppointmentSerializer, RescheduleAppointmentSerializer
 )
-from apps.users.permissions import IsPatient, IsDoctor, IsOwnerOrAdmin
+from users.permissions import IsPatient, IsDoctor, IsOwnerOrAdmin
 
 
 class CreateAppointmentView(APIView):

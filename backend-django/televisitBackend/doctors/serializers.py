@@ -64,7 +64,7 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = DoctorProfile
         fields = [
-            'id', 'email', 'first_name', 'last_name', 'full_name', 'avatar',
+            'id', 'user_id', 'email', 'first_name', 'last_name', 'full_name', 'avatar',
             'categories', 'category_ids',
             'medical_license_number', 'license_verified',
             'qualifications', 'experience_years', 'bio', 'languages',
@@ -84,6 +84,9 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
 
     def get_full_name(self, obj):
         return obj.user.profile.get_full_name()
+
+    def get_user_id(self, obj):
+        return  obj.user.id
 
     def get_next_available_slot(self, obj):
         """Get the next available appointment slot"""
@@ -125,7 +128,7 @@ class DoctorListSerializer(serializers.ModelSerializer):
     class Meta:
         model = DoctorProfile
         fields = [
-            'id', 'full_name', 'avatar', 'categories',
+            'id', 'user_id', 'full_name', 'avatar', 'categories',
             'experience_years', 'bio',
             'is_available_online', 'is_available_in_person',
             'price_online', 'price_in_person', 'currency',
@@ -136,6 +139,9 @@ class DoctorListSerializer(serializers.ModelSerializer):
 
     def get_full_name(self, obj):
         return f"Dr. {obj.user.profile.get_full_name()}"
+
+    def get_user_id(self, obj):
+        return obj.user.id  # Renamed method
 
 
 class ScheduleSlotSerializer(serializers.ModelSerializer):
