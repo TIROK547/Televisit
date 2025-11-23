@@ -111,10 +111,27 @@ class MyDoctorProfileView(generics.RetrieveUpdateAPIView):
     serializer_class = DoctorProfileSerializer
 
     def get_object(self):
+        # Get or create doctor profile
         profile, created = DoctorProfile.objects.get_or_create(
-            user=self.request.user
+            user=self.request.user,
+            defaults={
+                'is_accepting_patients': False,  # Don't accept patients until profile is complete
+            }
         )
         return profile
+
+    def perform_update(self, serializer):
+        # When updating, if profile is complete, enable accepting patients
+        instance = serializer.save()
+
+        # Check if profile is complete
+        if (instance.categories.exists() and
+                instance.medical_license_number and
+                instance.qualifications and
+                instance.bio and
+                (instance.is_available_online or instance.is_available_in_person)):
+            instance.is_accepting_patients = True
+            instance.save()
 
 
 class DoctorAvailabilityView(APIView):

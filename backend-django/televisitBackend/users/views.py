@@ -29,9 +29,14 @@ class RegisterView(APIView):
         if serializer.is_valid():
             user = serializer.save()
 
+            # Create doctor profile if role is doctor
+            if user.role == 'doctor':
+                from doctors.models import DoctorProfile
+                DoctorProfile.objects.create(user=user)
+
             # Create email verification token
             verification_token = EmailVerificationToken.objects.create(user=user)
-            
+
             # Send verification email (async via Celery)
             send_verification_email.delay(user.id, str(verification_token.token))
 

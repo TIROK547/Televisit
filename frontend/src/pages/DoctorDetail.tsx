@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Star, MapPin, Video, Users, Clock, Calendar,
-  Award, Languages, DollarSign, CheckCircle, MessageCircle
+  Award, Languages, DollarSign, CheckCircle, MessageCircle, CalendarIcon,
+  CloudCog
 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 
 interface DoctorProfile {
   id: string;
+  user_id: string;
   full_name: string;
   email: string;
   avatar: string;
@@ -51,6 +53,7 @@ interface Slot {
 
 const DoctorDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { user_id } = useParams<{ user_id: string }>();
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   
@@ -89,7 +92,7 @@ const DoctorDetail: React.FC = () => {
       endDate.setDate(endDate.getDate() + 14); // Next 2 weeks
       const end = endDate.toISOString().split('T')[0];
 
-      const response = await api.get(`/doctors/${id}/availability/`, {
+      const response = await api.get(`/doctors/${user_id}/availability/`, {
         params: { start_date: today, end_date: end }
       });
       setSlots(response.data);
@@ -108,7 +111,6 @@ const DoctorDetail: React.FC = () => {
     // Navigate to booking page (to be created)
     navigate(`/book/${slotId}`);
   };
-
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -181,7 +183,7 @@ const DoctorDetail: React.FC = () => {
                   <div className="flex items-center justify-end mb-1">
                     <Star className="h-5 w-5 text-yellow-400 fill-current" />
                     <span className="ml-1 text-xl font-bold text-gray-900">
-                      {doctor.rating_average.toFixed(1)}
+                      {Number(doctor.rating_average || 0).toFixed(1)}
                     </span>
                   </div>
                   <p className="text-sm text-gray-600">
@@ -452,10 +454,10 @@ const DoctorDetail: React.FC = () => {
               {/* CTA Buttons */}
               <div className="space-y-3">
                 <button
-                  onClick={() => setSelectedTab('availability')}
+                  onClick={() => navigate(`/book/${doctor.user_id}`)}
                   className="w-full btn-primary flex items-center justify-center gap-2"
                 >
-                  <Calendar className="h-5 w-5" />
+                  <CalendarIcon className="h-5 w-5" />
                   Book Appointment
                 </button>
                 <button className="w-full btn-secondary flex items-center justify-center gap-2">

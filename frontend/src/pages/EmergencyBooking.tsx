@@ -241,33 +241,30 @@ Example: I have severe chest pain that started 30 minutes ago, rated 8/10. The p
                 <h3 className="font-semibold text-gray-900 mb-2">
                   AI Analysis
                 </h3>
-                <p className="text-sm text-gray-700 mb-3">
-                  Recommended Action: <span className="font-medium">
-                    {emergencyBooking.ai_assessment.recommended_action}
-                  </span>
-                </p>
-                <p className="text-sm text-gray-700 mb-3">
-                  Confidence: <span className="font-medium">
-                    {(emergencyBooking.ai_assessment.confidence * 100).toFixed(0)}%
-                  </span>
-                </p>
-                {emergencyBooking.ai_assessment.keywords_detected.length > 0 && (
-                  <div>
-                    <p className="text-sm text-gray-700 mb-2">
-                      Keywords Detected:
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {emergencyBooking.ai_assessment.keywords_detected.map((keyword, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-1 bg-red-100 text-red-800 rounded text-xs"
-                        >
-                          {keyword}
-                        </span>
-                      ))}
-                    </div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Emergency Status:</span>
+                    <span className={`font-bold ${
+                      emergencyBooking.is_emergency ? 'text-red-600' : 'text-yellow-600'
+                    }`}>
+                      {emergencyBooking.is_emergency ? 'EMERGENCY' : 'Non-Emergency'}
+                    </span>
                   </div>
-                )}
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">AI Accuracy:</span>
+                    <span className="font-medium text-gray-900">
+                      {(emergencyBooking.ai_assessment.accuracy * 100).toFixed(1)}%
+                    </span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div 
+                      className={`h-2 rounded-full ${
+                        emergencyBooking.is_emergency ? 'bg-red-600' : 'bg-yellow-500'
+                      }`}
+                      style={{ width: `${emergencyBooking.ai_assessment.accuracy * 100}%` }}
+                    />
+                  </div>
+                </div>
               </div>
 
               {emergencyBooking.is_emergency ? (

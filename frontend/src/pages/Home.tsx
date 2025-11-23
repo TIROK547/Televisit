@@ -1,8 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Heart, Video, Clock, Shield, Star, Users, Calendar, MessageCircle } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 const Home: React.FC = () => {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -19,14 +22,18 @@ const Home: React.FC = () => {
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-600 hover:text-gray-900 transition">Features</a>
               <a href="#how-it-works" className="text-gray-600 hover:text-gray-900 transition">How it Works</a>
-              <a href="/doctors" className="text-gray-600 hover:text-gray-900 transition">Find Doctors</a>
-              <Link to="/login" className="text-gray-600 hover:text-gray-900 transition">Sign In</Link>
-              <Link to="/register" className="btn-primary">Get Started</Link>
+              <Link to="/doctors" className="text-gray-600 hover:text-gray-900 transition">Find Doctors</Link>
+              <Link to="/emergency" className="text-red-600 hover:text-red-700 transition font-medium">Emergency</Link>
+              <Link to="/dashboard" className="btn-primary">Dashboard</Link>
             </div>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden">
-              <Link to="/register" className="btn-primary text-sm">Sign Up</Link>
+              {isAuthenticated ? (
+                <Link to="/dashboard" className="btn-primary text-sm">Dashboard</Link>
+              ) : (
+                <Link to="/register" className="btn-primary text-sm">Sign Up</Link>
+              )}
             </div>
           </div>
         </div>
@@ -46,12 +53,15 @@ const Home: React.FC = () => {
                 Connect with qualified doctors instantly. Get consultations online or book in-person appointments. Your health matters, anytime, anywhere.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <Link to="/register" className="btn-primary text-lg px-8 py-4 shadow-xl hover:shadow-2xl">
+                <Link to="/doctors" className="btn-primary text-lg px-8 py-4 shadow-xl hover:shadow-2xl">
                   Book Appointment
                 </Link>
-                <button className="btn-secondary text-lg px-8 py-4">
-                  Learn More
-                </button>
+                <Link to="/emergency" className="bg-red-600 hover:bg-red-700 text-white font-medium text-lg px-8 py-4 rounded-lg transition-colors shadow-xl inline-flex items-center justify-center">
+                  <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  </svg>
+                  Emergency
+                </Link>
               </div>
 
               {/* Stats */}

@@ -8,6 +8,8 @@ import DoctorsList from './pages/DoctorsList';
 import DoctorDetail from './pages/DoctorDetail';
 import BookingPage from './pages/BookingPage';
 import EmergencyBooking from './pages/EmergencyBooking';
+import ProfilePage from './pages/ProfilePage';
+import DoctorProfileSetup from './pages/DoctorProfileSetup';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -91,6 +93,22 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/profile-setup"
+            element={
+              <ProtectedRoute>
+                <DoctorProfileSetup />
               </ProtectedRoute>
             }
           />

@@ -13,4 +13,4 @@ def predict_emergency(text):
         outputs = model(**inputs)
         probs = torch.softmax(outputs.logits, dim=1)
         pred = torch.argmax(probs, dim=1).item()
-    return {"is_emergency": bool(pred), "confidence": float(probs[0][pred])}
+    return {"is_emergency": bool(pred), "accuracy": float(probs[0][pred])}

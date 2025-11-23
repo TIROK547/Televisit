@@ -13,6 +13,7 @@ interface Category {
 
 interface Doctor {
   id: string;
+  user_id: string;
   full_name: string;
   avatar: string;
   categories: Category[];
@@ -142,7 +143,7 @@ const DoctorsList: React.FC = () => {
                 </label>
                 <select
                   value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  onChange={(e) => setSelectedCategory(e.target.key)}
                   className="input-field"
                 >
                   <option value="">All Specialties</option>
@@ -245,8 +246,8 @@ const DoctorsList: React.FC = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 {doctors.map((doctor) => (
                   <Link
-                    key={doctor.id}
-                    to={`/doctors/${doctor.id}`}
+                    key={doctor.user_id}
+                    to={`/doctors/${doctor.user_id}`}
                     className="card hover:shadow-lg transition-shadow cursor-pointer"
                   >
                     {doctor.is_featured && (
@@ -287,7 +288,7 @@ const DoctorsList: React.FC = () => {
                           <div className="flex items-center">
                             <Star className="h-4 w-4 text-yellow-400 fill-current" />
                             <span className="ml-1 text-sm font-medium text-gray-900">
-                              {doctor.rating_average.toFixed(1)}
+                              {Number(doctor.rating_average || 0).toFixed(1)}
                             </span>
                           </div>
                           <span className="text-sm text-gray-500">
