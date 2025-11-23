@@ -1,0 +1,102 @@
+[
+    {
+        "symptoms": "chest pain, shortness of breath, sweating, arm pain",
+        "field": "Cardiology",
+        "language": "english"
+    },
+    {
+        "symptoms": "درد قفسه سینه، تنگی نفس، تعریق",
+        "field": "Cardiology",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "stomach pain, nausea, vomiting, diarrhea",
+        "field": "Gastroenterology",
+        "language": "english"
+    },
+    {
+        "symptoms": "درد شکم، حالت تهوع، استفراغ",
+        "field": "Gastroenterology",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "severe headache, dizziness, vision problems, numbness",
+        "field": "Neurology",
+        "language": "english"
+    },
+    {
+        "symptoms": "سردرد شدید، سرگیجه، مشکلات بینایی",
+        "field": "Neurology",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "knee pain, joint swelling, difficulty walking",
+        "field": "Orthopedics",
+        "language": "english"
+    },
+    {
+        "symptoms": "درد زانو، تورم مفصل، مشکل در راه رفتن",
+        "field": "Orthopedics",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "skin rash, itching, redness, dry skin",
+        "field": "Dermatology",
+        "language": "english"
+    },
+    {
+        "symptoms": "بثورات پوستی، خارش، قرمزی پوست",
+        "field": "Dermatology",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "blurry vision, eye pain, red eyes, sensitivity to light",
+        "field": "Ophthalmology",
+        "language": "english"
+    },
+    {
+        "symptoms": "تاری دید، درد چشم، قرمزی چشم",
+        "field": "Ophthalmology",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "ear pain, hearing loss, ringing in ears, sore throat",
+        "field": "ENT",
+        "language": "english"
+    },
+    {
+        "symptoms": "درد گوش، کم شنوایی، وزوز گوش، گلودرد",
+        "field": "ENT",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "depression, anxiety, mood swings, sleep problems",
+        "field": "Psychiatry",
+        "language": "english"
+    },
+    {
+        "symptoms": "افسردگی، اضطراب، نوسانات خلقی",
+        "field": "Psychiatry",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "fever, fatigue, body aches, weakness",
+        "field": "Internal Medicine",
+        "language": "english"
+    },
+    {
+        "symptoms": "تب، خستگی، درد بدن، ضعف",
+        "field": "Internal Medicine",
+        "language": "farsi"
+    },
+    {
+        "symptoms": "cough, difficulty breathing, wheezing, chest tightness",
+        "field": "Pulmonology",
+        "language": "english"
+    },
+    {
+        "symptoms": "سرفه، مشکل تنفسی، خس خس سینه",
+        "field": "Pulmonology",
+        "language": "farsi"
+    }
+]
