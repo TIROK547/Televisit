@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import DashboardHeader from '../components/DashboardHeader';
 
 interface Doctor {
   id: string;
@@ -229,8 +230,9 @@ const BookingPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50">
+      <DashboardHeader />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* AI Recommendation Banner */}
         {fromAI && (
           <div className="mb-6 bg-primary-50 border border-primary-200 rounded-lg p-4">

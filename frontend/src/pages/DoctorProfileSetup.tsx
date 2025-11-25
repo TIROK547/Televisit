@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import {
-  ArrowLeft, Save, Stethoscope, Award, DollarSign, MapPin,
+  Save, Stethoscope, Award, DollarSign, MapPin,
   Clock, Video, Users, CheckCircle
 } from 'lucide-react';
 import api from '../services/api';
+import DashboardHeader from '../components/DashboardHeader';
 
 interface Category {
   id: string;
@@ -137,17 +138,11 @@ const DoctorProfileSetup: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50">
+      <DashboardHeader />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="flex items-center text-gray-600 hover:text-gray-900 mb-4"
-          >
-            <ArrowLeft className="h-5 w-5 mr-2" />
-            Back to Dashboard
-          </button>
           <h1 className="text-3xl font-bold text-gray-900">
             {hasProfile ? 'Update Your Professional Profile' : 'Complete Your Doctor Profile'}
           </h1>
