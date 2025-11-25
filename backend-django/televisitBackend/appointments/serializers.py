@@ -18,7 +18,6 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
     # Display fields
     price_display = serializers.DecimalField(
-        source='price_display',
         max_digits=10,
         decimal_places=2,
         read_only=True
