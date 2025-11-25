@@ -23,6 +23,15 @@ class CreateAppointmentView(APIView):
     def post(self, request):
         import logging
         logger = logging.getLogger(__name__)
+
+        print("=" * 80)
+        print("APPOINTMENT BOOKING REQUEST RECEIVED")
+        print(f"User: {request.user}")
+        print(f"Is authenticated: {request.user.is_authenticated}")
+        print(f"User role: {getattr(request.user, 'role', 'N/A')}")
+        print(f"Request data: {request.data}")
+        print("=" * 80)
+
         logger.info(f"Appointment booking request data: {request.data}")
 
         serializer = CreateAppointmentSerializer(
@@ -38,6 +47,7 @@ class CreateAppointmentView(APIView):
                 status=status.HTTP_201_CREATED
             )
 
+        print(f"VALIDATION ERRORS: {serializer.errors}")
         logger.error(f"Appointment booking validation errors: {serializer.errors}")
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
