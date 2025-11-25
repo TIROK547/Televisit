@@ -4,6 +4,7 @@ from transformers import AutoTokenizer, AutoModel
 from typing import Tuple
 import os
 
+
 class TriageClassifier(nn.Module):
     """Neural network for medical triage classification"""
 
@@ -21,6 +22,7 @@ class TriageClassifier(nn.Module):
         pooled_output = self.dropout(pooled_output)
         logits = self.classifier(pooled_output)
         return logits
+
 
 class TriageModel:
     """Wrapper for the triage classification model"""
@@ -53,18 +55,23 @@ class TriageModel:
         """
         self.model.eval()
 
-        # Tokenize input
+        # Tokenize input - explicitly exclude token_type_ids
         inputs = self.tokenizer(
             symptoms,
             return_tensors="pt",
             padding=True,
             truncation=True,
-            max_length=512
-        ).to(self.device)
+            max_length=512,
+            return_token_type_ids=False  # Important: Don't return token_type_ids
+        )
+
+        # Move to device
+        input_ids = inputs['input_ids'].to(self.device)
+        attention_mask = inputs['attention_mask'].to(self.device)
 
         # Get predictions
         with torch.no_grad():
-            logits = self.model(**inputs)
+            logits = self.model(input_ids, attention_mask)
             probabilities = torch.softmax(logits, dim=-1)
             confidence, predicted_class = torch.max(probabilities, dim=-1)
 
