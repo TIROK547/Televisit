@@ -206,12 +206,89 @@ class CreateScheduleSlotsView(APIView):
             # Bulk creation
             serializer = BulkScheduleSlotSerializer(data=request.data)
             if serializer.is_valid():
-                slots = serializer.create_slots(request.user)
-                response_serializer = ScheduleSlotSerializer(slots, many=True)
-                return Response({
-                    'message': f'{len(slots)} slots created successfully',
-                    'slots': response_serializer.data
-                }, status=status.HTTP_201_CREATED)
+                use_async = serializer.validated_data.get('use_async', True)
+
+                if use_async:
+                    # Use Celery for asynchronous creation
+                    from .tasks import create_bulk_schedule_slots
+
+                    task_data = serializer.get_task_data()
+                    task = create_bulk_schedule_slots.delay(
+                        str(request.user.id),
+                        task_data
+                    )
+
+                    return Response({
+                        'message': 'Bulk slot creation started',
+                        'task_id': task.id,
+                        'status': 'processing',
+                        'detail': 'Your slots are being created in the background. This may take a few moments.',
+                    }, status=status.HTTP_202_ACCEPTED)
+                else:
+                    # Synchronous creation (legacy support)
+                    # This is kept for backwards compatibility but not recommended
+                    from datetime import timedelta
+                    from .models import ScheduleSlot
+
+                    slots_created = []
+                    date = serializer.validated_data['date']
+                    start_time = serializer.validated_data['start_time']
+                    end_time = serializer.validated_data['end_time']
+                    slot_duration = serializer.validated_data['slot_duration']
+                    repeat_days = serializer.validated_data.get('repeat_days', 0)
+
+                    # Determine price
+                    if serializer.validated_data['is_online']:
+                        price = request.user.doctor_profile.price_per_visit_online
+                    else:
+                        price = request.user.doctor_profile.price_per_visit_in_person
+
+                    # Generate slots for each day
+                    for day_offset in range(repeat_days + 1):
+                        current_date = date + timedelta(days=day_offset)
+
+                        if current_date < timezone.now().date():
+                            continue
+
+                        current_time = start_time
+                        while True:
+                            slot_start = timezone.make_aware(
+                                timezone.datetime.combine(current_date, current_time)
+                            )
+                            slot_end = slot_start + timedelta(minutes=slot_duration)
+
+                            if slot_end.time() > end_time:
+                                break
+
+                            if slot_start < timezone.now():
+                                current_time = (
+                                    timezone.datetime.combine(current_date, current_time) +
+                                    timedelta(minutes=slot_duration)
+                                ).time()
+                                continue
+
+                            slot = ScheduleSlot.objects.create(
+                                doctor=request.user,
+                                start_datetime=slot_start,
+                                end_datetime=slot_end,
+                                is_online=serializer.validated_data['is_online'],
+                                is_in_person=serializer.validated_data['is_in_person'],
+                                price=price,
+                                status='available'
+                            )
+                            slots_created.append(slot)
+
+                            current_time = (
+                                timezone.datetime.combine(current_date, current_time) +
+                                timedelta(minutes=slot_duration)
+                            ).time()
+
+                    response_serializer = ScheduleSlotSerializer(slots_created, many=True)
+                    return Response({
+                        'message': f'{len(slots_created)} slots created successfully',
+                        'slots': response_serializer.data
+                    }, status=status.HTTP_201_CREATED)
+
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         else:
             # Single slot creation
@@ -334,3 +411,52 @@ def doctor_stats(request):
         'online_available': online_available,
         'categories_count': categories_with_doctors
     })
+
+
+@api_view(['GET'])
+@permission_classes([IsDoctor])
+def check_slot_creation_task(request, task_id):
+    """
+    Check the status of a bulk slot creation task
+
+    Returns task status and results if completed
+    """
+    from celery.result import AsyncResult
+
+    task = AsyncResult(task_id)
+
+    if task.state == 'PENDING':
+        response = {
+            'task_id': task_id,
+            'status': 'pending',
+            'message': 'Task is waiting to be processed'
+        }
+    elif task.state == 'STARTED':
+        response = {
+            'task_id': task_id,
+            'status': 'started',
+            'message': 'Task is currently being processed'
+        }
+    elif task.state == 'SUCCESS':
+        result = task.result
+        response = {
+            'task_id': task_id,
+            'status': 'completed',
+            'message': 'Slots created successfully',
+            'result': result
+        }
+    elif task.state == 'FAILURE':
+        response = {
+            'task_id': task_id,
+            'status': 'failed',
+            'message': 'Task failed',
+            'error': str(task.info)
+        }
+    else:
+        response = {
+            'task_id': task_id,
+            'status': task.state.lower(),
+            'message': f'Task is in {task.state} state'
+        }
+
+    return Response(response)

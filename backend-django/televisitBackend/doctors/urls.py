@@ -4,7 +4,7 @@ from .views import (
     DoctorListView, DoctorDetailView, MyDoctorProfileView,
     DoctorAvailabilityView, CreateScheduleSlotsView, MyScheduleSlotsView,
     UpdateScheduleSlotView, FeaturedDoctorsView, DoctorsByCategoryView,
-    doctor_stats
+    doctor_stats, check_slot_creation_task
 )
 
 app_name = 'doctors'
@@ -27,4 +27,5 @@ urlpatterns = [
     path('schedule/create/', CreateScheduleSlotsView.as_view(), name='create_schedule'),
     path('schedule/my-slots/', MyScheduleSlotsView.as_view(), name='my_schedule_slots'),
     path('schedule/<uuid:pk>/', UpdateScheduleSlotView.as_view(), name='update_schedule_slot'),
+    path('schedule/task/<str:task_id>/', check_slot_creation_task, name='check_slot_task'),
 ]

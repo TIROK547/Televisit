@@ -222,6 +222,10 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
         default=0,
         help_text="Number of days to repeat this schedule"
     )
+    use_async = serializers.BooleanField(
+        default=True,
+        help_text="Use Celery for asynchronous slot creation (recommended for bulk)"
+    )
 
     def validate(self, data):
         """Validate bulk slot creation"""
@@ -247,65 +251,17 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
 
         return data
 
-    def create_slots(self, doctor):
-        """Create multiple slots based on the schedule"""
-        slots_created = []
-        date = self.validated_data['date']
-        start_time = self.validated_data['start_time']
-        end_time = self.validated_data['end_time']
-        slot_duration = self.validated_data['slot_duration']
-        repeat_days = self.validated_data.get('repeat_days', 0)
-
-        # Determine price
-        if self.validated_data['is_online']:
-            price = doctor.doctor_profile.price_per_visit_online
-        else:
-            price = doctor.doctor_profile.price_per_visit_in_person
-
-        # Generate slots for each day
-        for day_offset in range(repeat_days + 1):
-            current_date = date + timedelta(days=day_offset)
-
-            # Skip if date is in the past
-            if current_date < timezone.now().date():
-                continue
-
-            # Create slots for this day
-            current_time = start_time
-            while True:
-                slot_start = timezone.make_aware(
-                    timezone.datetime.combine(current_date, current_time)
-                )
-                slot_end = slot_start + timedelta(minutes=slot_duration)
-
-                # Check if we've exceeded the end time
-                if slot_end.time() > end_time:
-                    break
-
-                # Skip if slot is in the past
-                if slot_start < timezone.now():
-                    current_time = (
-                            timezone.datetime.combine(current_date, current_time) +
-                            timedelta(minutes=slot_duration)
-                    ).time()
-                    continue
-
-                # Create the slot
-                slot = ScheduleSlot.objects.create(
-                    doctor=doctor,
-                    start_datetime=slot_start,
-                    end_datetime=slot_end,
-                    is_online=self.validated_data['is_online'],
-                    is_in_person=self.validated_data['is_in_person'],
-                    price=price,
-                    status='available'
-                )
-                slots_created.append(slot)
-
-                # Move to next slot
-                current_time = (
-                        timezone.datetime.combine(current_date, current_time) +
-                        timedelta(minutes=slot_duration)
-                ).time()
-
-        return slots_created
+    def get_task_data(self):
+        """
+        Prepare validated data for Celery task
+        Converts date/time objects to strings for JSON serialization
+        """
+        return {
+            'date': self.validated_data['date'].strftime('%Y-%m-%d'),
+            'start_time': self.validated_data['start_time'].strftime('%H:%M:%S'),
+            'end_time': self.validated_data['end_time'].strftime('%H:%M:%S'),
+            'slot_duration': self.validated_data['slot_duration'],
+            'is_online': self.validated_data['is_online'],
+            'is_in_person': self.validated_data['is_in_person'],
+            'repeat_days': self.validated_data.get('repeat_days', 0),
+        }
