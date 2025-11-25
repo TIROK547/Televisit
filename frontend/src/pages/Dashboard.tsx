@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import {
-  Heart, LogOut, User, Calendar, MessageCircle, Settings, Bell,
-  Clock, Video, AlertTriangle, CheckCircle, XCircle, Users
+  Heart, LogOut, UserCircle, Calendar, MessageCircle, Settings, Bell,
+  Clock, Video, AlertTriangle, CheckCircle, XCircle, Users, UserSearch
 } from 'lucide-react';
 import api from '../services/api';
 
@@ -163,7 +163,7 @@ const Dashboard: React.FC = () => {
               
               <div className="flex items-center space-x-3">
                 <div className="h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center">
-                  <User className="h-6 w-6 text-primary-600" />
+                  <UserCircle className="h-6 w-6 text-primary-600" />
                 </div>
                 <div className="hidden md:block">
                   <div className="text-sm font-medium text-gray-900">
@@ -447,11 +447,11 @@ const Dashboard: React.FC = () => {
                       <MessageCircle className="h-5 w-5 mr-3" />
                       Message Doctor
                     </button>
-                    <button 
+                    <button
                       onClick={() => navigate('/doctors')}
                       className="w-full btn-secondary text-left flex items-center"
                     >
-                      <User className="h-5 w-5 mr-3" />
+                      <UserSearch className="h-5 w-5 mr-3" />
                       Find Doctors
                     </button>
                     <button 
@@ -464,11 +464,11 @@ const Dashboard: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <button 
+                    <button
                       onClick={() => navigate('/doctor/profile-setup')}
                       className="w-full btn-primary text-left flex items-center"
                     >
-                      <User className="h-5 w-5 mr-3" />
+                      <UserCircle className="h-5 w-5 mr-3" />
                       {doctorProfile?.is_accepting_patients ? 'Edit Profile' : 'Complete Profile'}
                     </button>
                     <button 
