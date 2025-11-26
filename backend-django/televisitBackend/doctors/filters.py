@@ -1,6 +1,7 @@
 import django_filters
 from django.db.models import Q
 from .models import DoctorProfile, Category
+import uuid
 
 
 class DoctorProfileFilter(django_filters.FilterSet):
@@ -54,9 +55,16 @@ class DoctorProfileFilter(django_filters.FilterSet):
 
     def filter_category(self, queryset, name, value):
         """Filter by category UUID or slug"""
-        return queryset.filter(
-            Q(categories__id=value) | Q(categories__slug=value)
-        ).distinct()
+        # Try to parse as UUID first
+        try:
+            uuid.UUID(value)
+            # If it's a valid UUID, filter by ID or slug
+            return queryset.filter(
+                Q(categories__id=value) | Q(categories__slug=value)
+            ).distinct()
+        except (ValueError, AttributeError):
+            # If it's not a valid UUID, only filter by slug
+            return queryset.filter(categories__slug=value).distinct()
 
     def filter_min_price(self, queryset, name, value):
         """Filter by minimum price (convert dollars to cents)"""
