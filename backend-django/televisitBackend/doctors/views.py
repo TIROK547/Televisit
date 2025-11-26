@@ -215,7 +215,7 @@ class CreateScheduleSlotsView(APIView):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         else:
             # Single slot creation
-            serializer = ScheduleSlotSerializer(data=request.data)
+            serializer = ScheduleSlotSerializer(data=request.data, context={'request': request, 'doctor': request.user})
             if serializer.is_valid():
                 serializer.save(doctor=request.user)
                 return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -227,13 +227,22 @@ class MyScheduleSlotsView(generics.ListAPIView):
 
     permission_classes = [IsDoctor]
     serializer_class = ScheduleSlotSerializer
+    pagination_class = None  # Return all slots without pagination
 
     def get_queryset(self):
-        status_filter = self.request.query_params.get('status')
         queryset = ScheduleSlot.objects.filter(doctor=self.request.user)
-
+        
+        # Handle status filter
+        status_filter = self.request.query_params.get('status')
         if status_filter:
             queryset = queryset.filter(status=status_filter)
+        
+        # Handle time filter (upcoming/past)
+        time_filter = self.request.query_params.get('time')
+        if time_filter == 'upcoming':
+            queryset = queryset.filter(start_datetime__gte=timezone.now())
+        elif time_filter == 'past':
+            queryset = queryset.filter(start_datetime__lt=timezone.now())
 
         return queryset.order_by('start_datetime')
 

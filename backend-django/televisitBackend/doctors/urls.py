@@ -24,7 +24,7 @@ urlpatterns = [
     path('doctors/<uuid:pk>/availability/', DoctorAvailabilityView.as_view(), name='doctor_availability'),
 
     # Schedule Slots
-    path('schedule/create/', CreateScheduleSlotsView.as_view(), name='create_schedule'),
-    path('schedule/my-slots/', MyScheduleSlotsView.as_view(), name='my_schedule_slots'),
-    path('schedule/<uuid:pk>/', UpdateScheduleSlotView.as_view(), name='update_schedule_slot'),
+    path('doctors/schedule/create/', CreateScheduleSlotsView.as_view(), name='create_schedule'),
+    path('doctors/schedule/my-slots/', MyScheduleSlotsView.as_view(), name='my_schedule_slots'),
+    path('doctors/schedule/<uuid:pk>/', UpdateScheduleSlotView.as_view(), name='update_schedule_slot'),
 ]

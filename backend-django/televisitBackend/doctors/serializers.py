@@ -29,6 +29,7 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
     """Serializer for doctor profile"""
 
     # User related fields
+    user_id = serializers.SerializerMethodField()
     email = serializers.EmailField(source='user.email', read_only=True)
     first_name = serializers.CharField(source='user.profile.first_name', read_only=True)
     last_name = serializers.CharField(source='user.profile.last_name', read_only=True)
@@ -86,7 +87,7 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
         return obj.user.profile.get_full_name()
 
     def get_user_id(self, obj):
-        return  obj.user.id
+        return str(obj.user.id)
 
     def get_next_available_slot(self, obj):
         """Get the next available appointment slot"""
@@ -109,6 +110,7 @@ class DoctorProfileSerializer(serializers.ModelSerializer):
 class DoctorListSerializer(serializers.ModelSerializer):
     """Lightweight serializer for doctor listing"""
 
+    user_id = serializers.SerializerMethodField()
     full_name = serializers.SerializerMethodField()
     avatar = serializers.URLField(source='user.profile.avatar', read_only=True)
     categories = CategorySerializer(many=True, read_only=True)
@@ -141,12 +143,13 @@ class DoctorListSerializer(serializers.ModelSerializer):
         return f"Dr. {obj.user.profile.get_full_name()}"
 
     def get_user_id(self, obj):
-        return obj.user.id  # Renamed method
+        return str(obj.user.id)
 
 
 class ScheduleSlotSerializer(serializers.ModelSerializer):
     """Serializer for schedule slots"""
 
+    doctor = serializers.PrimaryKeyRelatedField(read_only=True, required=False)
     doctor_name = serializers.SerializerMethodField()
     duration_minutes = serializers.ReadOnlyField()
     price_display = serializers.SerializerMethodField()
@@ -160,7 +163,7 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
             'status', 'price', 'price_display',
             'notes', 'created_at', 'updated_at'
         ]
-        read_only_fields = ['id', 'status', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'doctor', 'status', 'created_at', 'updated_at']
 
     def get_doctor_name(self, obj):
         return obj.doctor.profile.get_full_name()
@@ -195,7 +198,14 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         """Auto-set price from doctor's profile"""
-        doctor = validated_data['doctor']
+        # Get doctor from context (passed in view)
+        doctor = self.context.get('doctor')
+        if not doctor and 'request' in self.context:
+            doctor = self.context['request'].user
+        
+        if not doctor:
+            raise serializers.ValidationError("Doctor is required")
+        
         is_online = validated_data.get('is_online', True)
 
         # Get price from doctor's profile
@@ -203,6 +213,9 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
             validated_data['price'] = doctor.doctor_profile.price_per_visit_online
         else:
             validated_data['price'] = doctor.doctor_profile.price_per_visit_in_person
+        
+        # Set doctor in validated_data for model creation
+        validated_data['doctor'] = doctor
 
         return super().create(validated_data)
 

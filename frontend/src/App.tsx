@@ -10,6 +10,7 @@ import BookingPage from './pages/BookingPage';
 import EmergencyBooking from './pages/EmergencyBooking';
 import ProfilePage from './pages/ProfilePage';
 import DoctorProfileSetup from './pages/DoctorProfileSetup';
+import ScheduleManager from './pages/ScheduleManager';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -109,6 +110,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <DoctorProfileSetup />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/schedule"
+            element={
+              <ProtectedRoute>
+                <ScheduleManager />
               </ProtectedRoute>
             }
           />

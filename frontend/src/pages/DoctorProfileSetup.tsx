@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import {
   Save, Stethoscope, Award, DollarSign, MapPin,
-  Clock, Video, Users, CheckCircle
+  Video, CheckCircle
 } from 'lucide-react';
 import api from '../services/api';
 import DashboardHeader from '../components/DashboardHeader';
+import Footer from '../components/Footer';
 
 interface Category {
   id: string;
@@ -15,7 +16,7 @@ interface Category {
 }
 
 const DoctorProfileSetup: React.FC = () => {
-  const { user, refreshUser } = useAuth();
+  const { refreshUser } = useAuth();
   const navigate = useNavigate();
   
   const [loading, setLoading] = useState(false);
@@ -464,6 +465,7 @@ const DoctorProfileSetup: React.FC = () => {
           )}
         </form>
       </div>
+      <Footer />
     </div>
   );
 };

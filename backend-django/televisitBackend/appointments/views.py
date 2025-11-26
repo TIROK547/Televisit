@@ -299,7 +299,7 @@ class BookEmergencySlotView(APIView):
             )
 
         # Create appointment
-        from apps.doctors.models import ScheduleSlot
+        from doctors.models import ScheduleSlot
         slot = ScheduleSlot.objects.get(id=slot_id)
 
         appointment = Appointment.objects.create(

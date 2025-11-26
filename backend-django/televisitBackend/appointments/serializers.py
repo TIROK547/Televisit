@@ -17,12 +17,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
     doctor_email = serializers.EmailField(source='doctor.email', read_only=True)
 
     # Display fields
-    price_display = serializers.DecimalField(
-        source='price_display',
-        max_digits=10,
-        decimal_places=2,
-        read_only=True
-    )
+    price_display = serializers.ReadOnlyField()
     duration_minutes = serializers.ReadOnlyField()
 
     # Status checks
@@ -170,7 +165,7 @@ class CreateAppointmentSerializer(serializers.Serializer):
             end_datetime = validated_data['end_datetime']
             slot = None
             # Get price from doctor profile
-            from apps.doctors.models import DoctorProfile
+            from doctors.models import DoctorProfile
             doctor_profile = DoctorProfile.objects.get(user_id=doctor_id)
             if validated_data['appointment_type'] == 'online':
                 price = doctor_profile.price_per_visit_online

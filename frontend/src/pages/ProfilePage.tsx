@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { User, Phone, MapPin, Calendar, Save, Camera } from 'lucide-react';
 import api from '../services/api';
 import DashboardHeader from '../components/DashboardHeader';
+import Footer from '../components/Footer';
 
 const ProfilePage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -345,6 +346,7 @@ const ProfilePage: React.FC = () => {
           )}
         </form>
       </div>
+      <Footer />
     </div>
   );
 };
