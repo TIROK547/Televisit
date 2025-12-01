@@ -4,7 +4,9 @@
       "Bash(python manage.py:*)",
       "Bash(npm run build:*)",
       "Bash(python:*)",
-      "Bash(source:*)"
+      "Bash(source:*)",
+      "Bash(npm install:*)",
+      "Bash(redis-cli ping:*)"
     ],
     "deny": [],
     "ask": []

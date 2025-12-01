@@ -1,28 +1,50 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Heart, Menu, X, User, LogIn, UserPlus, Stethoscope } from 'lucide-react';
+import {
+  Heart, User, LogIn, UserPlus, Settings, Bell,
+  AlertCircle, LogOut, ChevronDown, Home, Stethoscope,
+  Calendar, MessageSquare
+} from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 const Header: React.FC = () => {
-  const { isAuthenticated, user } = useAuth();
+  const { t } = useTranslation();
+  const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isActive = (path: string) => location.pathname === path;
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/doctors', label: 'Find Doctors' },
-    { path: '/emergency', label: 'Emergency' },
-  ];
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleLogout = () => {
+    logout();
+    setDropdownOpen(false);
+    navigate('/login');
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Left Section - Logo and Name */}
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link
+            to={isAuthenticated ? "/dashboard" : "/"}
+            className="flex items-center gap-2 group"
+          >
             <div className="p-2 bg-gradient-to-br from-primary-600 to-blue-600 rounded-xl group-hover:shadow-lg transition-all group-hover:scale-105">
               <Heart className="h-6 w-6 text-white" fill="currentColor" />
             </div>
@@ -31,141 +53,188 @@ const Header: React.FC = () => {
             </span>
           </Link>
 
-          {/* Right Section - Navigation and Auth */}
-          <div className="hidden md:flex items-center gap-1">
-            {/* Navigation Links */}
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-2 rounded-xl font-semibold transition-all ${
-                  isActive(link.path)
-                    ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
-                    : 'text-gray-700 hover:bg-gray-100'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            {/* Auth Buttons */}
-            <div className="flex items-center gap-3 ml-2">
-              {isAuthenticated ? (
-                <>
-                  <button
-                    onClick={() => navigate('/dashboard')}
-                    className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
-                  >
-                    <User className="h-5 w-5" />
-                    <span>Dashboard</span>
-                  </button>
-                  <div className="px-3 py-1.5 bg-gradient-to-r from-primary-50 to-blue-50 border border-primary-200 rounded-lg">
-                    <span className="text-sm font-semibold text-primary-900">
-                      {user?.profile?.first_name || user?.email}
-                    </span>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => navigate('/login')}
-                    className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
-                  >
-                    <LogIn className="h-5 w-5" />
-                    <span>Login</span>
-                  </button>
-                  <button
-                    onClick={() => navigate('/register')}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105"
-                  >
-                    <UserPlus className="h-5 w-5" />
-                    <span>Sign Up</span>
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-all"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
-            <nav className="flex flex-col gap-2">
-              {navLinks.map((link) => (
+          {/* Right Section - Navigation and User Menu */}
+          <div className="flex items-center gap-3">
+            {/* Navigation Links (Desktop) */}
+            {isAuthenticated ? (
+              <nav className="hidden md:flex items-center gap-2">
                 <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-xl font-semibold transition-all ${
-                    isActive(link.path)
+                  to="/"
+                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                >
+                  <Home className="h-4 w-4" />
+                  <span>{t('common.home')}</span>
+                </Link>
+                <Link
+                  to="/doctors"
+                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                >
+                  <Stethoscope className="h-4 w-4" />
+                  <span>{t('navigation.doctors')}</span>
+                </Link>
+                <Link
+                  to="/dashboard"
+                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>{t('common.dashboard')}</span>
+                </Link>
+                <Link
+                  to="/chat"
+                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  <span>{t('common.messages') || 'Messages'}</span>
+                </Link>
+              </nav>
+            ) : (
+              <nav className="hidden md:flex items-center gap-1">
+                <Link
+                  to="/"
+                  className={`px-4 py-2 rounded-xl font-semibold transition-all ${
+                    isActive('/')
                       ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
                       : 'text-gray-700 hover:bg-gray-100'
                   }`}
                 >
-                  {link.label}
+                  {t('navigation.home')}
                 </Link>
-              ))}
+                <Link
+                  to="/doctors"
+                  className={`px-4 py-2 rounded-xl font-semibold transition-all ${
+                    isActive('/doctors')
+                      ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
+                      : 'text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  {t('navigation.doctors')}
+                </Link>
+              </nav>
+            )}
 
-              <div className="border-t border-gray-200 pt-3 mt-2 space-y-2">
-                {isAuthenticated ? (
-                  <>
-                    <button
-                      onClick={() => {
-                        navigate('/dashboard');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="w-full flex items-center gap-2 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
-                    >
-                      <User className="h-5 w-5" />
-                      <span>Dashboard</span>
-                    </button>
-                    <div className="px-4 py-2 bg-gradient-to-r from-primary-50 to-blue-50 border border-primary-200 rounded-lg text-center">
-                      <span className="text-sm font-semibold text-primary-900">
-                        {user?.profile?.first_name || user?.email}
-                      </span>
+            {/* Auth or User Menu */}
+            {isAuthenticated ? (
+              <div className="relative" ref={dropdownRef}>
+                {/* User Profile Button */}
+                <button
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-xl transition-all"
+                >
+                  <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-primary-600 to-blue-600 flex items-center justify-center shadow-md">
+                    <User className="h-5 w-5 text-white" />
+                  </div>
+                  <div className="hidden md:block text-left">
+                    <div className="text-sm font-bold text-gray-900">
+                      {user?.profile?.first_name && user?.profile?.last_name
+                        ? `${user.profile.first_name} ${user.profile.last_name}`
+                        : user?.email}
                     </div>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => {
-                        navigate('/login');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="w-full flex items-center gap-2 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                    <div className="text-xs font-semibold text-primary-600 capitalize">{user?.role}</div>
+                  </div>
+                  <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {/* Dropdown Menu */}
+                {dropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-slideDown">
+                    <Link
+                      to="/profile"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
-                      <LogIn className="h-5 w-5" />
-                      <span>Login</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        navigate('/register');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-semibold"
+                      <User className="h-5 w-5 text-gray-500" />
+                      <span>{t('navigation.myProfile')}</span>
+                    </Link>
+
+                    <Link
+                      to="/chat"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
-                      <UserPlus className="h-5 w-5" />
-                      <span>Sign Up</span>
+                      <MessageSquare className="h-5 w-5 text-gray-500" />
+                      <span>{t('common.messages') || 'Messages'}</span>
+                    </Link>
+
+                    <Link
+                      to="/settings"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
+                    >
+                      <Settings className="h-5 w-5 text-gray-500" />
+                      <span>{t('common.settings')}</span>
+                    </Link>
+
+                    <Link
+                      to="/notifications"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
+                    >
+                      <Bell className="h-5 w-5 text-gray-500" />
+                      <div className="flex-1 flex items-center justify-between">
+                        <span>{t('navigation.notifications')}</span>
+                        <span className="h-2 w-2 bg-red-500 rounded-full"></span>
+                      </div>
+                    </Link>
+
+                    <Link
+                      to="/emergency"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
+                    >
+                      <AlertCircle className="h-5 w-5 text-red-500" />
+                      <span>{t('navigation.emergency')}</span>
+                    </Link>
+
+                    <div className="border-t border-gray-200 my-2"></div>
+
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 transition-all"
+                    >
+                      <LogOut className="h-5 w-5" />
+                      <span>{t('common.logout')}</span>
                     </button>
-                  </>
+                  </div>
                 )}
               </div>
-            </nav>
+            ) : (
+              <>
+                <button
+                  onClick={() => navigate('/login')}
+                  className="hidden md:flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
+                >
+                  <LogIn className="h-5 w-5" />
+                  <span>{t('common.login')}</span>
+                </button>
+                <button
+                  onClick={() => navigate('/register')}
+                  className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105"
+                >
+                  <UserPlus className="h-5 w-5" />
+                  <span className="hidden md:inline">{t('common.register')}</span>
+                  <span className="md:hidden">{t('auth.signUp')}</span>
+                </button>
+              </>
+            )}
           </div>
-        )}
+        </div>
       </div>
+
+      <style>{`
+        @keyframes slideDown {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-slideDown {
+          animation: slideDown 0.2s ease-out;
+        }
+      `}</style>
     </header>
   );
 };

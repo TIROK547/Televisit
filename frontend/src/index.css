@@ -6,9 +6,37 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-gray-50 text-gray-900;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* RTL text direction for Farsi while keeping layout LTR */
+  html.lang-fa p,
+  html.lang-fa h1,
+  html.lang-fa h2,
+  html.lang-fa h3,
+  html.lang-fa h4,
+  html.lang-fa h5,
+  html.lang-fa h6,
+  html.lang-fa span,
+  html.lang-fa label,
+  html.lang-fa button,
+  html.lang-fa a,
+  html.lang-fa li,
+  html.lang-fa td,
+  html.lang-fa th,
+  html.lang-fa div:not(.flex):not(.grid):not(.absolute):not(.relative):not(.fixed) {
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Keep input fields LTR for better UX */
+  html.lang-fa input,
+  html.lang-fa textarea {
+    direction: ltr;
+    text-align: left;
   }
 }
 

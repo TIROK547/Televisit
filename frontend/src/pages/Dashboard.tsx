@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Heart, Calendar, MessageCircle, Settings,
   Clock, Video, AlertTriangle, CheckCircle, XCircle, Users,
@@ -8,7 +9,7 @@ import {
   ChevronRight, Star, Award, Phone, Mail
 } from 'lucide-react';
 import api from '../services/api';
-import DashboardHeader from '../components/DashboardHeader';
+import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 interface Appointment {
@@ -50,6 +51,7 @@ interface DoctorProfile {
 }
 
 const Dashboard: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -115,7 +117,7 @@ const Dashboard: React.FC = () => {
   const handleCancelAppointment = async (appointmentId: string, e: React.MouseEvent) => {
     e.stopPropagation();
 
-    if (!confirm('Are you sure you want to cancel this appointment?')) {
+    if (!confirm(t('dashboard.confirmCancelAppointment'))) {
       return;
     }
 
@@ -127,10 +129,10 @@ const Dashboard: React.FC = () => {
       await fetchAppointments();
       await fetchStats();
 
-      alert('Appointment cancelled successfully');
+      alert(t('dashboard.appointmentCancelledSuccess'));
     } catch (error: any) {
       console.error('Error cancelling appointment:', error);
-      alert(error.response?.data?.detail || 'Failed to cancel appointment');
+      alert(error.response?.data?.detail || t('dashboard.appointmentCancelledError'));
     }
   };
 
@@ -143,10 +145,10 @@ const Dashboard: React.FC = () => {
       await fetchAppointments();
       await fetchStats();
 
-      alert('Appointment confirmed successfully');
+      alert(t('dashboard.appointmentConfirmedSuccess'));
     } catch (error: any) {
       console.error('Error confirming appointment:', error);
-      alert(error.response?.data?.detail || 'Failed to confirm appointment');
+      alert(error.response?.data?.detail || t('dashboard.appointmentConfirmedError'));
     }
   };
 
@@ -214,7 +216,7 @@ const Dashboard: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <DashboardHeader />
+        <Header />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-primary-600 mx-auto mb-4"></div>
@@ -227,7 +229,7 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
-      <DashboardHeader />
+      <Header />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Error Message */}

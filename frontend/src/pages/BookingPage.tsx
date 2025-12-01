@@ -5,7 +5,7 @@ import {
   ChevronLeft, ChevronRight, Sparkles, CheckCircle, FileText, Stethoscope
 } from 'lucide-react';
 import api from '../services/api';
-import DashboardHeader from '../components/DashboardHeader';
+import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 interface Doctor {
@@ -243,7 +243,7 @@ const BookingPage: React.FC = () => {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
       </div>
 
-      <DashboardHeader />
+      <Header />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* AI Recommendation Banner */}

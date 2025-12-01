@@ -6,7 +6,7 @@ import {
   Video, CheckCircle
 } from 'lucide-react';
 import api from '../services/api';
-import DashboardHeader from '../components/DashboardHeader';
+import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 interface Category {
@@ -140,7 +140,7 @@ const DoctorProfileSetup: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <DashboardHeader />
+      <Header />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">

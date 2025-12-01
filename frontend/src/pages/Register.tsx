@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import {
   Mail, Lock, Eye, EyeOff, Heart, User, Phone,
   UserCircle, Stethoscope, ArrowRight, AlertCircle,
@@ -10,6 +11,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const Register: React.FC = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -46,16 +48,16 @@ const Register: React.FC = () => {
     // Client-side validation
     const newErrors: any = {};
     if (formData.password !== formData.password_confirm) {
-      newErrors.password_confirm = ['Passwords do not match'];
+      newErrors.password_confirm = [t('auth.passwordsDontMatch')];
     }
     if (formData.password.length < 8) {
-      newErrors.password = ['Password must be at least 8 characters'];
+      newErrors.password = [t('auth.passwordTooShort')];
     }
     if (!formData.first_name) {
-      newErrors.first_name = ['First name is required'];
+      newErrors.first_name = [t('auth.firstNameRequired')];
     }
     if (!formData.last_name) {
-      newErrors.last_name = ['Last name is required'];
+      newErrors.last_name = [t('auth.lastNameRequired')];
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -102,10 +104,10 @@ const Register: React.FC = () => {
           </Link>
 
           <h2 className="mt-8 text-4xl font-extrabold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-            Join TeleVisit24 ✨
+            {t('auth.joinTitle')} ✨
           </h2>
           <p className="mt-3 text-lg text-gray-600">
-            Create your account and start your healthcare journey today
+            {t('auth.signUpTitle')}
           </p>
         </div>
 
@@ -133,7 +135,7 @@ const Register: React.FC = () => {
             {/* Role Selection */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-3">
-                I want to register as
+                {t('auth.registerAs')}
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <button
@@ -157,9 +159,9 @@ const Register: React.FC = () => {
                   <span className={`font-semibold ${
                     formData.role === 'patient' ? 'text-primary-700' : 'text-gray-700'
                   }`}>
-                    Patient
+                    {t('auth.patient')}
                   </span>
-                  <span className="text-xs text-gray-500 mt-1">Book appointments</span>
+                  <span className="text-xs text-gray-500 mt-1">{t('auth.patientDesc')}</span>
                   {formData.role === 'patient' && (
                     <div className="absolute top-3 right-3">
                       <CheckCircle className="h-5 w-5 text-primary-600" />
@@ -188,9 +190,9 @@ const Register: React.FC = () => {
                   <span className={`font-semibold ${
                     formData.role === 'doctor' ? 'text-purple-700' : 'text-gray-700'
                   }`}>
-                    Doctor
+                    {t('auth.doctor')}
                   </span>
-                  <span className="text-xs text-gray-500 mt-1">Provide care</span>
+                  <span className="text-xs text-gray-500 mt-1">{t('auth.doctorDesc')}</span>
                   {formData.role === 'doctor' && (
                     <div className="absolute top-3 right-3">
                       <CheckCircle className="h-5 w-5 text-purple-600" />
@@ -204,7 +206,7 @@ const Register: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="first_name" className="block text-sm font-semibold text-gray-700 mb-2">
-                  First Name
+                  {t('common.firstName')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -230,7 +232,7 @@ const Register: React.FC = () => {
 
               <div>
                 <label htmlFor="last_name" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Last Name
+                  {t('common.lastName')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -258,7 +260,7 @@ const Register: React.FC = () => {
             {/* Email Field */}
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                Email Address
+                {t('common.email')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -286,7 +288,7 @@ const Register: React.FC = () => {
             {/* Phone Field */}
             <div>
               <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-                Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
+                {t('common.phone')} <span className="text-gray-400 font-normal">({t('common.optional')})</span>
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -308,7 +310,7 @@ const Register: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Password
+                  {t('common.password')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -342,7 +344,7 @@ const Register: React.FC = () => {
 
               <div>
                 <label htmlFor="password_confirm" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Confirm Password
+                  {t('common.confirmPassword')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -388,13 +390,13 @@ const Register: React.FC = () => {
               </div>
               <div className="ml-3 text-sm">
                 <label htmlFor="terms" className="text-gray-700 cursor-pointer select-none">
-                  I agree to the{' '}
+                  {t('auth.agreeToThe')}{' '}
                   <a href="#" className="font-medium text-primary-600 hover:text-primary-700">
-                    Terms of Service
+                    {t('auth.termsOfService')}
                   </a>{' '}
-                  and{' '}
+                  {t('auth.and')}{' '}
                   <a href="#" className="font-medium text-primary-600 hover:text-primary-700">
-                    Privacy Policy
+                    {t('auth.privacyPolicy')}
                   </a>
                 </label>
               </div>
@@ -412,12 +414,12 @@ const Register: React.FC = () => {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
-                  Creating your account...
+                  {t('auth.creatingAccount')}
                 </>
               ) : (
                 <>
                   <Shield className="mr-2 h-5 w-5" />
-                  Create Account
+                  {t('auth.createAccount')}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </>
               )}
@@ -431,7 +433,7 @@ const Register: React.FC = () => {
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500 font-medium">Or sign up with</span>
+                <span className="px-4 bg-white text-gray-500 font-medium">{t('auth.orSignUpWith')}</span>
               </div>
             </div>
 
@@ -459,12 +461,12 @@ const Register: React.FC = () => {
         {/* Login Link */}
         <div className="text-center">
           <p className="text-sm text-gray-600">
-            Already have an account?{' '}
+            {t('auth.alreadyHaveAccount')}{' '}
             <Link
               to="/login"
               className="font-semibold text-primary-600 hover:text-primary-700 transition inline-flex items-center group"
             >
-              Sign in
+              {t('auth.signIn')}
               <Sparkles className="ml-1 h-4 w-4 group-hover:rotate-12 transition-transform" />
             </Link>
           </p>
@@ -479,7 +481,7 @@ const Register: React.FC = () => {
             <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to home
+            {t('common.back')} {t('common.home').toLowerCase()}
           </Link>
         </div>
       </div>

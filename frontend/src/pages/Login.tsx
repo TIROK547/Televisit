@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import {
   Mail, Lock, Eye, EyeOff, Heart,
   ArrowRight, AlertCircle, Sparkles
@@ -9,6 +10,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const Login: React.FC = () => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -55,10 +57,10 @@ const Login: React.FC = () => {
           </Link>
 
           <h2 className="mt-8 text-4xl font-extrabold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-            Welcome Back! 👋
+            {t('auth.welcomeBack')} 👋
           </h2>
           <p className="mt-3 text-lg text-gray-600">
-            Sign in to continue your healthcare journey
+            {t('auth.signInTitle')}
           </p>
         </div>
 
@@ -85,7 +87,7 @@ const Login: React.FC = () => {
             {/* Email Field */}
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                Email Address
+                {t('common.email')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -108,7 +110,7 @@ const Login: React.FC = () => {
             {/* Password Field */}
             <div>
               <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
-                Password
+                {t('common.password')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -151,7 +153,7 @@ const Login: React.FC = () => {
                   className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded cursor-pointer"
                 />
                 <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700 cursor-pointer select-none">
-                  Remember me
+                  {t('auth.rememberMe')}
                 </label>
               </div>
 
@@ -160,7 +162,7 @@ const Login: React.FC = () => {
                   to="/forgot-password"
                   className="font-medium text-primary-600 hover:text-primary-700 transition"
                 >
-                  Forgot password?
+                  {t('auth.forgotPassword')}
                 </Link>
               </div>
             </div>
@@ -177,11 +179,10 @@ const Login: React.FC = () => {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
-                  Signing in...
                 </>
               ) : (
                 <>
-                  Sign In
+                  {t('auth.signIn')}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </>
               )}
@@ -195,7 +196,7 @@ const Login: React.FC = () => {
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500 font-medium">Or continue with</span>
+                <span className="px-4 bg-white text-gray-500 font-medium">{t('auth.orContinueWith')}</span>
               </div>
             </div>
 
@@ -223,12 +224,12 @@ const Login: React.FC = () => {
         {/* Sign Up Link */}
         <div className="text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{' '}
+            {t('auth.dontHaveAccount')}{' '}
             <Link
               to="/register"
               className="font-semibold text-primary-600 hover:text-primary-700 transition inline-flex items-center group"
             >
-              Create account
+              {t('auth.signUp')}
               <Sparkles className="ml-1 h-4 w-4 group-hover:rotate-12 transition-transform" />
             </Link>
           </p>
@@ -243,7 +244,7 @@ const Login: React.FC = () => {
             <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to home
+            {t('common.back')} {t('common.home').toLowerCase()}
           </Link>
         </div>
       </div>

@@ -35,7 +35,7 @@ INSTALLED_APPS = [
     'users',
     'doctors',
     'appointments',
-    # 'apps.chat',
+    'chat',
     # 'apps.payments',
 ]
 

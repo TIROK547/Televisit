@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LanguageProvider } from './components/LanguageProvider';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -11,6 +12,8 @@ import EmergencyBooking from './pages/EmergencyBooking';
 import ProfilePage from './pages/ProfilePage';
 import DoctorProfileSetup from './pages/DoctorProfileSetup';
 import ScheduleManager from './pages/ScheduleManager';
+import Settings from './pages/Settings';
+import Chat from './pages/Chat';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -44,9 +47,10 @@ const PublicRoute = ({ children }: { children: React.ReactNode }) => {
 
 function App() {
   return (
-    <Router>
-      <AuthProvider>
-        <Routes>
+    <LanguageProvider>
+      <Router>
+        <AuthProvider>
+          <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route
@@ -121,12 +125,29 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/chat"
+            element={
+              <ProtectedRoute>
+                <Chat />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Catch all - redirect to home */}
           <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </AuthProvider>
-    </Router>
+          </Routes>
+        </AuthProvider>
+      </Router>
+    </LanguageProvider>
   );
 }
 
