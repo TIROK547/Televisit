@@ -19,7 +19,7 @@ interface UseChatWebSocketOptions {
   onClose?: () => void;
 }
 
-const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL || 'ws://localhost:8000';
+const WS_BASE_URL = process.env.NEXT_PUBLIC_WS_BASE_URL || 'ws://localhost:8000';
 
 export const useChatWebSocket = ({
   conversationId,

@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'next/navigation';
 import {
   MessageSquare, Send, Paperclip, Smile, MoreVertical, ArrowLeft,
   Lock, Clock, CheckCircle, AlertCircle, XCircle
@@ -13,8 +15,8 @@ import { useTranslation } from 'react-i18next';
 const Chat: React.FC = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const [searchParams] = useSearchParams();
-  const conversationIdParam = searchParams.get('conversation');
+  const searchParams = useSearchParams();
+  const conversationIdParam = searchParams?.get('conversation');
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
@@ -122,7 +124,7 @@ const Chat: React.FC = () => {
       setIsLoading(true);
       const data = await chatAPI.getConversations();
       // Handle both array and paginated response formats
-      const conversationsList = Array.isArray(data) ? data : (data.results || []);
+      const conversationsList = Array.isArray(data) ? data : ((data as any).results || []);
       setConversations(conversationsList);
     } catch (error) {
       console.error('Error loading conversations:', error);
@@ -139,14 +141,14 @@ const Chat: React.FC = () => {
     try {
       const data = await chatAPI.getMessages(conversation.id);
       // Handle both array and paginated response formats
-      const msgs = Array.isArray(data) ? data : (data.results || []);
+      const msgs = Array.isArray(data) ? data : ((data as any).results || []);
       setMessages(msgs);
       scrollToBottom();
 
       // Mark unread messages as read
       const unreadMessageIds = msgs
-        .filter((msg) => !msg.is_read && msg.sender.id !== user?.id)
-        .map((msg) => msg.id);
+        .filter((msg: Message) => !msg.is_read && msg.sender.id !== user?.id)
+        .map((msg: Message) => msg.id);
 
       if (unreadMessageIds.length > 0) {
         markMessagesAsRead(unreadMessageIds);

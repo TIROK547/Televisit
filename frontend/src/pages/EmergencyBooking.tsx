@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import {
   AlertTriangle, Clock, Activity, CheckCircle,
   Zap, Heart, FileText, Sparkles
@@ -35,7 +37,7 @@ interface EmergencyBookingResponse {
 }
 
 const EmergencyBooking: React.FC = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [step, setStep] = useState<'input' | 'assessment' | 'booking'>('input');
   const [symptoms, setSymptoms] = useState('');
   const [loading, setLoading] = useState(false);
@@ -67,7 +69,7 @@ const EmergencyBooking: React.FC = () => {
           setTimeRemaining(prev => {
             if (prev <= 1) {
               clearInterval(interval);
-              navigate('/doctors'); // Redirect when time expires
+              router.push('/doctors'); // Redirect when time expires
               return 0;
             }
             return prev - 1;
@@ -95,7 +97,7 @@ const EmergencyBooking: React.FC = () => {
         }
       );
 
-      navigate(`/appointments/${response.data.id}/confirmation`);
+      router.push(`/appointments/${response.data.id}/confirmation`);
     } catch (error: any) {
       console.error('Error booking slot:', error);
       alert(error.response?.data?.detail || 'Failed to book appointment');
@@ -431,7 +433,7 @@ Example: I have severe chest pain that started 30 minutes ago, rated 8/10. The p
                   for the earliest available appointment.
                 </p>
                 <button
-                  onClick={() => navigate('/doctors')}
+                  onClick={() => router.push('/doctors')}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white font-semibold rounded-xl hover:shadow-xl transition-all"
                 >
                   Browse Doctors

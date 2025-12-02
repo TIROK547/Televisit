@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import { User, Phone, MapPin, Calendar, Save, Camera } from 'lucide-react';
 import api from '../services/api';
@@ -8,7 +10,7 @@ import Footer from '../components/Footer';
 
 const ProfilePage: React.FC = () => {
   const { user, refreshUser } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   
@@ -308,7 +310,7 @@ const ProfilePage: React.FC = () => {
           <div className="flex items-center justify-between">
             <button
               type="button"
-              onClick={() => navigate('/dashboard')}
+              onClick={() => router.push('/dashboard')}
               className="btn-secondary"
             >
               Cancel

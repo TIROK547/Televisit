@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 const Footer: React.FC = () => {
@@ -57,22 +59,22 @@ const Footer: React.FC = () => {
             <h3 className="text-white font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/" className="text-sm hover:text-primary-400 transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/doctors" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/doctors" className="text-sm hover:text-primary-400 transition-colors">
                   Find Doctors
                 </Link>
               </li>
               <li>
-                <Link to="/emergency" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/emergency" className="text-sm hover:text-primary-400 transition-colors">
                   Emergency Consultation
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/about" className="text-sm hover:text-primary-400 transition-colors">
                   About Us
                 </Link>
               </li>
@@ -84,22 +86,22 @@ const Footer: React.FC = () => {
             <h3 className="text-white font-bold mb-4">For Patients</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/register" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/register" className="text-sm hover:text-primary-400 transition-colors">
                   Register as Patient
                 </Link>
               </li>
               <li>
-                <Link to="/dashboard" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/dashboard" className="text-sm hover:text-primary-400 transition-colors">
                   My Appointments
                 </Link>
               </li>
               <li>
-                <Link to="/help" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/help" className="text-sm hover:text-primary-400 transition-colors">
                   Help Center
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-sm hover:text-primary-400 transition-colors">
+                <Link href="/faq" className="text-sm hover:text-primary-400 transition-colors">
                   FAQs
                 </Link>
               </li>
@@ -140,13 +142,13 @@ const Footer: React.FC = () => {
               © {currentYear} TeleVisit24. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-6">
-              <Link to="/privacy" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
+              <Link href="/privacy" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
+              <Link href="/terms" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
                 Terms of Service
               </Link>
-              <Link to="/cookies" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
+              <Link href="/cookies" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
                 Cookie Policy
               </Link>
             </div>

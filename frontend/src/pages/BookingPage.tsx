@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import {
   Calendar as CalendarIcon, Clock, Video, MapPin,
   ChevronLeft, ChevronRight, Sparkles, CheckCircle, FileText, Stethoscope
@@ -36,9 +39,10 @@ interface CalendarDay {
 }
 
 const BookingPage: React.FC = () => {
-  const { doctorId } = useParams<{ doctorId: string }>();
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const params = useParams<{ doctorId: string }>();
+  const doctorId = params?.doctorId || '';
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [slots, setSlots] = useState<TimeSlot[]>([]);
@@ -62,8 +66,8 @@ const BookingPage: React.FC = () => {
   const [userTimezone] = useState(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
   // Check if from AI recommendation
-  const fromAI = searchParams.get('ai') === 'true';
-  const triageId = searchParams.get('triage_id');
+  const fromAI = searchParams?.get('ai') === 'true';
+  const triageId = searchParams?.get('triage_id');
 
   useEffect(() => {
     fetchDoctor();
@@ -197,7 +201,7 @@ const BookingPage: React.FC = () => {
       const response = await api.post('/appointments/', appointmentData);
 
       // Navigate to appointment confirmation
-      navigate(`/appointments/${response.data.id}/confirmation`);
+      router.push(`/appointments/${response.data.id}/confirmation`);
     } catch (error: any) {
       console.error('Error booking appointment:', error);
       alert(error.response?.data?.detail || 'Failed to book appointment');

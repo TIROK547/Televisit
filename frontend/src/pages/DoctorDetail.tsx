@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft, Star, MapPin, Video, Users, Clock, Calendar,
   Award, Languages, DollarSign, CheckCircle, MessageCircle, CalendarIcon,
@@ -54,9 +57,9 @@ interface Slot {
 }
 
 const DoctorDetail: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const { user_id } = useParams<{ user_id: string }>();
-  const navigate = useNavigate();
+  const params = useParams<{ id: string }>();
+  const id = params?.id || '';
+  const router = useRouter();
   const { isAuthenticated } = useAuth();
 
   const [doctor, setDoctor] = useState<DoctorProfile | null>(null);
@@ -96,7 +99,7 @@ const DoctorDetail: React.FC = () => {
       endDate.setDate(endDate.getDate() + 14); // Next 2 weeks
       const end = endDate.toISOString().split('T')[0];
 
-      const response = await api.get(`/doctors/${user_id}/availability/`, {
+      const response = await api.get(`/doctors/${id}/availability/`, {
         params: { start_date: today, end_date: end }
       });
       setSlots(response.data);
@@ -109,10 +112,10 @@ const DoctorDetail: React.FC = () => {
 
   const handleBookSlot = (slotId: string) => {
     if (!isAuthenticated) {
-      navigate('/login');
+      router.push('/login');
       return;
     }
-    navigate(`/book/${slotId}`);
+    router.push(`/book/${slotId}`);
   };
 
   if (loading) {
@@ -140,7 +143,7 @@ const DoctorDetail: React.FC = () => {
             We couldn't find the doctor you're looking for.
           </p>
           <button
-            onClick={() => navigate('/doctors')}
+            onClick={() => router.push('/doctors')}
             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white font-semibold rounded-xl hover:shadow-xl transition-all"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -165,7 +168,7 @@ const DoctorDetail: React.FC = () => {
       <div className="relative bg-white/80 backdrop-blur-lg border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <button
-            onClick={() => navigate('/doctors')}
+            onClick={() => router.push('/doctors')}
             className="flex items-center text-gray-600 hover:text-gray-900 mb-6 font-semibold transition-all hover:gap-3 gap-2"
           >
             <div className="p-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg transition-all">
@@ -576,7 +579,7 @@ const DoctorDetail: React.FC = () => {
               {/* CTA Buttons */}
               <div className="space-y-3">
                 <button
-                  onClick={() => navigate(`/book/${doctor.user_id}`)}
+                  onClick={() => router.push(`/book/${doctor.user_id}`)}
                   className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-primary-600 to-blue-600 text-white font-bold rounded-xl hover:shadow-2xl transition-all hover:scale-105"
                 >
                   <CalendarIcon className="h-5 w-5" />

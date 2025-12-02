@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import {
   Save, Stethoscope, Award, DollarSign, MapPin,
@@ -17,7 +19,7 @@ interface Category {
 
 const DoctorProfileSetup: React.FC = () => {
   const { refreshUser } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -129,7 +131,7 @@ const DoctorProfileSetup: React.FC = () => {
       
       await refreshUser();
       setSuccess(true);
-      setTimeout(() => navigate('/dashboard'), 2000);
+      setTimeout(() => router.push('/dashboard'), 2000);
     } catch (error: any) {
       console.error('Error updating doctor profile:', error);
       alert(error.response?.data?.detail || 'Failed to update profile');
@@ -426,7 +428,7 @@ const DoctorProfileSetup: React.FC = () => {
           <div className="flex items-center justify-between">
             <button
               type="button"
-              onClick={() => navigate('/dashboard')}
+              onClick={() => router.push('/dashboard')}
               className="btn-secondary"
             >
               Cancel

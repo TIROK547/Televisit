@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,7 +22,7 @@ const Login: React.FC = () => {
   const [rememberMe, setRememberMe] = useState(false);
 
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +31,7 @@ const Login: React.FC = () => {
 
     try {
       await login(email, password);
-      navigate('/dashboard');
+      router.push('/dashboard');
     } catch (err: any) {
       setError(err.detail || err.email?.[0] || err.password?.[0] || 'Invalid email or password');
     } finally {
@@ -50,7 +53,7 @@ const Login: React.FC = () => {
       <div className="relative max-w-md w-full space-y-8">
         {/* Logo & Header */}
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center justify-center group">
+          <Link href="/" className="inline-flex items-center justify-center group">
             <div className="bg-gradient-to-br from-primary-600 to-blue-600 p-4 rounded-2xl shadow-2xl group-hover:shadow-3xl transition-shadow group-hover:scale-105 transform duration-300">
               <Heart className="h-12 w-12 text-white" fill="currentColor" />
             </div>
@@ -159,7 +162,7 @@ const Login: React.FC = () => {
 
               <div className="text-sm">
                 <Link
-                  to="/forgot-password"
+                  href="/forgot-password"
                   className="font-medium text-primary-600 hover:text-primary-700 transition"
                 >
                   {t('auth.forgotPassword')}
@@ -226,7 +229,7 @@ const Login: React.FC = () => {
           <p className="text-sm text-gray-600">
             {t('auth.dontHaveAccount')}{' '}
             <Link
-              to="/register"
+              href="/register"
               className="font-semibold text-primary-600 hover:text-primary-700 transition inline-flex items-center group"
             >
               {t('auth.signUp')}
@@ -238,7 +241,7 @@ const Login: React.FC = () => {
         {/* Back to Home */}
         <div className="text-center">
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition"
           >
             <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

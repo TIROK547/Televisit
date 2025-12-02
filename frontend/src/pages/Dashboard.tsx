@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import {
   Heart, Calendar, MessageCircle, Settings,
@@ -53,7 +55,7 @@ interface DoctorProfile {
 const Dashboard: React.FC = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [doctorProfile, setDoctorProfile] = useState<DoctorProfile | null>(null);
@@ -154,7 +156,7 @@ const Dashboard: React.FC = () => {
 
   const handleJoinVideoCall = (appointmentId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    navigate(`/appointments/${appointmentId}/video`);
+    router.push(`/appointments/${appointmentId}/video`);
   };
 
   const formatDateTime = (dateStr: string) => {
@@ -268,7 +270,7 @@ const Dashboard: React.FC = () => {
               </button>
               {user?.is_patient && (
                 <button
-                  onClick={() => navigate('/doctors')}
+                  onClick={() => router.push('/doctors')}
                   className="btn-primary flex items-center"
                 >
                   <Plus className="h-5 w-5 mr-2" />
@@ -292,7 +294,7 @@ const Dashboard: React.FC = () => {
                   Your profile is incomplete. Complete it now to start accepting patients and appear in searches.
                 </p>
                 <button
-                  onClick={() => navigate('/doctor/profile-setup')}
+                  onClick={() => router.push('/doctor/profile-setup')}
                   className="btn-primary text-sm"
                 >
                   Complete Profile Now →
@@ -418,7 +420,7 @@ const Dashboard: React.FC = () => {
                     <h2 className="text-xl font-bold text-white">Upcoming Appointments</h2>
                   </div>
                   <button
-                    onClick={() => navigate('/appointments')}
+                    onClick={() => router.push('/appointments')}
                     className="text-white hover:text-gray-100 text-sm font-medium flex items-center bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition"
                   >
                     View All
@@ -442,14 +444,14 @@ const Dashboard: React.FC = () => {
                     {user?.is_patient && (
                       <div className="space-x-3">
                         <button
-                          onClick={() => navigate('/doctors')}
+                          onClick={() => router.push('/doctors')}
                           className="btn-primary inline-flex items-center"
                         >
                           <Search className="h-4 w-4 mr-2" />
                           Find Doctors
                         </button>
                         <button
-                          onClick={() => navigate('/emergency')}
+                          onClick={() => router.push('/emergency')}
                           className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-6 rounded-lg transition-colors inline-flex items-center"
                         >
                           <AlertTriangle className="h-4 w-4 mr-2" />
@@ -466,7 +468,7 @@ const Dashboard: React.FC = () => {
                         <div
                           key={appointment.id}
                           className="group border-2 border-gray-100 rounded-xl p-5 hover:border-primary-300 hover:shadow-lg transition-all cursor-pointer bg-white"
-                          onClick={() => navigate(`/appointments/${appointment.id}`)}
+                          onClick={() => router.push(`/appointments/${appointment.id}`)}
                         >
                           <div className="flex items-start justify-between mb-4">
                             <div className="flex items-start space-x-4 flex-1">
@@ -551,7 +553,7 @@ const Dashboard: React.FC = () => {
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/appointments/${appointment.id}`);
+                                router.push(`/appointments/${appointment.id}`);
                               }}
                               className="px-4 py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-lg transition-all flex items-center justify-center border border-gray-200"
                             >
@@ -616,7 +618,7 @@ const Dashboard: React.FC = () => {
                 {user?.is_patient ? (
                   <>
                     <button
-                      onClick={() => navigate('/doctors')}
+                      onClick={() => router.push('/doctors')}
                       className="w-full bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 text-white font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between group shadow-md hover:shadow-lg"
                     >
                       <span className="flex items-center">
@@ -626,7 +628,7 @@ const Dashboard: React.FC = () => {
                       <ChevronRight className="h-5 w-5 group-hover:translate-x-1 transition" />
                     </button>
                     <button
-                      onClick={() => navigate('/emergency')}
+                      onClick={() => router.push('/emergency')}
                       className="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between group shadow-md hover:shadow-lg"
                     >
                       <span className="flex items-center">
@@ -636,7 +638,7 @@ const Dashboard: React.FC = () => {
                       <ChevronRight className="h-5 w-5 group-hover:translate-x-1 transition" />
                     </button>
                     <button
-                      onClick={() => navigate('/appointments')}
+                      onClick={() => router.push('/appointments')}
                       className="w-full bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between border border-gray-200"
                     >
                       <span className="flex items-center">
@@ -663,7 +665,7 @@ const Dashboard: React.FC = () => {
                 ) : (
                   <>
                     <button
-                      onClick={() => navigate('/doctor/profile-setup')}
+                      onClick={() => router.push('/doctor/profile-setup')}
                       className="w-full bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 text-white font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between group shadow-md hover:shadow-lg"
                     >
                       <span className="flex items-center">
@@ -673,7 +675,7 @@ const Dashboard: React.FC = () => {
                       <ChevronRight className="h-5 w-5 group-hover:translate-x-1 transition" />
                     </button>
                     <button
-                      onClick={() => navigate('/schedule')}
+                      onClick={() => router.push('/schedule')}
                       className="w-full bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between border border-gray-200"
                     >
                       <span className="flex items-center">
@@ -683,7 +685,7 @@ const Dashboard: React.FC = () => {
                       <ChevronRight className="h-5 w-5" />
                     </button>
                     <button
-                      onClick={() => navigate('/appointments')}
+                      onClick={() => router.push('/appointments')}
                       className="w-full bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between border border-gray-200"
                     >
                       <span className="flex items-center">
@@ -748,7 +750,7 @@ const Dashboard: React.FC = () => {
               </div>
 
               <button
-                onClick={() => navigate('/profile')}
+                onClick={() => router.push('/profile')}
                 className="w-full mt-6 bg-white/20 hover:bg-white/30 text-white font-medium py-3 rounded-xl transition-all flex items-center justify-center border border-white/30"
               >
                 <Settings className="h-4 w-4 mr-2" />

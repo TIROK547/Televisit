@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
   Calendar,
@@ -40,7 +42,7 @@ const defaultBulkForm = {
 
 const ScheduleManager: React.FC = () => {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [slots, setSlots] = useState<ScheduleSlot[]>([]);
   const [singleForm, setSingleForm] = useState(defaultSingleForm);
   const [bulkForm, setBulkForm] = useState(defaultBulkForm);
@@ -229,7 +231,7 @@ const ScheduleManager: React.FC = () => {
             contact support.
           </p>
           <button
-            onClick={() => navigate('/dashboard')}
+            onClick={() => router.push('/dashboard')}
             className="btn-primary mt-6 inline-flex items-center justify-center"
           >
             Back to Dashboard
@@ -252,7 +254,7 @@ const ScheduleManager: React.FC = () => {
                 Create new availability windows so patients can book appointments with you.
               </p>
             </div>
-            <button onClick={() => navigate('/dashboard')} className="btn-secondary">
+            <button onClick={() => router.push('/dashboard')} className="btn-secondary">
               Back to Dashboard
             </button>
           </div>

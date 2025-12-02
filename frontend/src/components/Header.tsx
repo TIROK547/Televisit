@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   Heart, User, LogIn, UserPlus, Settings, Bell,
   AlertCircle, LogOut, ChevronDown, Home, Stethoscope,
@@ -11,12 +14,12 @@ import { useTranslation } from 'react-i18next';
 const Header: React.FC = () => {
   const { t } = useTranslation();
   const { isAuthenticated, user, logout } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => pathname === path;
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -33,7 +36,7 @@ const Header: React.FC = () => {
   const handleLogout = () => {
     logout();
     setDropdownOpen(false);
-    navigate('/login');
+    router.push('/login');
   };
 
   return (
@@ -42,7 +45,7 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center h-16">
           {/* Left Section - Logo and Name */}
           <Link
-            to={isAuthenticated ? "/dashboard" : "/"}
+            href={isAuthenticated ? "/dashboard" : "/"}
             className="flex items-center gap-2 group"
           >
             <div className="p-2 bg-gradient-to-br from-primary-600 to-blue-600 rounded-xl group-hover:shadow-lg transition-all group-hover:scale-105">
@@ -59,28 +62,28 @@ const Header: React.FC = () => {
             {isAuthenticated ? (
               <nav className="hidden md:flex items-center gap-2">
                 <Link
-                  to="/"
+                  href="/"
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <Home className="h-4 w-4" />
                   <span>{t('common.home')}</span>
                 </Link>
                 <Link
-                  to="/doctors"
+                  href="/doctors"
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <Stethoscope className="h-4 w-4" />
                   <span>{t('navigation.doctors')}</span>
                 </Link>
                 <Link
-                  to="/dashboard"
+                  href="/dashboard"
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>{t('common.dashboard')}</span>
                 </Link>
                 <Link
-                  to="/chat"
+                  href="/chat"
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <MessageSquare className="h-4 w-4" />
@@ -90,7 +93,7 @@ const Header: React.FC = () => {
             ) : (
               <nav className="hidden md:flex items-center gap-1">
                 <Link
-                  to="/"
+                  href="/"
                   className={`px-4 py-2 rounded-xl font-semibold transition-all ${
                     isActive('/')
                       ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
@@ -100,7 +103,7 @@ const Header: React.FC = () => {
                   {t('navigation.home')}
                 </Link>
                 <Link
-                  to="/doctors"
+                  href="/doctors"
                   className={`px-4 py-2 rounded-xl font-semibold transition-all ${
                     isActive('/doctors')
                       ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
@@ -138,7 +141,7 @@ const Header: React.FC = () => {
                 {dropdownOpen && (
                   <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-slideDown">
                     <Link
-                      to="/profile"
+                      href="/profile"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
@@ -147,7 +150,7 @@ const Header: React.FC = () => {
                     </Link>
 
                     <Link
-                      to="/chat"
+                      href="/chat"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
@@ -156,7 +159,7 @@ const Header: React.FC = () => {
                     </Link>
 
                     <Link
-                      to="/settings"
+                      href="/settings"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
@@ -165,7 +168,7 @@ const Header: React.FC = () => {
                     </Link>
 
                     <Link
-                      to="/notifications"
+                      href="/notifications"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
@@ -177,7 +180,7 @@ const Header: React.FC = () => {
                     </Link>
 
                     <Link
-                      to="/emergency"
+                      href="/emergency"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 transition-all"
                     >
@@ -200,14 +203,14 @@ const Header: React.FC = () => {
             ) : (
               <>
                 <button
-                  onClick={() => navigate('/login')}
+                  onClick={() => router.push('/login')}
                   className="hidden md:flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <LogIn className="h-5 w-5" />
                   <span>{t('common.login')}</span>
                 </button>
                 <button
-                  onClick={() => navigate('/register')}
+                  onClick={() => router.push('/register')}
                   className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105"
                 >
                   <UserPlus className="h-5 w-5" />

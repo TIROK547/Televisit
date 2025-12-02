@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import {
@@ -27,7 +30,7 @@ const Register: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { register } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -68,7 +71,7 @@ const Register: React.FC = () => {
 
     try {
       await register(formData);
-      navigate('/dashboard');
+      router.push('/dashboard');
     } catch (err: any) {
       setErrors(err);
     } finally {
@@ -97,7 +100,7 @@ const Register: React.FC = () => {
       <div className="relative max-w-2xl w-full space-y-8">
         {/* Logo & Header */}
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center justify-center group">
+          <Link href="/" className="inline-flex items-center justify-center group">
             <div className="bg-gradient-to-br from-primary-600 to-blue-600 p-4 rounded-2xl shadow-2xl group-hover:shadow-3xl transition-shadow group-hover:scale-105 transform duration-300">
               <Heart className="h-12 w-12 text-white" fill="currentColor" />
             </div>
@@ -463,7 +466,7 @@ const Register: React.FC = () => {
           <p className="text-sm text-gray-600">
             {t('auth.alreadyHaveAccount')}{' '}
             <Link
-              to="/login"
+              href="/login"
               className="font-semibold text-primary-600 hover:text-primary-700 transition inline-flex items-center group"
             >
               {t('auth.signIn')}
@@ -475,7 +478,7 @@ const Register: React.FC = () => {
         {/* Back to Home */}
         <div className="text-center">
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition"
           >
             <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

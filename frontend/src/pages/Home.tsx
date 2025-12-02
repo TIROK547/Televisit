@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import {
   Heart, Video, Clock, Shield, Star,
@@ -94,7 +96,7 @@ const Home: React.FC = () => {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
                 <Link
-                  to="/doctors"
+                  href="/doctors"
                   className="group bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center"
                 >
                   <Video className="h-5 w-5 mr-2" />
@@ -102,7 +104,7 @@ const Home: React.FC = () => {
                   <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition" />
                 </Link>
                 <Link
-                  to="/emergency"
+                  href="/emergency"
                   className="group bg-red-600 hover:bg-red-700 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center border-2 border-red-700"
                 >
                   <Zap className="h-5 w-5 mr-2" />
@@ -237,7 +239,7 @@ const Home: React.FC = () => {
               </div>
 
               <Link
-                to="/doctors"
+                href="/doctors"
                 className="inline-flex items-center mt-8 text-primary-600 hover:text-primary-700 font-semibold group"
               >
                 {t('home.benefits.explore')}
@@ -341,14 +343,14 @@ const Home: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/register"
+              href="/register"
               className="group bg-white text-primary-600 hover:bg-gray-50 font-bold px-10 py-5 rounded-xl transition-all shadow-2xl hover:shadow-3xl flex items-center justify-center"
             >
               Create Free Account
               <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition" />
             </Link>
             <Link
-              to="/doctors"
+              href="/doctors"
               className="group bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border-2 border-white font-bold px-10 py-5 rounded-xl transition-all flex items-center justify-center"
             >
               Browse Doctors

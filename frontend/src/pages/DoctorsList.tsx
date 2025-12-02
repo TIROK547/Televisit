@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import {
   Search, Filter, Star, MapPin, Video, Users, Clock, ChevronRight,
   Award, X, DollarSign, Stethoscope
@@ -349,7 +351,7 @@ const DoctorsList: React.FC = () => {
                 {doctors.map((doctor) => (
                   <Link
                     key={doctor.user_id}
-                    to={`/doctors/${doctor.user_id}`}
+                    href={`/doctors/${doctor.user_id}`}
                     className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border border-gray-100 overflow-hidden transform hover:scale-[1.02]"
                   >
                     <div className="p-6">

@@ -6,7 +6,11 @@
       "Bash(python:*)",
       "Bash(source:*)",
       "Bash(npm install:*)",
-      "Bash(redis-cli ping:*)"
+      "Bash(redis-cli ping:*)",
+      "Bash(cat:*)",
+      "Bash(for file in /home/tirok547/Code/TeleVisit24/frontend/src/pages/*.tsx)",
+      "Bash(do sed -i 's/to=\"\"/href=\"\"/g; s/to={/href={/g' \"$file\")",
+      "Bash(done)"
     ],
     "deny": [],
     "ask": []
