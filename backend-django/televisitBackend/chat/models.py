@@ -160,6 +160,9 @@ class Message(models.Model):
     MESSAGE_TYPE_CHOICES = [
         ('text', 'Text'),
         ('image', 'Image'),
+        ('video', 'Video'),
+        ('audio', 'Audio/Voice'),
+        ('document', 'Document'),
         ('file', 'File'),
         ('system', 'System'),
     ]

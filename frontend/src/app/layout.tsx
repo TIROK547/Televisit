@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import '../index.css';
-import '../i18n/config';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {

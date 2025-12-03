@@ -647,7 +647,10 @@ const Dashboard: React.FC = () => {
                       </span>
                       <ChevronRight className="h-5 w-5" />
                     </button>
-                    <button className="w-full bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between border border-gray-200">
+                    <button
+                      onClick={() => router.push('/medical-records')}
+                      className="w-full bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium py-3 px-4 rounded-xl transition-all flex items-center justify-between border border-gray-200"
+                    >
                       <span className="flex items-center">
                         <FileText className="h-5 w-5 mr-3 text-purple-600" />
                         Medical Records

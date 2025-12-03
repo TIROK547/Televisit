@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   MessageSquare, Send, Paperclip, Smile, MoreVertical, ArrowLeft,
-  Lock, Clock, CheckCircle, AlertCircle, XCircle
+  Lock, Clock, CheckCircle, AlertCircle, XCircle, Image as ImageIcon,
+  FileText, Video, Mic, X, Loader
 } from 'lucide-react';
 import Header from '../components/Header';
 import { chatAPI, type Conversation, type Message } from '../services/chat';
@@ -31,9 +32,21 @@ const Chat: React.FC = () => {
   const [diagnosis, setDiagnosis] = useState('');
   const [isEndingChat, setIsEndingChat] = useState(false);
 
+  // File upload states
+  const [showAttachmentMenu, setShowAttachmentMenu] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [filePreviews, setFilePreviews] = useState<string[]>([]);
+  const [isRecordingVoice, setIsRecordingVoice] = useState(false);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout>();
   const unlockCheckIntervalRef = useRef<NodeJS.Timeout>();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+  const audioInputRef = useRef<HTMLInputElement>(null);
 
   // WebSocket connection
   const {
@@ -166,7 +179,9 @@ const Chat: React.FC = () => {
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!messageInput.trim() || !selectedConversation) return;
+    // Allow sending if either has text or files
+    if (!messageInput.trim() && selectedFiles.length === 0) return;
+    if (!selectedConversation) return;
 
     // Check if chat is locked
     if (selectedConversation.status === 'locked') {
@@ -184,8 +199,17 @@ const Chat: React.FC = () => {
     setIsTyping(false);
     sendTypingIndicator(false);
 
-    // Send via WebSocket for real-time delivery
-    sendWSMessage(content);
+    // TODO: If files are selected, upload them first, then send with attachment URLs
+    if (selectedFiles.length > 0) {
+      console.log('Would upload files:', selectedFiles);
+      // For now, just send text
+      handleCancelAllFiles();
+    }
+
+    // Send via WebSocket for real-time delivery (only if has text)
+    if (content) {
+      sendWSMessage(content);
+    }
   };
 
   const handleTyping = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -227,6 +251,64 @@ const Chat: React.FC = () => {
       alert(error.response?.data?.error || 'Failed to end chat. Please try again.');
     } finally {
       setIsEndingChat(false);
+    }
+  };
+
+  // File handling functions
+  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>, fileType: string) => {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    setSelectedFiles(prev => [...prev, ...files]);
+    setShowAttachmentMenu(false);
+
+    // Create previews for images
+    if (fileType === 'image') {
+      const newPreviews: string[] = [];
+      files.forEach(file => {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            newPreviews.push(reader.result as string);
+            if (newPreviews.length === files.length) {
+              setFilePreviews(prev => [...prev, ...newPreviews]);
+            }
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // TODO: Upload files to server
+    console.log('Files selected:', files.length, fileType);
+    alert(`File upload will be implemented in backend.\nSelected: ${files.length} file(s)`);
+  };
+
+  const handleRemoveFile = (index: number) => {
+    setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+    setFilePreviews(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleCancelAllFiles = () => {
+    setSelectedFiles([]);
+    setFilePreviews([]);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (imageInputRef.current) imageInputRef.current.value = '';
+    if (videoInputRef.current) videoInputRef.current.value = '';
+    if (audioInputRef.current) audioInputRef.current.value = '';
+  };
+
+  const handleVoiceRecording = () => {
+    if (isRecordingVoice) {
+      // Stop recording
+      setIsRecordingVoice(false);
+      // TODO: Implement stop recording and send
+      alert('Voice recording stopped. Will be implemented with MediaRecorder API');
+    } else {
+      // Start recording
+      setIsRecordingVoice(true);
+      // TODO: Implement voice recording
+      alert('Voice recording started. Will be implemented with MediaRecorder API');
     }
   };
 
@@ -487,7 +569,64 @@ const Chat: React.FC = () => {
                             </p>
                           )}
 
-                          <p className="text-sm break-words whitespace-pre-wrap">{message.content}</p>
+                          {/* Media Content */}
+                          {message.message_type === 'image' && message.attachment_url && (
+                            <div className="mb-2">
+                              <img
+                                src={message.attachment_url}
+                                alt={message.attachment_name || 'Image'}
+                                className="max-w-full rounded-lg cursor-pointer hover:opacity-90 transition"
+                                onClick={() => window.open(message.attachment_url, '_blank')}
+                                title="Click to open in new tab"
+                              />
+                            </div>
+                          )}
+
+                          {message.message_type === 'video' && message.attachment_url && (
+                            <div className="mb-2">
+                              <video
+                                controls
+                                className="max-w-full rounded-lg"
+                                src={message.attachment_url}
+                              >
+                                Your browser does not support video playback.
+                              </video>
+                            </div>
+                          )}
+
+                          {message.message_type === 'audio' && message.attachment_url && (
+                            <div className="mb-2">
+                              <audio controls className="w-full">
+                                <source src={message.attachment_url} />
+                                Your browser does not support audio playback.
+                              </audio>
+                            </div>
+                          )}
+
+                          {(message.message_type === 'document' || message.message_type === 'file') && message.attachment_url && (
+                            <a
+                              href={message.attachment_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center space-x-2 mb-2 p-2 rounded-lg transition ${
+                                isOwnMessage
+                                  ? 'bg-primary-700 hover:bg-primary-800'
+                                  : 'bg-gray-100 hover:bg-gray-200'
+                              }`}
+                            >
+                              <FileText className="h-5 w-5 flex-shrink-0" />
+                              <div className="flex-1 min-w-0">
+                                <p className="text-sm font-medium truncate">
+                                  {message.attachment_name || 'Document'}
+                                </p>
+                              </div>
+                            </a>
+                          )}
+
+                          {/* Text Content */}
+                          {message.content && (
+                            <p className="text-sm break-words whitespace-pre-wrap">{message.content}</p>
+                          )}
 
                           <div className="flex items-center justify-end mt-1 space-x-2">
                             <p
@@ -511,23 +650,163 @@ const Chat: React.FC = () => {
                 {/* Message Input */}
                 <div className="p-4 border-t border-gray-200 bg-white">
                   {canSendMessage() ? (
-                    <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
+                    <>
+                      {/* File Preview */}
+                      {selectedFiles.length > 0 && (
+                        <div className="mb-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="flex items-center justify-between mb-2">
+                            <p className="text-sm font-semibold text-gray-700">
+                              {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+                            </p>
+                            <button
+                              onClick={handleCancelAllFiles}
+                              className="text-xs text-red-600 hover:text-red-700 font-medium"
+                            >
+                              Remove All
+                            </button>
+                          </div>
+                          <div className="space-y-2">
+                            {selectedFiles.map((file, index) => (
+                              <div key={index} className="flex items-center justify-between p-2 bg-white rounded border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  {filePreviews[index] ? (
+                                    <img src={filePreviews[index]} alt="Preview" className="h-12 w-12 object-cover rounded" />
+                                  ) : (
+                                    <div className="h-12 w-12 bg-gray-200 rounded flex items-center justify-center">
+                                      <FileText className="h-6 w-6 text-gray-400" />
+                                    </div>
+                                  )}
+                                  <div className="flex-1 min-w-0">
+                                    <p className="text-sm font-medium text-gray-900 truncate">{file.name}</p>
+                                    <p className="text-xs text-gray-500">{(file.size / 1024).toFixed(2)} KB</p>
+                                  </div>
+                                </div>
+                                <button
+                                  onClick={() => handleRemoveFile(index)}
+                                  className="text-gray-400 hover:text-red-600 transition ml-2"
+                                >
+                                  <X className="h-4 w-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Hidden File Inputs */}
                       <input
-                        type="text"
-                        value={messageInput}
-                        onChange={handleTyping}
-                        placeholder={t('chat.typeMessage') || 'Type a message...'}
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        ref={imageInputRef}
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={(e) => handleFileSelect(e, 'image')}
+                        className="hidden"
+                      />
+                      <input
+                        ref={videoInputRef}
+                        type="file"
+                        accept="video/*"
+                        onChange={(e) => handleFileSelect(e, 'video')}
+                        className="hidden"
+                      />
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept=".pdf,.doc,.docx,.txt,.xls,.xlsx"
+                        multiple
+                        onChange={(e) => handleFileSelect(e, 'document')}
+                        className="hidden"
                       />
 
-                      <button
-                        type="submit"
-                        disabled={!messageInput.trim() || !isConnected}
-                        className="bg-primary-600 text-white p-2 rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
-                      >
-                        <Send className="h-5 w-5" />
-                      </button>
-                    </form>
+                      <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
+                        {/* Attachment Menu */}
+                        <div className="relative">
+                          <button
+                            type="button"
+                            onClick={() => setShowAttachmentMenu(!showAttachmentMenu)}
+                            className="text-gray-500 hover:text-primary-600 p-2 rounded-full hover:bg-gray-100 transition"
+                          >
+                            <Paperclip className="h-5 w-5" />
+                          </button>
+
+                          {/* Attachment Options Popup */}
+                          {showAttachmentMenu && (
+                            <div className="absolute bottom-full left-0 mb-2 bg-white rounded-lg shadow-lg border border-gray-200 p-2 w-48 z-10">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  imageInputRef.current?.click();
+                                  setShowAttachmentMenu(false);
+                                }}
+                                className="w-full flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition text-left"
+                              >
+                                <ImageIcon className="h-5 w-5 text-blue-600" />
+                                <span className="text-sm font-medium text-gray-700">Image</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  videoInputRef.current?.click();
+                                  setShowAttachmentMenu(false);
+                                }}
+                                className="w-full flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition text-left"
+                              >
+                                <Video className="h-5 w-5 text-purple-600" />
+                                <span className="text-sm font-medium text-gray-700">Video</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  fileInputRef.current?.click();
+                                  setShowAttachmentMenu(false);
+                                }}
+                                className="w-full flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition text-left"
+                              >
+                                <FileText className="h-5 w-5 text-green-600" />
+                                <span className="text-sm font-medium text-gray-700">Document</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  handleVoiceRecording();
+                                  setShowAttachmentMenu(false);
+                                }}
+                                className="w-full flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition text-left"
+                              >
+                                <Mic className="h-5 w-5 text-red-600" />
+                                <span className="text-sm font-medium text-gray-700">Voice Message</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        <input
+                          type="text"
+                          value={messageInput}
+                          onChange={handleTyping}
+                          placeholder={t('chat.typeMessage') || 'Type a message...'}
+                          className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        />
+
+                        {messageInput.trim() || selectedFiles.length > 0 ? (
+                          <button
+                            type="submit"
+                            disabled={(!messageInput.trim() && selectedFiles.length === 0) || !isConnected}
+                            className="bg-primary-600 text-white p-2 rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                          >
+                            <Send className="h-5 w-5" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={handleVoiceRecording}
+                            className={`${isRecordingVoice ? 'bg-red-600 animate-pulse' : 'bg-primary-600'} text-white p-2 rounded-full hover:bg-primary-700 transition`}
+                          >
+                            <Mic className="h-5 w-5" />
+                          </button>
+                        )}
+                      </form>
+                    </>
                   ) : (
                     <div className="text-center text-gray-500 text-sm py-2">
                       {selectedConversation.status === 'locked' && 'Chat is locked until appointment time'}

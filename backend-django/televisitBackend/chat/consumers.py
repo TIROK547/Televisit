@@ -99,8 +99,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
             return
 
         message_type = data.get('message_type', 'text')
-        attachment_url = data.get('attachment_url')
-        attachment_name = data.get('attachment_name')
+        attachment_url = data.get('attachment_url') or None
+        attachment_name = data.get('attachment_name') or ''  # Default to empty string, not None
 
         # Save message to database
         message = await self.create_message(

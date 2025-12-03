@@ -200,8 +200,8 @@ const BookingPage: React.FC = () => {
 
       const response = await api.post('/appointments/', appointmentData);
 
-      // Navigate to appointment confirmation
-      router.push(`/appointments/${response.data.id}/confirmation`);
+      // Navigate to payment page
+      router.push(`/appointments/${response.data.id}/payment`);
     } catch (error: any) {
       console.error('Error booking appointment:', error);
       alert(error.response?.data?.detail || 'Failed to book appointment');

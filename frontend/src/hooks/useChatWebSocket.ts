@@ -36,6 +36,22 @@ export const useChatWebSocket = ({
   const reconnectAttemptsRef = useRef(0);
   const maxReconnectAttempts = 5;
 
+  // Use refs for callbacks to prevent reconnection loops
+  const onMessageRef = useRef(onMessage);
+  const onTypingRef = useRef(onTyping);
+  const onMessagesReadRef = useRef(onMessagesRead);
+  const onErrorRef = useRef(onError);
+  const onCloseRef = useRef(onClose);
+
+  // Update refs when callbacks change
+  useEffect(() => {
+    onMessageRef.current = onMessage;
+    onTypingRef.current = onTyping;
+    onMessagesReadRef.current = onMessagesRead;
+    onErrorRef.current = onError;
+    onCloseRef.current = onClose;
+  }, [onMessage, onTyping, onMessagesRead, onError, onClose]);
+
   const connect = useCallback(() => {
     // Don't connect if no conversation ID
     if (!conversationId || conversationId.trim() === '') {
@@ -73,20 +89,20 @@ export const useChatWebSocket = ({
               break;
 
             case 'chat_message':
-              if (data.message && onMessage) {
-                onMessage(data.message);
+              if (data.message && onMessageRef.current) {
+                onMessageRef.current(data.message);
               }
               break;
 
             case 'typing_indicator':
-              if (data.user_id && data.user_name !== undefined && data.is_typing !== undefined && onTyping) {
-                onTyping(data.user_id, data.user_name, data.is_typing);
+              if (data.user_id && data.user_name !== undefined && data.is_typing !== undefined && onTypingRef.current) {
+                onTypingRef.current(data.user_id, data.user_name, data.is_typing);
               }
               break;
 
             case 'messages_read':
-              if (data.message_ids && data.user_id && onMessagesRead) {
-                onMessagesRead(data.message_ids, data.user_id);
+              if (data.message_ids && data.user_id && onMessagesReadRef.current) {
+                onMessagesReadRef.current(data.message_ids, data.user_id);
               }
               break;
 
@@ -105,8 +121,8 @@ export const useChatWebSocket = ({
       ws.onerror = (event) => {
         console.error('WebSocket error:', event);
         setError('WebSocket connection error');
-        if (onError) {
-          onError(event);
+        if (onErrorRef.current) {
+          onErrorRef.current(event);
         }
       };
 
@@ -114,8 +130,8 @@ export const useChatWebSocket = ({
         console.log('WebSocket closed:', event.code, event.reason);
         setIsConnected(false);
 
-        if (onClose) {
-          onClose();
+        if (onCloseRef.current) {
+          onCloseRef.current();
         }
 
         // Attempt to reconnect if not closed intentionally
@@ -135,7 +151,7 @@ export const useChatWebSocket = ({
       console.error('Error creating WebSocket:', err);
       setError('Failed to create WebSocket connection');
     }
-  }, [conversationId, onMessage, onTyping, onMessagesRead, onError, onClose]);
+  }, [conversationId]); // Only conversationId in deps - callbacks use refs
 
   const disconnect = useCallback(() => {
     if (reconnectTimeoutRef.current) {
@@ -151,16 +167,34 @@ export const useChatWebSocket = ({
   }, []);
 
   const sendMessage = useCallback((content: string, messageType: string = 'text') => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
-      wsRef.current.send(
-        JSON.stringify({
-          type: 'chat_message',
-          content,
-          message_type: messageType,
-        })
-      );
-    } else {
-      console.error('WebSocket is not connected');
+    console.log('Attempting to send message:', { content, readyState: wsRef.current?.readyState });
+
+    if (!wsRef.current) {
+      console.error('WebSocket ref is null');
+      setError('WebSocket not initialized');
+      return false;
+    }
+
+    if (wsRef.current.readyState !== WebSocket.OPEN) {
+      console.error('WebSocket is not open. State:', wsRef.current.readyState);
+      setError('WebSocket is not connected');
+      return false;
+    }
+
+    try {
+      const payload = JSON.stringify({
+        type: 'chat_message',
+        content,
+        message_type: messageType,
+      });
+      console.log('Sending message payload:', payload);
+      wsRef.current.send(payload);
+      console.log('Message sent successfully');
+      return true;
+    } catch (err) {
+      console.error('Error sending message:', err);
+      setError('Failed to send message');
+      return false;
     }
   }, []);
 

@@ -6,6 +6,13 @@ from rest_framework.exceptions import PermissionDenied
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from rest_framework.views import APIView
+import os
+from django.conf import settings
+import uuid
+from django.core.files.storage import default_storage
+import mimetypes
+
 from .models import Conversation, Message, TypingIndicator
 from .serializers import (
     ConversationSerializer,
@@ -15,6 +22,7 @@ from .serializers import (
     TypingIndicatorSerializer
 )
 from users.models import User
+from rest_framework.parsers import MultiPartParser, FormParser
 
 
 class ConversationViewSet(viewsets.ModelViewSet):
@@ -296,3 +304,60 @@ class MessageViewSet(viewsets.ModelViewSet):
         message.save(update_fields=['is_deleted', 'deleted_at'])
 
         return Response({'status': 'Message deleted'})
+
+
+class FileUploadView(APIView):
+    """Upload files for chat messages"""
+
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        file_obj = request.FILES.get('file')
+        file_type = request.data.get('type')  # 'image', 'video', 'audio', 'document'
+
+        if not file_obj:
+            return Response({'error': 'No file provided'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not file_type:
+            return Response({'error': 'No file type provided'}, status=status.HTTP_400_BAD_REQUEST)
+
+        ext = os.path.splitext(file_obj.name)[1].lower()
+
+        mime_type, encoding = mimetypes.guess_type(file_obj.name)
+
+        if mime_type != file_type:
+            return Response({'error': 'wrong file type provided'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not self.is_valid_file(ext, file_type):
+            return Response({'error': 'Invalid file type'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if file_obj.size > settings.MAX_FILE_SIZE.get(file_type, 10 * 1024 * 1024):
+            return Response({'error': 'File too large'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Generate unique filename
+        filename = f"{uuid.uuid4()}{ext}"
+        file_path = f"chat/{file_type}s/{filename}"
+
+        # Save file
+        try:
+            saved_path = default_storage.save(file_path, file_obj)
+            file_url = request.build_absolute_uri(default_storage.url(saved_path))
+        except Exception as e:
+            return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+        return Response({
+            'url': file_url,
+            'filename': file_obj.name,
+            'size': file_obj.size,
+            'type': file_type
+        })
+
+    def is_valid_file(self, ext, file_type):
+        valid_extensions = {
+            'image': settings.ALLOWED_IMAGE_EXTENSIONS,
+            'video': settings.ALLOWED_VIDEO_EXTENSIONS,
+            'audio': settings.ALLOWED_AUDIO_EXTENSIONS,
+            'document': settings.ALLOWED_DOCUMENT_EXTENSIONS,
+        }
+        return ext in valid_extensions.get(file_type, [])

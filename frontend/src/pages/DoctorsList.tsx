@@ -289,7 +289,7 @@ const DoctorsList: React.FC = () => {
           <div className="lg:col-span-3">
             {/* Results Count */}
             <div className="mb-6 flex items-center justify-between">
-              <p className="text-gray-700">
+              <div className="text-gray-700">
                 {loading ? (
                   <span className="flex items-center gap-2">
                     <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-600"></div>
@@ -305,7 +305,7 @@ const DoctorsList: React.FC = () => {
                     )}
                   </span>
                 )}
-              </p>
+              </div>
             </div>
 
             {/* Doctors Grid */}

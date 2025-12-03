@@ -10,7 +10,11 @@
       "Bash(cat:*)",
       "Bash(for file in /home/tirok547/Code/TeleVisit24/frontend/src/pages/*.tsx)",
       "Bash(do sed -i 's/to=\"\"/href=\"\"/g; s/to={/href={/g' \"$file\")",
-      "Bash(done)"
+      "Bash(done)",
+      "Bash(npm run dev:*)",
+      "Bash(bin/pip list:*)",
+      "Bash(pip install:*)",
+      "Bash(systemctl status:*)"
     ],
     "deny": [],
     "ask": []

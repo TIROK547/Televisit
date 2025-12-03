@@ -97,7 +97,7 @@ const EmergencyBooking: React.FC = () => {
         }
       );
 
-      router.push(`/appointments/${response.data.id}/confirmation`);
+      router.push(`/appointments/${response.data.id}/payment`);
     } catch (error: any) {
       console.error('Error booking slot:', error);
       alert(error.response?.data?.detail || 'Failed to book appointment');

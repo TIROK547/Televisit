@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import '../i18n/config';
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const { i18n } = useTranslation();
