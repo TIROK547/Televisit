@@ -19,7 +19,9 @@
       "Bash(find:*)",
       "Bash(pgrep:*)",
       "Bash(pkill:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(/dev/null -exec ls -lh {})",
+      "Bash(du -sh:*)"
     ],
     "deny": [],
     "ask": []
