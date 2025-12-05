@@ -271,8 +271,9 @@ const DoctorProfileSetup: React.FC = () => {
             </h3>
             
             <div className="space-y-4">
+              {/* Availability Checkboxes */}
               <div>
-                <label className="flex items-center">
+                <label className="flex items-center space-x-2 mb-3">
                   <input
                     type="checkbox"
                     name="is_available_online"
@@ -280,33 +281,39 @@ const DoctorProfileSetup: React.FC = () => {
                     onChange={handleChange}
                     className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
                   />
-                  <Video className="h-5 w-5 mx-2 text-gray-600" />
+                  <Video className="h-5 w-5 text-gray-600" />
                   <span className="text-sm font-medium text-gray-700">
                     Available for Online Consultations
                   </span>
                 </label>
+
                 {formData.is_available_online && (
-                  <div className="mt-2 ml-6">
-                    <label className="block text-sm text-gray-600 mb-1">
-                      Price per Online Visit (USD) *
+                  <div className="ml-11">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Online Consultation Price (USD) *
                     </label>
-                    <input
-                      type="number"
-                      name="price_per_visit_online"
-                      value={formData.price_per_visit_online}
-                      onChange={handleChange}
-                      className="input-field"
-                      min="0"
-                      step="0.01"
-                      required={formData.is_available_online}
-                      placeholder="50.00"
-                    />
+                    <div className="relative max-w-xs">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        name="price_per_visit_online"
+                        value={formData.price_per_visit_online}
+                        onChange={handleChange}
+                        className="input-field pl-8"
+                        min="0"
+                        step="0.01"
+                        required={formData.is_available_online}
+                        placeholder="50.00"
+                      />
+                    </div>
                   </div>
                 )}
               </div>
 
               <div>
-                <label className="flex items-center">
+                <label className="flex items-center space-x-2 mb-3">
                   <input
                     type="checkbox"
                     name="is_available_in_person"
@@ -314,27 +321,33 @@ const DoctorProfileSetup: React.FC = () => {
                     onChange={handleChange}
                     className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
                   />
-                  <MapPin className="h-5 w-5 mx-2 text-gray-600" />
+                  <MapPin className="h-5 w-5 text-gray-600" />
                   <span className="text-sm font-medium text-gray-700">
                     Available for In-Person Visits
                   </span>
                 </label>
+
                 {formData.is_available_in_person && (
-                  <div className="mt-2 ml-6">
-                    <label className="block text-sm text-gray-600 mb-1">
-                      Price per In-Person Visit (USD) *
+                  <div className="ml-11">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      In-Person Visit Price (USD) *
                     </label>
-                    <input
-                      type="number"
-                      name="price_per_visit_in_person"
-                      value={formData.price_per_visit_in_person}
-                      onChange={handleChange}
-                      className="input-field"
-                      min="0"
-                      step="0.01"
-                      required={formData.is_available_in_person}
-                      placeholder="80.00"
-                    />
+                    <div className="relative max-w-xs">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        name="price_per_visit_in_person"
+                        value={formData.price_per_visit_in_person}
+                        onChange={handleChange}
+                        className="input-field pl-8"
+                        min="0"
+                        step="0.01"
+                        required={formData.is_available_in_person}
+                        placeholder="80.00"
+                      />
+                    </div>
                   </div>
                 )}
               </div>

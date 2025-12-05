@@ -216,9 +216,14 @@ class Message(models.Model):
         verbose_name_plural = 'Messages'
         ordering = ['created_at']
         indexes = [
-            models.Index(fields=['conversation', 'created_at']),
-            models.Index(fields=['conversation', 'is_read']),
-            models.Index(fields=['sender', '-created_at']),
+            # For fetching conversation messages ordered by time
+            models.Index(fields=['conversation', 'created_at', 'is_deleted'], name='msg_conv_time_idx'),
+            # For counting unread messages
+            models.Index(fields=['conversation', 'is_read', 'sender'], name='msg_unread_idx'),
+            # For user's sent messages
+            models.Index(fields=['sender', '-created_at'], name='msg_sender_time_idx'),
+            # For marking messages as read
+            models.Index(fields=['conversation', 'sender', 'is_read'], name='msg_read_status_idx'),
         ]
 
     def __str__(self):
@@ -235,10 +240,22 @@ class Message(models.Model):
 
     def save(self, *args, **kwargs):
         """Update conversation's last_message_at when message is saved"""
+        from django.db import transaction
+
+        is_new = self.pk is None
         super().save(*args, **kwargs)
-        if not self.is_deleted:
-            self.conversation.last_message_at = self.created_at
-            self.conversation.save(update_fields=['last_message_at'])
+
+        # Only update conversation's last_message_at for new, non-deleted messages
+        if is_new and not self.is_deleted:
+            # Use select_for_update to prevent race conditions
+            with transaction.atomic():
+                conversation = Conversation.objects.select_for_update().get(
+                    pk=self.conversation_id
+                )
+                # Only update if this message is newer
+                if conversation.last_message_at is None or conversation.last_message_at < self.created_at:
+                    conversation.last_message_at = self.created_at
+                    conversation.save(update_fields=['last_message_at'])
 
 
 class TypingIndicator(models.Model):
@@ -266,6 +283,10 @@ class TypingIndicator(models.Model):
         verbose_name = 'Typing Indicator'
         verbose_name_plural = 'Typing Indicators'
         unique_together = ['conversation', 'user']
+        indexes = [
+            # For checking active typing in conversation
+            models.Index(fields=['conversation', 'is_typing'], name='typing_status_idx'),
+        ]
 
     def __str__(self):
         user_name = self.user.profile.get_full_name() if hasattr(self.user, 'profile') else self.user.email

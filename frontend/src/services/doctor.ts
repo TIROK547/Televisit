@@ -22,6 +22,7 @@ export interface CreateSlotPayload {
   end_datetime: string;
   is_online: boolean;
   is_in_person: boolean;
+  price?: number; // Optional: in cents. If not provided, uses doctor's profile default
   notes?: string;
 }
 
@@ -33,6 +34,7 @@ export interface BulkSlotPayload {
   repeat_days?: number;
   is_online: boolean;
   is_in_person: boolean;
+  price?: number; // Optional: in cents. If not provided, uses doctor's profile default
 }
 
 interface MySlotQuery {

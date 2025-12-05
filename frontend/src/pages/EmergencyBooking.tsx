@@ -240,7 +240,7 @@ Example: I have severe chest pain that started 30 minutes ago, rated 8/10. The p
                     {emergencyBooking.is_emergency ? (
                       <Zap className="h-10 w-10 text-white" />
                     ) : (
-                      <Heart className="h-10 w-10 text-white" />
+                      <img src="/logos/televisit_logo.svg" alt="TeleVisit" className="h-10 w-10" />
                     )}
                   </div>
                   <div>

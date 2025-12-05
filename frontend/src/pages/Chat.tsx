@@ -7,11 +7,14 @@ import {
   Lock, Clock, CheckCircle, AlertCircle, XCircle, Image as ImageIcon,
   FileText, Video, Mic, X, Loader
 } from 'lucide-react';
+import DOMPurify from 'dompurify';
+import toast from 'react-hot-toast';
 import Header from '../components/Header';
 import { chatAPI, type Conversation, type Message } from '../services/chat';
 import useChatWebSocket from '../hooks/useChatWebSocket';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
+import logger from '../utils/logger';
 
 const Chat: React.FC = () => {
   const { t } = useTranslation();
@@ -32,6 +35,11 @@ const Chat: React.FC = () => {
   const [diagnosis, setDiagnosis] = useState('');
   const [isEndingChat, setIsEndingChat] = useState(false);
 
+  // Pagination states
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+
   // File upload states
   const [showAttachmentMenu, setShowAttachmentMenu] = useState(false);
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -39,8 +47,12 @@ const Chat: React.FC = () => {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [filePreviews, setFilePreviews] = useState<string[]>([]);
   const [isRecordingVoice, setIsRecordingVoice] = useState(false);
+  const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
+  const [recordingDuration, setRecordingDuration] = useState(0);
+  const recordingIntervalRef = useRef<NodeJS.Timeout>();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout>();
   const unlockCheckIntervalRef = useRef<NodeJS.Timeout>();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -75,6 +87,32 @@ const Chat: React.FC = () => {
           messageIds.includes(msg.id) ? { ...msg, is_read: true } : msg
         )
       );
+    },
+    onConversationStatusChanged: (status, endedBy, diagnosis) => {
+      // Update the selected conversation status in real-time
+      if (selectedConversation) {
+        setSelectedConversation((prev) =>
+          prev ? { ...prev, status: status as any } : null
+        );
+
+        // Also update in the conversations list
+        setConversations((prev) =>
+          prev.map((conv) =>
+            conv.id === selectedConversation.id
+              ? { ...conv, status: status as any }
+              : conv
+          )
+        );
+
+        // Show notification to user
+        if (status === 'ended') {
+          toast.info('Chat has ended', {
+            description: endedBy === user?.id
+              ? 'You have ended this chat'
+              : 'The doctor has ended this chat',
+          });
+        }
+      }
     },
   });
 
@@ -114,7 +152,7 @@ const Chat: React.FC = () => {
             loadConversations(); // Refresh list
           }
         } catch (error) {
-          console.error('Error checking unlock:', error);
+          logger.error('Error checking unlock:', error);
         }
       };
 
@@ -140,7 +178,7 @@ const Chat: React.FC = () => {
       const conversationsList = Array.isArray(data) ? data : ((data as any).results || []);
       setConversations(conversationsList);
     } catch (error) {
-      console.error('Error loading conversations:', error);
+      logger.error('Error loading conversations:', error);
       setConversations([]); // Set empty array on error
     } finally {
       setIsLoading(false);
@@ -150,12 +188,19 @@ const Chat: React.FC = () => {
   const selectConversation = async (conversation: Conversation) => {
     setSelectedConversation(conversation);
     setShowConversationList(false);
+    setMessages([]);
+    setNextCursor(null);
+    setHasMore(false);
 
     try {
-      const data = await chatAPI.getMessages(conversation.id);
-      // Handle both array and paginated response formats
-      const msgs = Array.isArray(data) ? data : ((data as any).results || []);
+      const data = await chatAPI.getMessages(conversation.id, { limit: 50 });
+
+      // API returns messages newest-first, so we need to reverse for display
+      const msgs = data.results.reverse();
       setMessages(msgs);
+      setNextCursor(data.next_cursor);
+      setHasMore(data.has_more);
+
       scrollToBottom();
 
       // Mark unread messages as read
@@ -167,13 +212,65 @@ const Chat: React.FC = () => {
         markMessagesAsRead(unreadMessageIds);
       }
     } catch (error) {
-      console.error('Error loading messages:', error);
-      setMessages([]); // Set empty array on error
+      logger.error('Error loading messages:', error);
+      setMessages([]);
+    }
+  };
+
+  const loadMoreMessages = async () => {
+    if (!selectedConversation || !hasMore || isLoadingMore || !nextCursor) return;
+
+    setIsLoadingMore(true);
+
+    try {
+      // Save current scroll position
+      const container = messagesContainerRef.current;
+      const previousScrollHeight = container?.scrollHeight || 0;
+
+      const data = await chatAPI.getMessages(selectedConversation.id, {
+        cursor: nextCursor,
+        limit: 50
+      });
+
+      // Prepend older messages (reverse since API returns newest first)
+      const olderMessages = data.results.reverse();
+      setMessages((prev) => [...olderMessages, ...prev]);
+      setNextCursor(data.next_cursor);
+      setHasMore(data.has_more);
+
+      // Restore scroll position (maintain user's view)
+      setTimeout(() => {
+        if (container) {
+          const newScrollHeight = container.scrollHeight;
+          container.scrollTop = newScrollHeight - previousScrollHeight;
+        }
+      }, 0);
+    } catch (error) {
+      logger.error('Error loading more messages:', error);
+      toast.error('Failed to load older messages');
+    } finally {
+      setIsLoadingMore(false);
+    }
+  };
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const element = e.currentTarget;
+    // Load more when user scrolls to top
+    if (element.scrollTop === 0 && hasMore && !isLoadingMore) {
+      loadMoreMessages();
     }
   };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const getFileType = (file: File): 'image' | 'video' | 'audio' | 'document' => {
+    const mimeType = file.type;
+    if (mimeType.startsWith('image/')) return 'image';
+    if (mimeType.startsWith('video/')) return 'video';
+    if (mimeType.startsWith('audio/')) return 'audio';
+    return 'document';
   };
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -185,12 +282,16 @@ const Chat: React.FC = () => {
 
     // Check if chat is locked
     if (selectedConversation.status === 'locked') {
-      alert('This chat is locked until the appointment time.');
+      toast.error('Chat is locked', {
+        description: 'This chat will unlock at your appointment time.',
+      });
       return;
     }
 
     if (selectedConversation.status === 'ended') {
-      alert('This chat has ended.');
+      toast.error('Chat has ended', {
+        description: 'This consultation has been completed.',
+      });
       return;
     }
 
@@ -199,15 +300,50 @@ const Chat: React.FC = () => {
     setIsTyping(false);
     sendTypingIndicator(false);
 
-    // TODO: If files are selected, upload them first, then send with attachment URLs
+    // If files are selected, upload them first, then send with attachment URLs
     if (selectedFiles.length > 0) {
-      console.log('Would upload files:', selectedFiles);
-      // For now, just send text
-      handleCancelAllFiles();
-    }
+      setUploadingFile(true);
 
-    // Send via WebSocket for real-time delivery (only if has text)
-    if (content) {
+      try {
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const file = selectedFiles[i];
+          const fileType = getFileType(file);
+
+          logger.log('Uploading file:', file.name, fileType);
+
+          // Upload file with progress tracking
+          const uploadResult = await chatAPI.uploadFile(
+            file,
+            fileType,
+            (progressEvent: any) => {
+              const percentCompleted = Math.round(
+                (progressEvent.loaded * 100) / progressEvent.total
+              );
+              setUploadProgress(percentCompleted);
+            }
+          );
+
+          // Send message with attachment via WebSocket
+          sendWSMessage(
+            content || `Sent a ${fileType}`,
+            fileType,
+            uploadResult.url,
+            uploadResult.filename
+          );
+        }
+
+        handleCancelAllFiles();
+      } catch (error) {
+        logger.error('Error uploading file:', error);
+        toast.error('Upload failed', {
+          description: 'Failed to upload file. Please try again.',
+        });
+      } finally {
+        setUploadingFile(false);
+        setUploadProgress(0);
+      }
+    } else if (content) {
+      // Send text-only message via WebSocket
       sendWSMessage(content);
     }
   };
@@ -234,7 +370,9 @@ const Chat: React.FC = () => {
 
   const handleEndChat = async () => {
     if (!selectedConversation || !diagnosis.trim()) {
-      alert('Please enter a diagnosis before ending the chat.');
+      toast.error('Diagnosis required', {
+        description: 'Please enter a diagnosis before ending the chat.',
+      });
       return;
     }
 
@@ -245,10 +383,14 @@ const Chat: React.FC = () => {
       setShowDiagnosisModal(false);
       setDiagnosis('');
       loadConversations(); // Refresh list
-      alert('Chat ended successfully. Diagnosis has been submitted.');
+      toast.success('Chat ended successfully', {
+        description: 'Your diagnosis has been submitted.',
+      });
     } catch (error: any) {
-      console.error('Error ending chat:', error);
-      alert(error.response?.data?.error || 'Failed to end chat. Please try again.');
+      logger.error('Error ending chat:', error);
+      toast.error('Failed to end chat', {
+        description: error.response?.data?.error || 'Please try again.',
+      });
     } finally {
       setIsEndingChat(false);
     }
@@ -279,9 +421,7 @@ const Chat: React.FC = () => {
       });
     }
 
-    // TODO: Upload files to server
-    console.log('Files selected:', files.length, fileType);
-    alert(`File upload will be implemented in backend.\nSelected: ${files.length} file(s)`);
+    logger.log('Files selected:', files.length, fileType);
   };
 
   const handleRemoveFile = (index: number) => {
@@ -298,17 +438,124 @@ const Chat: React.FC = () => {
     if (audioInputRef.current) audioInputRef.current.value = '';
   };
 
-  const handleVoiceRecording = () => {
-    if (isRecordingVoice) {
+  const handleVoiceRecording = async () => {
+    if (isRecordingVoice && mediaRecorder) {
       // Stop recording
+      mediaRecorder.stop();
       setIsRecordingVoice(false);
-      // TODO: Implement stop recording and send
-      alert('Voice recording stopped. Will be implemented with MediaRecorder API');
+
+      // Clear duration interval
+      if (recordingIntervalRef.current) {
+        clearInterval(recordingIntervalRef.current);
+      }
+      setRecordingDuration(0);
+
+      toast.success('Recording stopped', {
+        description: 'Processing your voice message...',
+      });
     } else {
       // Start recording
-      setIsRecordingVoice(true);
-      // TODO: Implement voice recording
-      alert('Voice recording started. Will be implemented with MediaRecorder API');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        // Check for supported MIME types
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : MediaRecorder.isTypeSupported('audio/webm')
+          ? 'audio/webm'
+          : 'audio/mp4';
+
+        const recorder = new MediaRecorder(stream, { mimeType });
+        const audioChunks: Blob[] = [];
+
+        recorder.ondataavailable = (e) => {
+          if (e.data.size > 0) {
+            audioChunks.push(e.data);
+          }
+        };
+
+        recorder.onstop = async () => {
+          // Stop all audio tracks
+          stream.getTracks().forEach(track => track.stop());
+
+          // Create audio blob
+          const audioBlob = new Blob(audioChunks, { type: mimeType });
+
+          // Check file size (max 10MB)
+          if (audioBlob.size > 10 * 1024 * 1024) {
+            toast.error('Recording too large', {
+              description: 'Voice message must be less than 10MB.',
+            });
+            return;
+          }
+
+          // Create file from blob
+          const audioFile = new File(
+            [audioBlob],
+            `voice-${Date.now()}.${mimeType.includes('webm') ? 'webm' : 'mp4'}`,
+            { type: mimeType }
+          );
+
+          // Upload and send voice message
+          try {
+            setUploadingFile(true);
+            const uploadResult = await chatAPI.uploadFile(
+              audioFile,
+              'audio',
+              (progressEvent: any) => {
+                const percentCompleted = Math.round(
+                  (progressEvent.loaded * 100) / progressEvent.total
+                );
+                setUploadProgress(percentCompleted);
+              }
+            );
+
+            sendWSMessage(
+              'Voice message',
+              'audio',
+              uploadResult.url,
+              uploadResult.filename
+            );
+
+            toast.success('Voice message sent!');
+          } catch (error) {
+            logger.error('Error uploading voice message:', error);
+            toast.error('Upload failed', {
+              description: 'Failed to upload voice message. Please try again.',
+            });
+          } finally {
+            setUploadingFile(false);
+            setUploadProgress(0);
+          }
+        };
+
+        recorder.start();
+        setMediaRecorder(recorder);
+        setIsRecordingVoice(true);
+        setRecordingDuration(0);
+
+        // Start duration counter
+        recordingIntervalRef.current = setInterval(() => {
+          setRecordingDuration(prev => prev + 1);
+        }, 1000);
+
+        toast.success('Recording started', {
+          description: 'Tap the microphone again to stop and send.',
+        });
+
+      } catch (error: any) {
+        logger.error('Failed to start recording:', error);
+
+        if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+          toast.error('Microphone access denied', {
+            description: 'Please grant microphone permission to record voice messages.',
+          });
+        } else {
+          toast.error('Recording failed', {
+            description: 'Could not access microphone. Please try again.',
+          });
+        }
+      }
     }
   };
 
@@ -536,16 +783,49 @@ const Chat: React.FC = () => {
                 )}
 
                 {/* Messages */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+                <div
+                  ref={messagesContainerRef}
+                  onScroll={handleScroll}
+                  className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50"
+                >
+                  {/* Loading older messages indicator */}
+                  {isLoadingMore && (
+                    <div className="flex justify-center py-3">
+                      <div className="flex items-center space-x-2 text-gray-500">
+                        <Loader className="h-4 w-4 animate-spin" />
+                        <span className="text-sm">Loading older messages...</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Show indicator if there are more messages to load */}
+                  {hasMore && !isLoadingMore && (
+                    <div className="flex justify-center py-2">
+                      <button
+                        onClick={loadMoreMessages}
+                        className="text-sm text-primary-600 hover:text-primary-700 font-medium"
+                      >
+                        Load older messages
+                      </button>
+                    </div>
+                  )}
+
                   {messages.map((message) => {
                     const isOwnMessage = message.sender.id === user?.id;
                     const isSystemMessage = message.message_type === 'system';
 
                     if (isSystemMessage) {
+                      // Sanitize HTML to prevent XSS attacks
+                      const sanitizedContent = DOMPurify.sanitize(
+                        message.content
+                          .replace(/\n/g, '<br/>')
+                          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                      );
+
                       return (
                         <div key={message.id} className="flex justify-center">
                           <div className="max-w-md bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-800">
-                            <div dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                            <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
                           </div>
                         </div>
                       );
@@ -797,13 +1077,22 @@ const Chat: React.FC = () => {
                             <Send className="h-5 w-5" />
                           </button>
                         ) : (
-                          <button
-                            type="button"
-                            onClick={handleVoiceRecording}
-                            className={`${isRecordingVoice ? 'bg-red-600 animate-pulse' : 'bg-primary-600'} text-white p-2 rounded-full hover:bg-primary-700 transition`}
-                          >
-                            <Mic className="h-5 w-5" />
-                          </button>
+                          <div className="flex items-center space-x-2">
+                            {isRecordingVoice && (
+                              <div className="flex items-center space-x-2 bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                <span className="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                                <span>{Math.floor(recordingDuration / 60)}:{(recordingDuration % 60).toString().padStart(2, '0')}</span>
+                              </div>
+                            )}
+                            <button
+                              type="button"
+                              onClick={handleVoiceRecording}
+                              className={`${isRecordingVoice ? 'bg-red-600 animate-pulse' : 'bg-primary-600'} text-white p-2 rounded-full hover:bg-primary-700 transition`}
+                              title={isRecordingVoice ? 'Stop recording' : 'Start voice recording'}
+                            >
+                              <Mic className="h-5 w-5" />
+                            </button>
+                          </div>
                         )}
                       </form>
                     </>

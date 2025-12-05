@@ -6,6 +6,13 @@ from rest_framework_simplejwt.tokens import AccessToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from .models import Conversation, Message, TypingIndicator
 from users.models import User
+from .logging_utils import log_websocket_event, log_message_event, log_error
+from .websocket_throttle import (
+    ws_connection_limiter,
+    ws_message_limiter,
+    ws_typing_limiter,
+    ws_read_receipt_limiter
+)
 
 
 class ChatConsumer(AsyncWebsocketConsumer):
@@ -18,9 +25,28 @@ class ChatConsumer(AsyncWebsocketConsumer):
         self.user = None
 
         # Authenticate user via JWT token
-        token = self.scope.get('query_string', b'').decode('utf-8')
-        if token.startswith('token='):
-            token = token.split('token=')[1]
+        # Try to get token from subprotocol first (more secure), then fall back to query string
+        token = None
+
+        # Method 1: WebSocket subprotocol (preferred and secure)
+        subprotocols = self.scope.get('subprotocols', [])
+        if subprotocols:
+            # Format: ['Bearer', 'token_value'] or ['token_value']
+            if len(subprotocols) >= 2 and subprotocols[0].lower() in ['bearer', 'authorization']:
+                token = subprotocols[1]
+            elif len(subprotocols) == 1:
+                # Direct token without Bearer prefix
+                token = subprotocols[0]
+
+        # Method 2: Query string (legacy, less secure but kept for backward compatibility)
+        if not token:
+            query_string = self.scope.get('query_string', b'').decode('utf-8')
+            if query_string.startswith('token='):
+                token = query_string.split('token=')[1]
+
+        if not token:
+            await self.close(code=4001)  # No token provided
+            return
 
         try:
             # Validate JWT token
@@ -30,6 +56,12 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
             if not self.user:
                 await self.close(code=4001)
+                return
+
+            # Check connection rate limit
+            is_allowed = await self.check_connection_rate_limit()
+            if not is_allowed:
+                await self.close(code=4029)  # Too Many Requests
                 return
 
             # Verify user is part of conversation
@@ -45,6 +77,9 @@ class ChatConsumer(AsyncWebsocketConsumer):
             )
 
             await self.accept()
+
+            # Log successful connection
+            await self.log_ws_connection()
 
             # Send connection confirmation
             await self.send(text_data=json.dumps({
@@ -94,6 +129,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     async def handle_chat_message(self, data):
         """Handle chat message"""
+        # Check message rate limit
+        is_allowed = await self.check_message_rate_limit()
+        if not is_allowed:
+            await self.send(text_data=json.dumps({
+                'type': 'error',
+                'message': 'Rate limit exceeded. Please slow down.',
+                'error_code': 'RATE_LIMIT_EXCEEDED'
+            }))
+            return
+
         content = data.get('content', '').strip()
         if not content:
             return
@@ -122,6 +167,12 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     async def handle_typing_indicator(self, data):
         """Handle typing indicator"""
+        # Check typing indicator rate limit
+        is_allowed = await self.check_typing_rate_limit()
+        if not is_allowed:
+            # Silently ignore - no need to notify user for typing indicators
+            return
+
         is_typing = data.get('is_typing', False)
 
         # Update typing indicator in database
@@ -140,6 +191,12 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     async def handle_mark_read(self, data):
         """Handle marking messages as read"""
+        # Check read receipt rate limit
+        is_allowed = await self.check_read_receipt_rate_limit()
+        if not is_allowed:
+            # Silently ignore - no need to notify user for read receipts
+            return
+
         message_ids = data.get('message_ids', [])
         if message_ids:
             await self.mark_messages_read(message_ids)
@@ -181,6 +238,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 'message_ids': event['message_ids'],
                 'user_id': event['user_id']
             }))
+
+    async def conversation_status_changed(self, event):
+        """Handle conversation status change (e.g., chat ended)"""
+        await self.send(text_data=json.dumps({
+            'type': 'conversation_status_changed',
+            'conversation_id': event['conversation_id'],
+            'status': event['status'],
+            'ended_by': event.get('ended_by'),
+            'diagnosis': event.get('diagnosis')
+        }))
 
     # Database operations (sync to async)
 
@@ -262,8 +329,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 conversation_id=self.conversation_id,
                 user=self.user
             ).update(is_typing=False)
-        except:
-            pass
+        except TypingIndicator.DoesNotExist:
+            pass  # Expected case, no action needed
+        except Exception as e:
+            log_error(
+                'chat_consumer',
+                'clear_typing_indicator',
+                str(e),
+                conversation_id=str(self.conversation_id),
+                user_id=str(self.user.id) if self.user else None
+            )
 
     @database_sync_to_async
     def get_user_name(self):
@@ -273,10 +348,44 @@ class ChatConsumer(AsyncWebsocketConsumer):
         return self.user.email
 
     @database_sync_to_async
+    def log_ws_connection(self):
+        """Log WebSocket connection"""
+        log_websocket_event(
+            'ws_connected',
+            self.channel_name,
+            str(self.user.id) if self.user else None,
+            conversation_id=str(self.conversation_id)
+        )
+
+    @database_sync_to_async
+    def log_messages_read(self, message_ids, count):
+        """Log message read event"""
+        log_message_event(
+            'messages_read',
+            message_ids[0] if message_ids else '',
+            str(self.conversation_id),
+            str(self.user.id),
+            count=count,
+            message_ids=message_ids
+        )
+
+    @database_sync_to_async
+    def log_error(self, operation, error_msg, **extra):
+        """Log error event"""
+        log_error(
+            'chat_consumer',
+            operation,
+            error_msg,
+            conversation_id=str(self.conversation_id),
+            user_id=str(self.user.id) if self.user else None,
+            **extra
+        )
+
+    @database_sync_to_async
     def mark_messages_read(self, message_ids):
         """Mark messages as read"""
         try:
-            Message.objects.filter(
+            updated_count = Message.objects.filter(
                 id__in=message_ids,
                 conversation_id=self.conversation_id
             ).exclude(
@@ -285,5 +394,47 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 is_read=True,
                 read_at=timezone.now()
             )
-        except:
-            pass
+
+            # Log the read receipts
+            if updated_count > 0:
+                log_message_event(
+                    'messages_read',
+                    message_ids[0] if message_ids else '',
+                    str(self.conversation_id),
+                    str(self.user.id),
+                    count=updated_count,
+                    message_ids=message_ids
+                )
+        except Message.DoesNotExist:
+            pass  # No messages to mark
+        except Exception as e:
+            log_error(
+                'chat_consumer',
+                'mark_messages_read',
+                str(e),
+                conversation_id=str(self.conversation_id),
+                user_id=str(self.user.id) if self.user else None,
+                message_ids=message_ids
+            )
+
+    # Rate limiting helper methods
+
+    @database_sync_to_async
+    def check_connection_rate_limit(self) -> bool:
+        """Check if connection rate limit is exceeded"""
+        return ws_connection_limiter.allow_request(str(self.user.id))
+
+    @database_sync_to_async
+    def check_message_rate_limit(self) -> bool:
+        """Check if message rate limit is exceeded"""
+        return ws_message_limiter.allow_request(str(self.user.id))
+
+    @database_sync_to_async
+    def check_typing_rate_limit(self) -> bool:
+        """Check if typing indicator rate limit is exceeded"""
+        return ws_typing_limiter.allow_request(str(self.user.id))
+
+    @database_sync_to_async
+    def check_read_receipt_rate_limit(self) -> bool:
+        """Check if read receipt rate limit is exceeded"""
+        return ws_read_receipt_limiter.allow_request(str(self.user.id))

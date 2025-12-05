@@ -239,23 +239,34 @@ class ScheduleSlot(models.Model):
         """Validate slot"""
         from django.core.exceptions import ValidationError
 
+        # Validate consultation type
+        if not self.is_online and not self.is_in_person:
+            raise ValidationError('Slot must be available for online or in-person consultation')
+
         if self.start_datetime and self.end_datetime:
             if self.end_datetime <= self.start_datetime:
                 raise ValidationError('End time must be after start time')
 
-            # Check for overlapping slots
-            overlapping = ScheduleSlot.objects.filter(
-                doctor=self.doctor,
-                status='available',
-                start_datetime__lt=self.end_datetime,
-                end_datetime__gt=self.start_datetime
-            ).exclude(pk=self.pk)
+            # Check for overlapping slots with database-level locking
+            from django.db import transaction
 
-            if overlapping.exists():
-                raise ValidationError('This slot overlaps with an existing slot')
+            # Note: For bulk operations, we skip this check as it's handled differently
+            if not getattr(self, '_skip_overlap_check', False):
+                with transaction.atomic():
+                    overlapping = ScheduleSlot.objects.select_for_update().filter(
+                        doctor=self.doctor,
+                        status='available',
+                        start_datetime__lt=self.end_datetime,
+                        end_datetime__gt=self.start_datetime
+                    ).exclude(pk=self.pk)
+
+                    if overlapping.exists():
+                        raise ValidationError('This slot overlaps with an existing slot')
 
     def save(self, *args, **kwargs):
-        self.full_clean()
+        # Allow skipping validation for bulk creates (set _skip_validation=True)
+        if not getattr(self, '_skip_validation', False):
+            self.full_clean()
         super().save(*args, **kwargs)
 
     @property

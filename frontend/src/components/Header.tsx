@@ -48,11 +48,9 @@ const Header: React.FC = () => {
             href={isAuthenticated ? "/dashboard" : "/"}
             className="flex items-center gap-2 group"
           >
-            <div className="p-2 bg-gradient-to-br from-primary-600 to-blue-600 rounded-xl group-hover:shadow-lg transition-all group-hover:scale-105">
-              <Heart className="h-6 w-6 text-white" fill="currentColor" />
-            </div>
+            <img src="/logos/televisit_logo.svg" alt="TeleVisit" className="h-10 w-10 transition-all group-hover:scale-105" />
             <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-              TeleVisit24
+              TeleVisit
             </span>
           </Link>
 
@@ -87,7 +85,7 @@ const Header: React.FC = () => {
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  <span>{t('common.messages') || 'Messages'}</span>
+                  <span>{t('common.messages')}</span>
                 </Link>
               </nav>
             ) : (

@@ -21,6 +21,11 @@ from .serializers import (
     MessageListSerializer,
     TypingIndicatorSerializer
 )
+from .throttles import (
+    MessageRateThrottle,
+    FileUploadRateThrottle,
+    ConversationReadRateThrottle
+)
 from users.models import User
 from rest_framework.parsers import MultiPartParser, FormParser
 
@@ -29,18 +34,43 @@ class ConversationViewSet(viewsets.ModelViewSet):
     """ViewSet for managing conversations"""
     permission_classes = [IsAuthenticated]
     serializer_class = ConversationSerializer
+    throttle_classes = [ConversationReadRateThrottle]
 
     def get_queryset(self):
-        """Get conversations for the current user"""
+        """Get conversations for the current user - optimized to prevent N+1 queries"""
+        from django.db.models import Count, Q, Prefetch
+
         user = self.request.user
+
+        # Optimized queryset with annotations and prefetches
+        queryset = Conversation.objects.select_related(
+            'doctor',
+            'doctor__profile',
+            'patient',
+            'patient__profile',
+            'appointment',
+            'ended_by',
+            'ended_by__profile'
+        ).prefetch_related(
+            Prefetch(
+                'messages',
+                queryset=Message.objects.filter(is_deleted=False).select_related(
+                    'sender', 'sender__profile'
+                ).order_by('-created_at')[:1],
+                to_attr='latest_message_list'
+            )
+        ).annotate(
+            unread_count=Count(
+                'messages',
+                filter=Q(messages__is_read=False) & ~Q(messages__sender=user) & Q(messages__is_deleted=False)
+            )
+        )
+
         if user.is_doctor:
-            return Conversation.objects.filter(doctor=user).select_related(
-                'doctor', 'patient', 'appointment'
-            ).prefetch_related('messages')
+            return queryset.filter(doctor=user)
         elif user.is_patient:
-            return Conversation.objects.filter(patient=user).select_related(
-                'doctor', 'patient', 'appointment'
-            ).prefetch_related('messages')
+            return queryset.filter(patient=user)
+
         return Conversation.objects.none()
 
     def get_serializer_class(self):
@@ -134,6 +164,9 @@ class ConversationViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def end_chat(self, request, pk=None):
         """End chat and submit diagnosis (doctor only)"""
+        from channels.layers import get_channel_layer
+        from asgiref.sync import async_to_sync
+
         conversation = self.get_object()
         user = request.user
 
@@ -156,11 +189,27 @@ class ConversationViewSet(viewsets.ModelViewSet):
         conversation.end_chat(ended_by_user=user, diagnosis=diagnosis)
 
         # Create system message about chat ending
-        Message.objects.create(
+        system_message = Message.objects.create(
             conversation=conversation,
             sender=user,
             content=f"🏁 **Chat Ended**\n\n**Diagnosis:**\n{diagnosis}\n\n_This consultation has been completed._",
             message_type='system'
+        )
+
+        # Broadcast chat ended status to WebSocket group
+        channel_layer = get_channel_layer()
+        conversation_group_name = f'chat_{conversation.id}'
+
+        # Send conversation status update
+        async_to_sync(channel_layer.group_send)(
+            conversation_group_name,
+            {
+                'type': 'conversation_status_changed',
+                'conversation_id': str(conversation.id),
+                'status': conversation.status,
+                'ended_by': str(user.id),
+                'diagnosis': diagnosis
+            }
         )
 
         serializer = self.get_serializer(conversation)
@@ -190,13 +239,35 @@ class ConversationViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
 
 
+class UnreadCountView(APIView):
+    """Get total unread message count for authenticated user"""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+
+        # Get all conversations where user is a participant
+        if user.is_doctor:
+            conversations = Conversation.objects.filter(doctor=user)
+        elif user.is_patient:
+            conversations = Conversation.objects.filter(patient=user)
+        else:
+            return Response({'unread_count': 0})
+
+        # Sum up unread counts from all conversations
+        total_unread = sum(conv.get_unread_count(user) for conv in conversations)
+
+        return Response({'unread_count': total_unread})
+
+
 class MessageViewSet(viewsets.ModelViewSet):
     """ViewSet for managing messages"""
     permission_classes = [IsAuthenticated]
     serializer_class = MessageSerializer
+    throttle_classes = [MessageRateThrottle]
 
     def get_queryset(self):
-        """Get messages for conversations the user is part of"""
+        """Get messages for conversations the user is part of - optimized"""
         user = self.request.user
         conversation_id = self.request.query_params.get('conversation_id')
 
@@ -208,10 +279,19 @@ class MessageViewSet(viewsets.ModelViewSet):
             if user != conversation.doctor and user != conversation.patient:
                 return Message.objects.none()
 
+            # Order by -created_at for pagination (newest first for loading)
             return Message.objects.filter(
                 conversation=conversation,
                 is_deleted=False
-            ).select_related('sender', 'conversation').order_by('created_at')
+            ).select_related(
+                'sender',
+                'sender__profile',
+                'conversation',
+                'conversation__doctor',
+                'conversation__doctor__profile',
+                'conversation__patient',
+                'conversation__patient__profile'
+            ).order_by('-created_at')
 
         # Return messages from all user's conversations
         if user.is_doctor:
@@ -224,7 +304,50 @@ class MessageViewSet(viewsets.ModelViewSet):
         return Message.objects.filter(
             conversation__in=conversations,
             is_deleted=False
-        ).select_related('sender', 'conversation').order_by('-created_at')
+        ).select_related(
+            'sender',
+            'sender__profile',
+            'conversation'
+        ).order_by('-created_at')
+
+    def list(self, request, *args, **kwargs):
+        """List messages with cursor-based pagination"""
+        queryset = self.get_queryset()
+
+        # Get pagination parameters
+        limit = int(request.query_params.get('limit', 50))
+        limit = min(limit, 100)  # Max 100 messages per request
+
+        cursor = request.query_params.get('cursor')  # ISO timestamp
+
+        # Apply cursor filter (load messages older than cursor)
+        if cursor:
+            try:
+                from datetime import datetime
+                cursor_dt = datetime.fromisoformat(cursor.replace('Z', '+00:00'))
+                queryset = queryset.filter(created_at__lt=cursor_dt)
+            except (ValueError, AttributeError):
+                pass  # Invalid cursor, ignore
+
+        # Fetch limit + 1 to check if there are more messages
+        messages = list(queryset[:limit + 1])
+        has_more = len(messages) > limit
+
+        if has_more:
+            messages = messages[:limit]
+
+        # Serialize messages
+        serializer = self.get_serializer(messages, many=True)
+
+        # Get next cursor (oldest message timestamp)
+        next_cursor = messages[-1].created_at.isoformat() if messages and has_more else None
+
+        return Response({
+            'results': serializer.data,
+            'next_cursor': next_cursor,
+            'has_more': has_more,
+            'count': len(messages)
+        })
 
     def get_serializer_class(self):
         """Use lightweight serializer for list view"""
@@ -311,6 +434,7 @@ class FileUploadView(APIView):
 
     permission_classes = [IsAuthenticated]
     parser_classes = [MultiPartParser, FormParser]
+    throttle_classes = [FileUploadRateThrottle]
 
     def post(self, request):
         file_obj = request.FILES.get('file')
@@ -326,8 +450,15 @@ class FileUploadView(APIView):
 
         mime_type, encoding = mimetypes.guess_type(file_obj.name)
 
-        if mime_type != file_type:
-            return Response({'error': 'wrong file type provided'}, status=status.HTTP_400_BAD_REQUEST)
+        if not mime_type:
+            return Response({'error': 'could not detect file type'}, status=status.HTTP_400_BAD_REQUEST)
+
+        main, sub = mime_type.split("/")
+
+        if main != file_type:
+            return Response({
+                'error': f'Wrong file type provided. Expected {file_type}, got {main}'
+            }, status=status.HTTP_400_BAD_REQUEST)
 
         if not self.is_valid_file(ext, file_type):
             return Response({'error': 'Invalid file type'}, status=status.HTTP_400_BAD_REQUEST)

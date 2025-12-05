@@ -13,7 +13,7 @@ export interface Message {
   conversation_id: string;
   sender: User;
   content: string;
-  message_type: 'text' | 'image' | 'file' | 'system';
+  message_type: 'text' | 'image' | 'video' | 'audio' | 'document' | 'system';
   attachment_url?: string | null;
   attachment_name?: string;
   is_read: boolean;
@@ -46,9 +46,16 @@ export interface Conversation {
 export interface CreateMessagePayload {
   conversation: string;
   content: string;
-  message_type?: 'text' | 'image' | 'file';
+  message_type?: 'text' | 'image' | 'video' | 'audio' | 'document';
   attachment_url?: string;
   attachment_name?: string;
+}
+
+export interface UploadFileResponse {
+  url: string;
+  filename: string;
+  size: number;
+  type: string;
 }
 
 export interface GetOrCreateConversationPayload {
@@ -91,10 +98,21 @@ export const chatAPI = {
   },
 
   // Messages
-  getMessages: async (conversationId: string): Promise<Message[]> => {
-    const response = await api.get('/chat/messages/', {
-      params: { conversation_id: conversationId },
-    });
+  getMessages: async (
+    conversationId: string,
+    options?: { cursor?: string | null; limit?: number }
+  ): Promise<{ results: Message[]; next_cursor: string | null; has_more: boolean; count: number }> => {
+    const params: any = { conversation_id: conversationId };
+
+    if (options?.limit) {
+      params.limit = options.limit;
+    }
+
+    if (options?.cursor) {
+      params.cursor = options.cursor;
+    }
+
+    const response = await api.get('/chat/messages/', { params });
     return response.data;
   },
 
@@ -115,6 +133,26 @@ export const chatAPI = {
 
   deleteMessage: async (messageId: string): Promise<void> => {
     await api.delete(`/chat/messages/${messageId}/soft_delete/`);
+  },
+
+  // File Upload
+  uploadFile: async (
+    file: File,
+    fileType: 'image' | 'video' | 'audio' | 'document',
+    onUploadProgress?: (progressEvent: any) => void
+  ): Promise<UploadFileResponse> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('type', fileType);
+
+    const response = await api.post('/chat/upload/', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      onUploadProgress,
+    });
+
+    return response.data;
   },
 };
 

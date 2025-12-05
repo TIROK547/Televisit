@@ -14,10 +14,8 @@ const Footer: React.FC = () => {
           {/* Brand Section */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="p-2 bg-gradient-to-br from-primary-600 to-blue-600 rounded-xl">
-                <Heart className="h-6 w-6 text-white" fill="currentColor" />
-              </div>
-              <span className="text-xl font-bold text-white">TeleVisit24</span>
+              <img src="/logos/televisit_logo.svg" alt="TeleVisit" className="h-10 w-10" />
+              <span className="text-xl font-bold text-white">TeleVisit</span>
             </div>
             <p className="text-sm text-gray-400 mb-4">
               Your trusted partner for online healthcare consultations. Connect with verified doctors anytime, anywhere.
@@ -139,7 +137,7 @@ const Footer: React.FC = () => {
         <div className="pt-8 border-t border-gray-700">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-400">
-              © {currentYear} TeleVisit24. All rights reserved.
+              © {currentYear} TeleVisit. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-6">
               <Link href="/privacy" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">

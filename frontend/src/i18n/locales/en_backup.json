@@ -35,7 +35,7 @@
     "signUp": "Sign Up",
     "signInTitle": "Sign in to continue your healthcare journey",
     "signUpTitle": "Create your account",
-    "joinTitle": "Join TeleVisit24",
+    "joinTitle": "Join TeleVisit",
     "alreadyHaveAccount": "Already have an account?",
     "dontHaveAccount": "Don't have an account?",
     "forgotPassword": "Forgot your password?",
@@ -276,7 +276,7 @@
   },
   "footer": {
     "aboutUs": "About Us",
-    "aboutText": "TeleVisit24 connects patients with certified doctors through secure video consultations, making healthcare accessible anytime, anywhere.",
+    "aboutText": "TeleVisit connects patients with certified doctors through secure video consultations, making healthcare accessible anytime, anywhere.",
     "quickLinks": "Quick Links",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
@@ -287,6 +287,6 @@
     "contactPhone": "Phone",
     "contactAddress": "Address",
     "followUs": "Follow Us",
-    "copyright": "© 2025 TeleVisit24. All rights reserved."
+    "copyright": "© 2025 TeleVisit. All rights reserved."
   }
 }

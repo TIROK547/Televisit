@@ -54,9 +54,7 @@ const Login: React.FC = () => {
         {/* Logo & Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center justify-center group">
-            <div className="bg-gradient-to-br from-primary-600 to-blue-600 p-4 rounded-2xl shadow-2xl group-hover:shadow-3xl transition-shadow group-hover:scale-105 transform duration-300">
-              <Heart className="h-12 w-12 text-white" fill="currentColor" />
-            </div>
+            <img src="/logos/televisit_logo.svg" alt="TeleVisit" className="h-20 w-20 transition-all group-hover:scale-105" />
           </Link>
 
           <h2 className="mt-8 text-4xl font-extrabold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">

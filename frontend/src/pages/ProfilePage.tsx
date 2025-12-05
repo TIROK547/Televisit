@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
-import { User, Phone, MapPin, Calendar, Save, Camera } from 'lucide-react';
+import { User, Phone, MapPin, Calendar, Save, Camera, DollarSign, Video } from 'lucide-react';
 import api from '../services/api';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -13,7 +13,8 @@ const ProfilePage: React.FC = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  
+  const [isDoctorProfileLoading, setIsDoctorProfileLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
@@ -27,6 +28,13 @@ const ProfilePage: React.FC = () => {
     state: '',
     country: '',
     postal_code: '',
+  });
+
+  const [doctorData, setDoctorData] = useState({
+    is_available_online: false,
+    is_available_in_person: false,
+    price_per_visit_online: '',
+    price_per_visit_in_person: '',
   });
 
   useEffect(() => {
@@ -46,12 +54,48 @@ const ProfilePage: React.FC = () => {
         postal_code: user.profile.postal_code || '',
       });
     }
+
+    // Fetch doctor profile if user is a doctor
+    if (user?.role === 'doctor') {
+      fetchDoctorProfile();
+    }
   }, [user]);
+
+  const fetchDoctorProfile = async () => {
+    setIsDoctorProfileLoading(true);
+    try {
+      const response = await api.get('/doctors/me/');
+      if (response.data) {
+        setDoctorData({
+          is_available_online: response.data.is_available_online ?? false,
+          is_available_in_person: response.data.is_available_in_person ?? false,
+          price_per_visit_online: response.data.price_per_visit_online
+            ? (response.data.price_per_visit_online / 100).toFixed(2)
+            : '',
+          price_per_visit_in_person: response.data.price_per_visit_in_person
+            ? (response.data.price_per_visit_in_person / 100).toFixed(2)
+            : '',
+        });
+      }
+    } catch (error) {
+      console.error('Error fetching doctor profile:', error);
+    } finally {
+      setIsDoctorProfileLoading(false);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
+    });
+  };
+
+  const handleDoctorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value, type, checked } = e.target;
+    setDoctorData({
+      ...doctorData,
+      [name]: type === 'checkbox' ? checked : value
     });
   };
 
@@ -61,7 +105,24 @@ const ProfilePage: React.FC = () => {
     setSuccess(false);
 
     try {
+      // Update user profile
       await api.patch('/users/me/update/', formData);
+
+      // Update doctor profile if user is a doctor
+      if (user?.role === 'doctor') {
+        const doctorPayload = {
+          is_available_online: doctorData.is_available_online,
+          is_available_in_person: doctorData.is_available_in_person,
+          price_per_visit_online: doctorData.price_per_visit_online
+            ? Math.round(parseFloat(doctorData.price_per_visit_online) * 100)
+            : 0,
+          price_per_visit_in_person: doctorData.price_per_visit_in_person
+            ? Math.round(parseFloat(doctorData.price_per_visit_in_person) * 100)
+            : 0,
+        };
+        await api.patch('/doctors/me/', doctorPayload);
+      }
+
       await refreshUser();
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
@@ -305,6 +366,103 @@ const ProfilePage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Doctor Pricing (Only for doctors) */}
+          {user?.role === 'doctor' && (
+            <div className="card">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <DollarSign className="h-5 w-5 mr-2" />
+                Consultation Pricing
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Set your default consultation prices. These will be used when creating new time slots.
+              </p>
+
+              <div className="space-y-4">
+                {/* Online Consultation */}
+                <div>
+                  <label className="flex items-center space-x-2 mb-3">
+                    <input
+                      type="checkbox"
+                      name="is_available_online"
+                      checked={doctorData.is_available_online}
+                      onChange={handleDoctorChange}
+                      className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+                    />
+                    <Video className="h-5 w-5 text-gray-600" />
+                    <span className="text-sm font-medium text-gray-700">
+                      Available for Online Consultations
+                    </span>
+                  </label>
+
+                  {doctorData.is_available_online && (
+                    <div className="ml-11">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Online Consultation Price (USD) *
+                      </label>
+                      <div className="relative max-w-xs">
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                          $
+                        </span>
+                        <input
+                          type="number"
+                          name="price_per_visit_online"
+                          value={doctorData.price_per_visit_online}
+                          onChange={handleDoctorChange}
+                          className="input-field pl-8"
+                          min="0"
+                          step="0.01"
+                          placeholder="50.00"
+                          required={doctorData.is_available_online}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* In-Person Consultation */}
+                <div>
+                  <label className="flex items-center space-x-2 mb-3">
+                    <input
+                      type="checkbox"
+                      name="is_available_in_person"
+                      checked={doctorData.is_available_in_person}
+                      onChange={handleDoctorChange}
+                      className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+                    />
+                    <MapPin className="h-5 w-5 text-gray-600" />
+                    <span className="text-sm font-medium text-gray-700">
+                      Available for In-Person Visits
+                    </span>
+                  </label>
+
+                  {doctorData.is_available_in_person && (
+                    <div className="ml-11">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        In-Person Visit Price (USD) *
+                      </label>
+                      <div className="relative max-w-xs">
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                          $
+                        </span>
+                        <input
+                          type="number"
+                          name="price_per_visit_in_person"
+                          value={doctorData.price_per_visit_in_person}
+                          onChange={handleDoctorChange}
+                          className="input-field pl-8"
+                          min="0"
+                          step="0.01"
+                          placeholder="80.00"
+                          required={doctorData.is_available_in_person}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Action Buttons */}
           <div className="flex items-center justify-between">

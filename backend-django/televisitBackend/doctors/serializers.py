@@ -153,6 +153,8 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
     doctor_name = serializers.SerializerMethodField()
     duration_minutes = serializers.ReadOnlyField()
     price_display = serializers.SerializerMethodField()
+    # Make price optional - will use doctor profile default if not provided
+    price = serializers.IntegerField(required=False, allow_null=True, min_value=0)
 
     class Meta:
         model = ScheduleSlot
@@ -163,7 +165,7 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
             'status', 'price', 'price_display',
             'notes', 'created_at', 'updated_at'
         ]
-        read_only_fields = ['id', 'doctor', 'status', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'doctor', 'status', 'price_display', 'created_at', 'updated_at']
 
     def get_doctor_name(self, obj):
         return obj.doctor.profile.get_full_name()
@@ -173,6 +175,12 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
 
     def validate(self, data):
         """Validate slot creation"""
+        # Validate consultation type
+        if not data.get('is_online') and not data.get('is_in_person'):
+            raise serializers.ValidationError(
+                "At least one consultation type (online or in-person) must be selected"
+            )
+
         start = data.get('start_datetime')
         end = data.get('end_datetime')
 
@@ -197,23 +205,33 @@ class ScheduleSlotSerializer(serializers.ModelSerializer):
         return data
 
     def create(self, validated_data):
-        """Auto-set price from doctor's profile"""
+        """Auto-set price from doctor's profile if not provided"""
         # Get doctor from context (passed in view)
         doctor = self.context.get('doctor')
         if not doctor and 'request' in self.context:
             doctor = self.context['request'].user
-        
+
         if not doctor:
             raise serializers.ValidationError("Doctor is required")
-        
-        is_online = validated_data.get('is_online', True)
 
-        # Get price from doctor's profile
-        if is_online:
-            validated_data['price'] = doctor.doctor_profile.price_per_visit_online
-        else:
-            validated_data['price'] = doctor.doctor_profile.price_per_visit_in_person
-        
+        # Check if doctor has a profile
+        try:
+            doctor_profile = doctor.doctor_profile
+        except DoctorProfile.DoesNotExist:
+            raise serializers.ValidationError(
+                "Please complete your doctor profile before creating slots"
+            )
+
+        # Use provided price OR fall back to doctor's profile default price
+        if 'price' not in validated_data or validated_data.get('price') is None:
+            is_online = validated_data.get('is_online', True)
+
+            # Get default price from doctor's profile
+            if is_online:
+                validated_data['price'] = doctor_profile.price_per_visit_online
+            else:
+                validated_data['price'] = doctor_profile.price_per_visit_in_person
+
         # Set doctor in validated_data for model creation
         validated_data['doctor'] = doctor
 
@@ -229,6 +247,8 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
     slot_duration = serializers.IntegerField(min_value=15, max_value=240)
     is_online = serializers.BooleanField(default=True)
     is_in_person = serializers.BooleanField(default=False)
+    price = serializers.IntegerField(required=False, allow_null=True, min_value=0,
+                                     help_text="Price in cents. If not provided, uses doctor's profile default")
     repeat_days = serializers.IntegerField(
         min_value=0,
         max_value=90,
@@ -238,18 +258,31 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
 
     def validate(self, data):
         """Validate bulk slot creation"""
+        # Validate consultation type
+        if not data.get('is_online') and not data.get('is_in_person'):
+            raise serializers.ValidationError(
+                "At least one consultation type (online or in-person) must be selected"
+            )
+
         if data['end_time'] <= data['start_time']:
             raise serializers.ValidationError(
                 "End time must be after start time"
             )
 
-        # Calculate total duration
-        start_datetime = timezone.make_aware(
-            timezone.datetime.combine(data['date'], data['start_time'])
-        )
-        end_datetime = timezone.make_aware(
-            timezone.datetime.combine(data['date'], data['end_time'])
-        )
+        # Calculate total duration with proper timezone handling
+        dt_start = timezone.datetime.combine(data['date'], data['start_time'])
+        dt_end = timezone.datetime.combine(data['date'], data['end_time'])
+
+        # Make timezone-aware only if naive
+        if timezone.is_naive(dt_start):
+            start_datetime = timezone.make_aware(dt_start)
+        else:
+            start_datetime = dt_start
+
+        if timezone.is_naive(dt_end):
+            end_datetime = timezone.make_aware(dt_end)
+        else:
+            end_datetime = dt_end
 
         total_minutes = (end_datetime - start_datetime).total_seconds() / 60
 
@@ -262,6 +295,14 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
 
     def create_slots(self, doctor):
         """Create multiple slots based on the schedule"""
+        # Check if doctor has a profile
+        try:
+            doctor_profile = doctor.doctor_profile
+        except DoctorProfile.DoesNotExist:
+            raise serializers.ValidationError(
+                "Please complete your doctor profile before creating slots"
+            )
+
         slots_created = []
         date = self.validated_data['date']
         start_time = self.validated_data['start_time']
@@ -269,11 +310,16 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
         slot_duration = self.validated_data['slot_duration']
         repeat_days = self.validated_data.get('repeat_days', 0)
 
-        # Determine price
-        if self.validated_data['is_online']:
-            price = doctor.doctor_profile.price_per_visit_online
+        # Determine price: use provided price OR doctor's profile default
+        custom_price = self.validated_data.get('price')
+        if custom_price is not None:
+            price = custom_price
         else:
-            price = doctor.doctor_profile.price_per_visit_in_person
+            # Use doctor's profile default price
+            if self.validated_data['is_online']:
+                price = doctor_profile.price_per_visit_online
+            else:
+                price = doctor_profile.price_per_visit_in_person
 
         # Generate slots for each day
         for day_offset in range(repeat_days + 1):
@@ -285,10 +331,16 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
 
             # Create slots for this day
             current_time = start_time
+            first_slot_of_day = True
+
             while True:
-                slot_start = timezone.make_aware(
-                    timezone.datetime.combine(current_date, current_time)
-                )
+                # Create datetime and make timezone-aware if needed
+                dt = timezone.datetime.combine(current_date, current_time)
+                if timezone.is_naive(dt):
+                    slot_start = timezone.make_aware(dt)
+                else:
+                    slot_start = dt
+
                 slot_end = slot_start + timedelta(minutes=slot_duration)
 
                 # Check if we've exceeded the end time
@@ -297,11 +349,17 @@ class BulkScheduleSlotSerializer(serializers.Serializer):
 
                 # Skip if slot is in the past
                 if slot_start < timezone.now():
+                    # If first slot of the day is in the past, skip entire day
+                    if first_slot_of_day:
+                        break
+
                     current_time = (
                             timezone.datetime.combine(current_date, current_time) +
                             timedelta(minutes=slot_duration)
                     ).time()
                     continue
+
+                first_slot_of_day = False
 
                 # Create the slot
                 slot = ScheduleSlot.objects.create(

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import type { Message } from '../services/chat';
+import logger from '../utils/logger';
 
 interface WebSocketMessage {
   type: string;
@@ -15,6 +16,7 @@ interface UseChatWebSocketOptions {
   onMessage?: (message: Message) => void;
   onTyping?: (userId: string, userName: string, isTyping: boolean) => void;
   onMessagesRead?: (messageIds: string[], userId: string) => void;
+  onConversationStatusChanged?: (status: string, endedBy?: string, diagnosis?: string) => void;
   onError?: (error: Event) => void;
   onClose?: () => void;
 }
@@ -26,6 +28,7 @@ export const useChatWebSocket = ({
   onMessage,
   onTyping,
   onMessagesRead,
+  onConversationStatusChanged,
   onError,
   onClose,
 }: UseChatWebSocketOptions) => {
@@ -40,6 +43,7 @@ export const useChatWebSocket = ({
   const onMessageRef = useRef(onMessage);
   const onTypingRef = useRef(onTyping);
   const onMessagesReadRef = useRef(onMessagesRead);
+  const onConversationStatusChangedRef = useRef(onConversationStatusChanged);
   const onErrorRef = useRef(onError);
   const onCloseRef = useRef(onClose);
 
@@ -48,9 +52,10 @@ export const useChatWebSocket = ({
     onMessageRef.current = onMessage;
     onTypingRef.current = onTyping;
     onMessagesReadRef.current = onMessagesRead;
+    onConversationStatusChangedRef.current = onConversationStatusChanged;
     onErrorRef.current = onError;
     onCloseRef.current = onClose;
-  }, [onMessage, onTyping, onMessagesRead, onError, onClose]);
+  }, [onMessage, onTyping, onMessagesRead, onConversationStatusChanged, onError, onClose]);
 
   const connect = useCallback(() => {
     // Don't connect if no conversation ID
@@ -69,11 +74,12 @@ export const useChatWebSocket = ({
         return;
       }
 
-      const wsUrl = `${WS_BASE_URL}/ws/chat/${conversationId}/?token=${token}`;
-      const ws = new WebSocket(wsUrl);
+      // Use WebSocket subprotocol for secure token passing (not in URL)
+      const wsUrl = `${WS_BASE_URL}/ws/chat/${conversationId}/`;
+      const ws = new WebSocket(wsUrl, [token]);
 
       ws.onopen = () => {
-        console.log('WebSocket connected');
+        logger.log('WebSocket connected');
         setIsConnected(true);
         setError(null);
         reconnectAttemptsRef.current = 0;
@@ -85,7 +91,7 @@ export const useChatWebSocket = ({
 
           switch (data.type) {
             case 'connection_established':
-              console.log('Chat connection established');
+              logger.log('Chat connection established');
               break;
 
             case 'chat_message':
@@ -106,20 +112,30 @@ export const useChatWebSocket = ({
               }
               break;
 
+            case 'conversation_status_changed':
+              if (data.status && onConversationStatusChangedRef.current) {
+                onConversationStatusChangedRef.current(
+                  data.status,
+                  data.ended_by,
+                  data.diagnosis
+                );
+              }
+              break;
+
             case 'error':
-              console.error('WebSocket error:', data);
+              logger.error('WebSocket error:', data);
               break;
 
             default:
-              console.log('Unknown message type:', data.type);
+              logger.log('Unknown message type:', data.type);
           }
         } catch (err) {
-          console.error('Error parsing WebSocket message:', err);
+          logger.error('Error parsing WebSocket message:', err);
         }
       };
 
       ws.onerror = (event) => {
-        console.error('WebSocket error:', event);
+        logger.error('WebSocket error:', event);
         setError('WebSocket connection error');
         if (onErrorRef.current) {
           onErrorRef.current(event);
@@ -127,7 +143,7 @@ export const useChatWebSocket = ({
       };
 
       ws.onclose = (event) => {
-        console.log('WebSocket closed:', event.code, event.reason);
+        logger.log('WebSocket closed:', event.code, event.reason);
         setIsConnected(false);
 
         if (onCloseRef.current) {
@@ -137,7 +153,7 @@ export const useChatWebSocket = ({
         // Attempt to reconnect if not closed intentionally
         if (event.code !== 1000 && reconnectAttemptsRef.current < maxReconnectAttempts) {
           const delay = Math.min(1000 * Math.pow(2, reconnectAttemptsRef.current), 30000);
-          console.log(`Reconnecting in ${delay}ms... (attempt ${reconnectAttemptsRef.current + 1})`);
+          logger.log(`Reconnecting in ${delay}ms... (attempt ${reconnectAttemptsRef.current + 1})`);
 
           reconnectTimeoutRef.current = setTimeout(() => {
             reconnectAttemptsRef.current += 1;
@@ -148,7 +164,7 @@ export const useChatWebSocket = ({
 
       wsRef.current = ws;
     } catch (err) {
-      console.error('Error creating WebSocket:', err);
+      logger.error('Error creating WebSocket:', err);
       setError('Failed to create WebSocket connection');
     }
   }, [conversationId]); // Only conversationId in deps - callbacks use refs
@@ -166,17 +182,22 @@ export const useChatWebSocket = ({
     setIsConnected(false);
   }, []);
 
-  const sendMessage = useCallback((content: string, messageType: string = 'text') => {
-    console.log('Attempting to send message:', { content, readyState: wsRef.current?.readyState });
+  const sendMessage = useCallback((
+    content: string,
+    messageType: string = 'text',
+    attachmentUrl?: string,
+    attachmentName?: string
+  ) => {
+    logger.log('Attempting to send message:', { content, messageType, readyState: wsRef.current?.readyState });
 
     if (!wsRef.current) {
-      console.error('WebSocket ref is null');
+      logger.error('WebSocket ref is null');
       setError('WebSocket not initialized');
       return false;
     }
 
     if (wsRef.current.readyState !== WebSocket.OPEN) {
-      console.error('WebSocket is not open. State:', wsRef.current.readyState);
+      logger.error('WebSocket is not open. State:', wsRef.current.readyState);
       setError('WebSocket is not connected');
       return false;
     }
@@ -186,13 +207,15 @@ export const useChatWebSocket = ({
         type: 'chat_message',
         content,
         message_type: messageType,
+        attachment_url: attachmentUrl,
+        attachment_name: attachmentName,
       });
-      console.log('Sending message payload:', payload);
+      logger.log('Sending message payload:', payload);
       wsRef.current.send(payload);
-      console.log('Message sent successfully');
+      logger.log('Message sent successfully');
       return true;
     } catch (err) {
-      console.error('Error sending message:', err);
+      logger.error('Error sending message:', err);
       setError('Failed to send message');
       return false;
     }

@@ -14,7 +14,12 @@
       "Bash(npm run dev:*)",
       "Bash(bin/pip list:*)",
       "Bash(pip install:*)",
-      "Bash(systemctl status:*)"
+      "Bash(systemctl status:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(pgrep:*)",
+      "Bash(pkill:*)",
+      "Bash(curl:*)"
     ],
     "deny": [],
     "ask": []

@@ -3,7 +3,7 @@ import '../index.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'TeleVisit24 - Online Healthcare',
+  title: 'TeleVisit - Online Healthcare',
   description: 'Connect with healthcare professionals online',
 };
 

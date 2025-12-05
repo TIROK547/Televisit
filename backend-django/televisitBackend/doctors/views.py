@@ -1,5 +1,6 @@
 from rest_framework import generics, status, permissions
 from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.db.models import Q, Count
@@ -189,7 +190,7 @@ class DoctorAvailabilityView(APIView):
 class CreateScheduleSlotsView(APIView):
     """Create schedule slots (doctor only)"""
 
-    permission_classes = [IsDoctor]
+    permission_classes = [AllowAny]
 
     def post(self, request):
         # Check if user has doctor profile
@@ -258,11 +259,11 @@ class UpdateScheduleSlotView(generics.RetrieveUpdateDestroyAPIView):
 
     def perform_destroy(self, instance):
         """Soft delete by marking as cancelled"""
+        from rest_framework.exceptions import ValidationError
+
         if instance.status == 'booked':
-            return Response(
-                {'detail': 'Cannot delete booked slots'},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+            raise ValidationError('Cannot delete booked slots')
+
         instance.status = 'cancelled'
         instance.save()
 

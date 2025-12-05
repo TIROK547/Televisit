@@ -16,6 +16,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv(
 
 # Application definition
 INSTALLED_APPS = [
+    'jazzmin',  # Modern admin theme - must be before django.contrib.admin
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -123,7 +124,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024  # 20MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024  # 20MB
 
 ALLOWED_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp']
-ALLOWED_VIDEO_EXTENSIONS = ['.mp4', '.webm', '.mov']
+ALLOWED_VIDEO_EXTENSIONS = ['.mp4', '.webm', '.mov', '.mkv']
 ALLOWED_AUDIO_EXTENSIONS = ['.mp3', '.wav', '.ogg', '.m4a', '.webm']
 ALLOWED_DOCUMENT_EXTENSIONS = ['.pdf', '.doc', '.docx', '.txt', '.xls', '.xlsx']
 
@@ -136,6 +137,101 @@ MAX_FILE_SIZE = {
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ============================================
+# JAZZMIN ADMIN THEME CONFIGURATION
+# ============================================
+JAZZMIN_SETTINGS = {
+    # Site branding
+    "site_title": "TeleVisit Admin",
+    "site_header": "TeleVisit Administration",
+    "site_brand": "TeleVisit",
+    "site_logo": None,  # Can add logo path later if needed
+    "site_icon": None,
+    "welcome_sign": "Welcome to TeleVisit Admin Panel",
+
+    # Copyright
+    "copyright": "TeleVisit Healthcare Platform",
+
+    # Search model
+    "search_model": ["auth.User", "users.User"],
+
+    # Links to add to top menu
+    "topmenu_links": [
+        {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"name": "Visit Site", "url": "/", "new_window": True},
+    ],
+
+    # Show/hide sidebar
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    # Hide these apps
+    "hide_apps": [],
+    "hide_models": [],
+
+    # Order apps
+    "order_with_respect_to": ["users", "doctors", "appointments", "chat", "auth"],
+
+    # Custom icons for models
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "users.User": "fas fa-user-circle",
+        "doctors.Doctor": "fas fa-user-md",
+        "appointments.Appointment": "fas fa-calendar-check",
+        "chat.Conversation": "fas fa-comments",
+        "chat.Message": "fas fa-comment",
+    },
+
+    # UI Tweaks
+    "show_ui_builder": False,
+    "changeform_format": "horizontal_tabs",
+    "changeform_format_overrides": {
+        "auth.user": "collapsible",
+        "auth.group": "vertical_tabs",
+    },
+
+    # Custom CSS/JS
+    "custom_css": None,
+    "custom_js": None,
+
+    # Language settings
+    "language_chooser": False,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "navbar_small_text": False,
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+    "brand_colour": False,
+    "accent": "accent-primary",
+    "navbar": "navbar-white navbar-light",
+    "no_navbar_border": False,
+    "navbar_fixed": False,
+    "layout_boxed": False,
+    "footer_fixed": False,
+    "sidebar_fixed": False,
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_child_indent": False,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_flat_style": False,
+    "theme": "default",
+    "dark_mode_theme": None,
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success"
+    }
+}
 
 # ============================================
 # REST FRAMEWORK CONFIGURATION
@@ -160,6 +256,15 @@ REST_FRAMEWORK = {
         'rest_framework.renderers.JSONRenderer',
     ),
     'TEST_REQUEST_DEFAULT_FORMAT': 'json',
+    'DEFAULT_THROTTLE_CLASSES': [
+        'chat.throttles.BurstRateThrottle',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'messages': '60/min',
+        'file_upload': '10/hour',
+        'conversation_read': '100/min',
+        'burst': '10/sec',
+    },
 }
 
 # ============================================

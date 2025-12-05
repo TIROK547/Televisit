@@ -339,7 +339,7 @@ const Home: React.FC = () => {
             <span className="block">Healthcare Experience?</span>
           </h2>
           <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Join thousands of satisfied patients who trust TeleVisit24 for their medical needs
+            Join thousands of satisfied patients who trust TeleVisit for their medical needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
