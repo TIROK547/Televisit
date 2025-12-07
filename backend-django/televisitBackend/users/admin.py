@@ -1,7 +1,11 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import Group
 from django.utils.html import format_html
 from .models import User, Profile, EmailVerificationToken, PasswordResetToken
+
+# Unregister the Group model from admin (optional - only if you're not using it)
+# admin.site.unregister(Group)
 
 
 @admin.register(User)

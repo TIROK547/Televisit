@@ -81,6 +81,14 @@ class AppointmentAdmin(admin.ModelAdmin):
 
     readonly_fields = ['created_at', 'updated_at', 'completed_at', 'cancelled_at']
 
+    # Use raw_id_fields for ForeignKeys to avoid slow dropdown rendering
+    raw_id_fields = ['patient', 'doctor', 'slot']
+
+    # Improve queryset performance
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related('patient', 'patient__profile', 'doctor', 'doctor__profile', 'slot')
+
     def id_short(self, obj):
         return str(obj.id)[:8]
 

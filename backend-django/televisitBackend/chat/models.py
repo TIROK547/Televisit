@@ -141,7 +141,7 @@ class Conversation(models.Model):
         return False
 
     def end_chat(self, ended_by_user, diagnosis=''):
-        """End the chat"""
+        """End the chat and mark appointment as completed"""
         self.status = 'ended'
         self.chat_ended_at = timezone.now()
         self.ended_by = ended_by_user
@@ -152,6 +152,13 @@ class Conversation(models.Model):
             'status', 'chat_ended_at', 'ended_by',
             'diagnosis', 'diagnosis_completed_at'
         ])
+
+        # Update the associated appointment to completed status
+        if self.appointment:
+            self.appointment.status = 'completed'
+            self.appointment.completed_at = timezone.now()
+            self.appointment.diagnosis = diagnosis
+            self.appointment.save(update_fields=['status', 'completed_at', 'diagnosis'])
 
 
 class Message(models.Model):
