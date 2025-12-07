@@ -49,7 +49,7 @@ const Header: React.FC = () => {
             className="flex items-center gap-2 group"
           >
             <img src="/logos/televisit_logo.svg" alt="TeleVisit" className="h-10 w-10 transition-all group-hover:scale-105" />
-            <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+            <span className="text-xl font-bold text-gray-900">
               TeleVisit
             </span>
           </Link>
@@ -80,13 +80,6 @@ const Header: React.FC = () => {
                   <Calendar className="h-4 w-4" />
                   <span>{t('common.dashboard')}</span>
                 </Link>
-                <Link
-                  href="/chat"
-                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  <span>{t('common.messages')}</span>
-                </Link>
               </nav>
             ) : (
               <nav className="hidden md:flex items-center gap-1">
@@ -94,7 +87,7 @@ const Header: React.FC = () => {
                   href="/"
                   className={`px-4 py-2 rounded-xl font-semibold transition-all ${
                     isActive('/')
-                      ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
+                      ? 'bg-primary-50 text-primary-600 border border-primary-200'
                       : 'text-gray-700 hover:bg-gray-100'
                   }`}
                 >
@@ -104,7 +97,7 @@ const Header: React.FC = () => {
                   href="/doctors"
                   className={`px-4 py-2 rounded-xl font-semibold transition-all ${
                     isActive('/doctors')
-                      ? 'bg-gradient-to-r from-primary-50 to-blue-50 text-primary-600 border-2 border-primary-200'
+                      ? 'bg-primary-50 text-primary-600 border border-primary-200'
                       : 'text-gray-700 hover:bg-gray-100'
                   }`}
                 >
@@ -121,7 +114,7 @@ const Header: React.FC = () => {
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-xl transition-all"
                 >
-                  <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-primary-600 to-blue-600 flex items-center justify-center shadow-md">
+                  <div className="h-9 w-9 rounded-lg bg-primary-600 flex items-center justify-center shadow-md">
                     <User className="h-5 w-5 text-white" />
                   </div>
                   <div className="hidden md:block text-left">
@@ -209,7 +202,7 @@ const Header: React.FC = () => {
                 </button>
                 <button
                   onClick={() => router.push('/register')}
-                  className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105"
+                  className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold transition-all"
                 >
                   <UserPlus className="h-5 w-5" />
                   <span className="hidden md:inline">{t('common.register')}</span>

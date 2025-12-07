@@ -86,15 +86,42 @@ class LoginView(APIView):
 
             # Generate JWT tokens
             refresh = RefreshToken.for_user(user)
+            access_token = str(refresh.access_token)
+            refresh_token = str(refresh)
 
-            return Response({
+            # Create response
+            response = Response({
                 'message': 'Login successful.',
                 'user': UserSerializer(user).data,
+                # Still send tokens in response for backward compatibility
                 'tokens': {
-                    'refresh': str(refresh),
-                    'access': str(refresh.access_token),
+                    'refresh': refresh_token,
+                    'access': access_token,
                 }
             }, status=status.HTTP_200_OK)
+
+            # Set tokens as HttpOnly cookies for WebSocket authentication
+            # Access token cookie (short-lived)
+            response.set_cookie(
+                key='access_token',
+                value=access_token,
+                httponly=True,  # Prevent JavaScript access
+                secure=False,  # Set to True in production with HTTPS
+                samesite='Lax',  # CSRF protection
+                max_age=3600,  # 1 hour (match JWT expiry)
+            )
+
+            # Refresh token cookie (long-lived)
+            response.set_cookie(
+                key='refresh_token',
+                value=refresh_token,
+                httponly=True,
+                secure=False,  # Set to True in production with HTTPS
+                samesite='Lax',
+                max_age=86400 * 7,  # 7 days
+            )
+
+            return response
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -106,7 +133,8 @@ class LogoutView(APIView):
 
     def post(self, request):
         try:
-            refresh_token = request.data.get('refresh')
+            # Try to get refresh token from request body or cookie
+            refresh_token = request.data.get('refresh') or request.COOKIES.get('refresh_token')
             if not refresh_token:
                 return Response(
                     {'detail': 'Refresh token is required.'},
@@ -116,10 +144,17 @@ class LogoutView(APIView):
             token = RefreshToken(refresh_token)
             token.blacklist()
 
-            return Response(
+            # Create response and clear cookies
+            response = Response(
                 {'message': 'Logout successful.'},
                 status=status.HTTP_205_RESET_CONTENT
             )
+
+            # Clear cookies
+            response.delete_cookie('access_token')
+            response.delete_cookie('refresh_token')
+
+            return response
         except TokenError:
             return Response(
                 {'detail': 'Invalid token.'},

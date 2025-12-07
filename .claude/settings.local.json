@@ -21,7 +21,17 @@
       "Bash(pkill:*)",
       "Bash(curl:*)",
       "Bash(/dev/null -exec ls -lh {})",
-      "Bash(du -sh:*)"
+      "Bash(du -sh:*)",
+      "Bash(chmod:*)",
+      "Bash(ls:*)",
+      "Bash(lsof:*)",
+      "Bash(cloudflared tunnel info:*)",
+      "Bash(ping:*)",
+      "Bash(nslookup:*)",
+      "Bash(cloudflared tunnel list:*)",
+      "Bash(cloudflared tunnel route dns:*)",
+      "Bash(DJANGO_SETTINGS_MODULE=televisitBackend.settings python:*)",
+      "Bash(kill:*)"
     ],
     "deny": [],
     "ask": []

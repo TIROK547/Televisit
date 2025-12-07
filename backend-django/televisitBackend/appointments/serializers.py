@@ -47,6 +47,8 @@ class AppointmentSerializer(serializers.ModelSerializer):
             'duration_minutes', 'is_upcoming', 'is_past',
             'can_cancel', 'can_reschedule',
             'cancellation_reason', 'cancelled_at',
+            'diagnosis', 'prescription', 'doctor_notes',
+            'follow_up_required', 'follow_up_date',
             'created_at', 'updated_at', 'completed_at'
         ]
         read_only_fields = [

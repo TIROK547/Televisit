@@ -1,0 +1,20 @@
+tunnel: 86ec30a2-5954-4a97-a227-182f1be3156e
+credentials-file: /home/tirok547/.cloudflared/86ec30a2-5954-4a97-a227-182f1be3156e.json
+
+ingress:
+  # Frontend - main domain
+  - hostname: televisit24.tirok.ir
+    service: http://localhost:5173
+    originRequest:
+      noTLSVerify: true
+
+  # Backend API - api subdomain
+  - hostname: televisit24api.tirok.ir
+    service: http://localhost:8000
+    originRequest:
+      noTLSVerify: true
+      connectTimeout: 30s
+      http2Origin: true
+
+  # Catch-all rule (required)
+  - service: http_status:404

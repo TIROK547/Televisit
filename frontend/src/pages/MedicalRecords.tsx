@@ -22,7 +22,7 @@ interface MedicalRecord {
   local_start_datetime: string;
   appointment_type: string;
   chief_complaint: string;
-  symptoms: string;
+  symptoms: string[] | string;
   diagnosis: string;
   prescription: string;
   doctor_notes: string;
@@ -62,6 +62,15 @@ const MedicalRecords: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRecord, setSelectedRecord] = useState<MedicalRecord | null>(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
+
+  // Helper function to format symptoms for display
+  const formatSymptoms = (symptoms: string[] | string | null | undefined): string => {
+    if (!symptoms) return 'N/A';
+    if (Array.isArray(symptoms)) {
+      return symptoms.length > 0 ? symptoms.join(', ') : 'N/A';
+    }
+    return symptoms || 'N/A';
+  };
 
   useEffect(() => {
     fetchData();
@@ -166,7 +175,7 @@ CHIEF COMPLAINT:
 ${record.chief_complaint || 'N/A'}
 
 SYMPTOMS:
-${record.symptoms || 'N/A'}
+${formatSymptoms(record.symptoms)}
 
 DIAGNOSIS:
 ${record.diagnosis || 'N/A'}
@@ -528,14 +537,14 @@ ${record.follow_up_date ? `Follow-up Date: ${new Date(record.follow_up_date).toL
                   </p>
                 </div>
 
-                {selectedRecord.symptoms && (
+                {selectedRecord.symptoms && formatSymptoms(selectedRecord.symptoms) !== 'N/A' && (
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       <Activity className="h-5 w-5 text-primary-600" />
                       <h4 className="font-semibold text-gray-900">Symptoms</h4>
                     </div>
                     <p className="text-gray-700 bg-gray-50 p-4 rounded-xl">
-                      {selectedRecord.symptoms}
+                      {formatSymptoms(selectedRecord.symptoms)}
                     </p>
                   </div>
                 )}

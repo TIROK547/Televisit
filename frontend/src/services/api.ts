@@ -9,6 +9,7 @@ export const api = axios.create({
     'Content-Type': 'application/json',
   },
   timeout: 15000,
+  withCredentials: true,  // Enable sending cookies with requests
 });
 
 // Request interceptor - Add JWT token to requests

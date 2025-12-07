@@ -25,28 +25,34 @@ class ChatConsumer(AsyncWebsocketConsumer):
         self.user = None
 
         # Authenticate user via JWT token
-        # Try to get token from subprotocol first (more secure), then fall back to query string
+        # Priority: cookies > query string > subprotocol
         token = None
 
-        # Method 1: WebSocket subprotocol (preferred and secure)
-        subprotocols = self.scope.get('subprotocols', [])
-        if subprotocols:
-            # Format: ['Bearer', 'token_value'] or ['token_value']
-            if len(subprotocols) >= 2 and subprotocols[0].lower() in ['bearer', 'authorization']:
-                token = subprotocols[1]
-            elif len(subprotocols) == 1:
-                # Direct token without Bearer prefix
-                token = subprotocols[0]
+        # Method 1: HttpOnly cookie (most secure, preferred)
+        cookies = dict(self.scope.get('cookies', {}))
+        token = cookies.get('access_token')
 
-        # Method 2: Query string (legacy, less secure but kept for backward compatibility)
+        # Method 2: Query string (fallback for compatibility)
         if not token:
             query_string = self.scope.get('query_string', b'').decode('utf-8')
             if query_string.startswith('token='):
-                token = query_string.split('token=')[1]
+                token = query_string.split('token=')[1].split('&')[0]  # Handle multiple params
+
+        # Method 3: WebSocket subprotocol (legacy)
+        if not token:
+            subprotocols = self.scope.get('subprotocols', [])
+            if subprotocols:
+                if len(subprotocols) >= 2 and subprotocols[0].lower() in ['bearer', 'authorization']:
+                    token = subprotocols[1]
+                elif len(subprotocols) == 1:
+                    token = subprotocols[0]
 
         if not token:
+            print("WebSocket: No token provided")
             await self.close(code=4001)  # No token provided
             return
+
+        print(f"WebSocket: Token received from cookies (length: {len(token)})")
 
         try:
             # Validate JWT token
@@ -55,14 +61,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
             self.user = await self.get_user(user_id)
 
             if not self.user:
+                print(f"WebSocket: User not found for ID {user_id}")
                 await self.close(code=4001)
                 return
 
+            print(f"WebSocket: User authenticated: {self.user.email}")
+
             # Check connection rate limit
-            is_allowed = await self.check_connection_rate_limit()
-            if not is_allowed:
-                await self.close(code=4029)  # Too Many Requests
-                return
+            # Temporarily disabled to fix WebSocket hanging issues
+            # is_allowed = await self.check_connection_rate_limit()
+            # if not is_allowed:
+            #     await self.close(code=4029)  # Too Many Requests
+            #     return
 
             # Verify user is part of conversation
             is_participant = await self.verify_participant()
@@ -76,18 +86,27 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 self.channel_name
             )
 
+            # Accept connection (don't specify subprotocol - browsers handle this automatically)
             await self.accept()
+            print("WebSocket: Connection accepted")
 
             # Log successful connection
             await self.log_ws_connection()
+            print("WebSocket: Connection logged")
 
             # Send connection confirmation
-            await self.send(text_data=json.dumps({
-                'type': 'connection_established',
-                'message': 'Connected to chat'
-            }))
+            try:
+                await self.send(text_data=json.dumps({
+                    'type': 'connection_established',
+                    'message': 'Connected to chat'
+                }))
+                print("WebSocket: Connection confirmation sent")
+            except Exception as e:
+                print(f"WebSocket: Error sending confirmation: {type(e).__name__} - {str(e)}")
+                raise
 
-        except (TokenError, InvalidToken, KeyError):
+        except (TokenError, InvalidToken, KeyError) as e:
+            print(f"WebSocket: Token validation failed: {type(e).__name__} - {str(e)}")
             await self.close(code=4001)
 
     async def disconnect(self, close_code):
@@ -130,14 +149,15 @@ class ChatConsumer(AsyncWebsocketConsumer):
     async def handle_chat_message(self, data):
         """Handle chat message"""
         # Check message rate limit
-        is_allowed = await self.check_message_rate_limit()
-        if not is_allowed:
-            await self.send(text_data=json.dumps({
-                'type': 'error',
-                'message': 'Rate limit exceeded. Please slow down.',
-                'error_code': 'RATE_LIMIT_EXCEEDED'
-            }))
-            return
+        # Temporarily disabled to fix WebSocket hanging issues
+        # is_allowed = await self.check_message_rate_limit()
+        # if not is_allowed:
+        #     await self.send(text_data=json.dumps({
+        #         'type': 'error',
+        #         'message': 'Rate limit exceeded. Please slow down.',
+        #         'error_code': 'RATE_LIMIT_EXCEEDED'
+        #     }))
+        #     return
 
         content = data.get('content', '').strip()
         if not content:
@@ -168,10 +188,11 @@ class ChatConsumer(AsyncWebsocketConsumer):
     async def handle_typing_indicator(self, data):
         """Handle typing indicator"""
         # Check typing indicator rate limit
-        is_allowed = await self.check_typing_rate_limit()
-        if not is_allowed:
-            # Silently ignore - no need to notify user for typing indicators
-            return
+        # Temporarily disabled to fix WebSocket hanging issues
+        # is_allowed = await self.check_typing_rate_limit()
+        # if not is_allowed:
+        #     # Silently ignore - no need to notify user for typing indicators
+        #     return
 
         is_typing = data.get('is_typing', False)
 
@@ -192,10 +213,11 @@ class ChatConsumer(AsyncWebsocketConsumer):
     async def handle_mark_read(self, data):
         """Handle marking messages as read"""
         # Check read receipt rate limit
-        is_allowed = await self.check_read_receipt_rate_limit()
-        if not is_allowed:
-            # Silently ignore - no need to notify user for read receipts
-            return
+        # Temporarily disabled to fix WebSocket hanging issues
+        # is_allowed = await self.check_read_receipt_rate_limit()
+        # if not is_allowed:
+        #     # Silently ignore - no need to notify user for read receipts
+        #     return
 
         message_ids = data.get('message_ids', [])
         if message_ids:

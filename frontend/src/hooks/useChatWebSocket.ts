@@ -68,15 +68,10 @@ export const useChatWebSocket = ({
     }
 
     try {
-      const token = localStorage.getItem('access_token');
-      if (!token) {
-        setError('No authentication token found');
-        return;
-      }
-
-      // Use WebSocket subprotocol for secure token passing (not in URL)
+      // Token is now sent via HttpOnly cookie automatically by the browser
+      // No need to manually pass it in the URL
       const wsUrl = `${WS_BASE_URL}/ws/chat/${conversationId}/`;
-      const ws = new WebSocket(wsUrl, [token]);
+      const ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {
         logger.log('WebSocket connected');
