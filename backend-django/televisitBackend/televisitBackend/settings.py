@@ -12,7 +12,7 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-this-in-produc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='televisit24api.tirok.ir', cast=Csv())
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost:8000', cast=Csv())
 
 # Application definition
 INSTALLED_APPS = [
@@ -296,10 +296,7 @@ SIMPLE_JWT = {
 # ============================================
 # CSRF CONFIGURATION
 # ============================================
-CSRF_TRUSTED_ORIGINS = [
-    "https://televisit24.tirok.ir",
-    "https://televisit24api.tirok.ir",
-]
+CSRF_TRUSTED_ORIGINS = []
 
 
 # ============================================
@@ -307,7 +304,7 @@ CSRF_TRUSTED_ORIGINS = [
 # ============================================
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:3000,http://localhost:5173,https://televisit24api.tirok.ir',
+    default='http://localhost:3000,http://localhost:5173',
     cast=Csv()
 )
 CORS_ALLOW_CREDENTIALS = True
@@ -355,7 +352,7 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@televisit24.c
 # ============================================
 # FRONTEND URL (for emails)
 # ============================================
-FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
+FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
 
 # ============================================
 # LOGGING
