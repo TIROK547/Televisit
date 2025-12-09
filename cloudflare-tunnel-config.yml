@@ -3,7 +3,7 @@ credentials-file: /home/tirok547/.cloudflared/86ec30a2-5954-4a97-a227-182f1be315
 
 ingress:
   # Frontend - main domain
-  - hostname: televisit24.tirok.ir
+  - hostname: televisit.me
     service: http://localhost:5173
     originRequest:
       noTLSVerify: true

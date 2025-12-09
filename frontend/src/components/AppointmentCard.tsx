@@ -33,17 +33,18 @@ const AppointmentCard: React.FC<AppointmentCardProps> = ({
   onConfirm,
 }) => {
   const router = useRouter();
+  const [formattedDate, setFormattedDate] = React.useState({ date: '', time: '', dayOfWeek: '' });
 
-  const formatDateTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return {
+  React.useEffect(() => {
+    const date = new Date(appointment.local_start_datetime);
+    setFormattedDate({
       date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
       time: date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
       dayOfWeek: date.toLocaleDateString('en-US', { weekday: 'short' }),
-    };
-  };
+    });
+  }, [appointment.local_start_datetime]);
 
-  const { date, time, dayOfWeek } = formatDateTime(appointment.local_start_datetime);
+  const { date, time, dayOfWeek } = formattedDate;
 
   const statusColors: Record<string, string> = {
     pending: 'bg-yellow-50 text-yellow-700 border-yellow-200',

@@ -62,10 +62,22 @@ const Dashboard: React.FC = () => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [doctorProfile, setDoctorProfile] = useState<DoctorProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [greeting, setGreeting] = useState('');
 
   useEffect(() => {
     fetchData();
   }, [user]);
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      setGreeting('morning');
+    } else if (hour < 18) {
+      setGreeting('afternoon');
+    } else {
+      setGreeting('evening');
+    }
+  }, []);
 
   const fetchData = async () => {
     setLoading(true);
@@ -172,7 +184,7 @@ const Dashboard: React.FC = () => {
                 </button>
                 <div>
                   <h1 className="text-2xl font-bold text-gray-900">
-                    Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, {user?.profile?.first_name || 'there'}!
+                    {greeting && `Good ${greeting}, `}{user?.profile?.first_name || 'there'}!
                   </h1>
                   <p className="text-sm text-gray-600 mt-1">
                     {user?.is_doctor

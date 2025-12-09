@@ -5,7 +5,11 @@ import Link from 'next/link';
 import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = React.useState<number | null>(null);
+
+  React.useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-gray-300">
@@ -137,7 +141,7 @@ const Footer: React.FC = () => {
         <div className="pt-8 border-t border-gray-700">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-400">
-              © {currentYear} TeleVisit. All rights reserved.
+              © {currentYear || '2025'} TeleVisit. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-6">
               <Link href="/privacy" className="text-sm text-gray-400 hover:text-primary-400 transition-colors">
