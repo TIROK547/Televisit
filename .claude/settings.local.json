@@ -31,7 +31,9 @@
       "Bash(cloudflared tunnel list:*)",
       "Bash(cloudflared tunnel route dns:*)",
       "Bash(DJANGO_SETTINGS_MODULE=televisitBackend.settings python:*)",
-      "Bash(kill:*)"
+      "Bash(kill:*)",
+      "Bash(git checkout:*)",
+      "Bash(ssh:*)"
     ],
     "deny": [],
     "ask": []

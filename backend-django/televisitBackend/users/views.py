@@ -66,7 +66,7 @@ class LoginView(APIView):
             email = serializer.validated_data['email'].lower()
             password = serializer.validated_data['password']
 
-            user = authenticate(request, email=email, password=password)
+            user = authenticate(request, username=email, password=password)
 
             if user is None:
                 return Response(

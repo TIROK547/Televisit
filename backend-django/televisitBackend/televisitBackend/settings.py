@@ -154,11 +154,11 @@ JAZZMIN_SETTINGS = {
     "copyright": "TeleVisit Healthcare Platform",
 
     # Search model
-    "search_model": ["auth.User", "users.User"],
+    "search_model": ["users.User"],
 
     # Links to add to top menu
     "topmenu_links": [
-        {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"name": "Home", "url": "admin:index", "permissions": ["users.view_user"]},
         {"name": "Visit Site", "url": "/", "new_window": True},
     ],
 
@@ -176,7 +176,6 @@ JAZZMIN_SETTINGS = {
     # Custom icons for models
     "icons": {
         "auth": "fas fa-users-cog",
-        "auth.user": "fas fa-user",
         "auth.Group": "fas fa-users",
         "users.User": "fas fa-user-circle",
         "doctors.Doctor": "fas fa-user-md",
@@ -189,7 +188,7 @@ JAZZMIN_SETTINGS = {
     "show_ui_builder": False,
     "changeform_format": "horizontal_tabs",
     "changeform_format_overrides": {
-        "auth.user": "collapsible",
+        "users.user": "collapsible",
         "auth.group": "vertical_tabs",
     },
 

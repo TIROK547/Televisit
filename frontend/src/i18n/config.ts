@@ -14,7 +14,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'fa', // Default to Farsi
+    fallbackLng: 'en', // Default to English for SSR consistency
     supportedLngs: ['en', 'fa'],
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
@@ -23,6 +23,9 @@ i18n
     },
     interpolation: {
       escapeValue: false,
+    },
+    react: {
+      useSuspense: false, // Disable suspense to prevent hydration issues
     },
   });
 
