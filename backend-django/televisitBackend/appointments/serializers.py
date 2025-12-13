@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from django.utils import timezone
+from django.conf import settings
 from datetime import timedelta
 import pytz
 from .models import Appointment, EmergencyBooking, AppointmentNote
@@ -234,11 +235,11 @@ class EmergencyBookingSerializer(serializers.Serializer):
             lock_expires_at=timezone.now() + timedelta(minutes=15)
         )
 
-        # If emergency, lock nearest 3 slots
+        # If emergency, lock nearest 2 slots
         if ai_result.get('is_emergency', False):
             nearest_slots = self.find_nearest_slots(
                 patient_timezone=patient_timezone,
-                count=3
+                count=2
             )
             emergency_booking.locked_slots.set(nearest_slots)
 
@@ -257,12 +258,12 @@ class EmergencyBookingSerializer(serializers.Serializer):
         try:
             import requests
 
-            # Call FastAPI AI service
-            ai_service_url = 'http://localhost:8001/api/triage/emergency'  # FastAPI URL
+            # Call Emergency Detection AI service
+            ai_service_url = f"{settings.AI_EMERGENCY_SERVICE_URL}/predict"
 
             response = requests.post(
                 ai_service_url,
-                json={'text': symptoms_text},
+                json={'symptoms': symptoms_text},
                 timeout=10
             )
 
@@ -289,7 +290,7 @@ class EmergencyBookingSerializer(serializers.Serializer):
                 'urgency_score': 3,
             }
 
-    def find_nearest_slots(self, patient_timezone='UTC', count=3):
+    def find_nearest_slots(self, patient_timezone='UTC', count=2):
         """Find nearest available slots for emergency booking"""
         now = timezone.now()
         tomorrow = now + timedelta(days=1)
