@@ -86,3 +86,8 @@ out/
 
 # Generated files
 coverage/
+
+# Large datasets (use git-lfs or external storage)
+ai-service/Disease and symptoms dataset.csv
+ai-service/data/*.csv
+*.csv

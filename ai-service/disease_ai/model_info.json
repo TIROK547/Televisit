@@ -1,0 +1,10 @@
+{
+  "input_size": 377,
+  "hidden_size1": 512,
+  "hidden_size2": 256,
+  "num_classes": 748,
+  "dropout": 0.3,
+  "test_accuracy": 86.23210416540105,
+  "num_symptoms": 377,
+  "num_diseases": 748
+}

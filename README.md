@@ -8,25 +8,34 @@ A modern telemedicine platform built with Django (backend) and Next.js (frontend
 TeleVisit24/
 ├── backend-django/          # Django REST API
 │   ├── .venv/              # Python virtual environment
-│   ├── televisitBackend/   # Django project
-│   │   ├── .env           # Backend configuration (ACTIVE)
-│   │   ├── .env.example   # Template
-│   │   ├── users/         # User management app
-│   │   ├── doctors/       # Doctor profiles app
-│   │   ├── appointments/  # Appointments app
-│   │   └── chat/          # Real-time chat app
-│   └── start-backend.sh   # Backend startup script
+│   └── televisitBackend/   # Django project
+│       ├── .env           # Backend configuration (ACTIVE)
+│       ├── .env.example   # Template
+│       ├── users/         # User management app
+│       ├── doctors/       # Doctor profiles app
+│       ├── appointments/  # Appointments app
+│       └── chat/          # Real-time chat app
 │
 ├── frontend/               # Next.js frontend
 │   ├── .env.local         # Frontend configuration (ACTIVE)
 │   ├── .env.example       # Template
-│   ├── src/
-│   │   ├── pages/         # Next.js pages
-│   │   ├── components/    # React components
-│   │   └── services/      # API services
-│   └── start-frontend.sh  # Frontend startup script
+│   └── src/
+│       ├── pages/         # Next.js pages
+│       ├── components/    # React components
+│       └── services/      # API services
 │
-├── ai-service/            # AI services (optional, not deployed)
+├── ai-service/            # AI microservices
+│   ├── disease_ai/        # Disease prediction (port 8001)
+│   └── is_emergency_ai/   # Emergency detection (port 8002)
+│
+├── docs/                  # Project documentation
+│   ├── ai-integration.md     # AI features documentation
+│   ├── ai-testing.md         # AI testing reports
+│   ├── chat-analysis.md      # Chat system analysis
+│   ├── chat-bugs-fixed.md    # Fixed chat issues
+│   ├── chat-bugs-todo.md     # Pending chat fixes
+│   ├── deployment-checklist.md  # Deployment checklist
+│   └── features.md           # Feature documentation
 │
 ├── logs/                  # Application logs
 │   ├── backend.log
@@ -34,11 +43,8 @@ TeleVisit24/
 │   └── tunnel.log
 │
 ├── cloudflare-tunnel-config.yml  # Tunnel configuration
-├── start-all.sh          # Start all services
-├── stop-all.sh           # Stop all services
-├── deploy.sh             # Deployment helper
-├── DEPLOYMENT_CHECKLIST.md  # Deployment checklist
-└── DEPLOYMENT.md         # Detailed deployment guide
+├── DEPLOYMENT.md         # Deployment guide
+└── README.md             # This file
 ```
 
 ## Quick Start
@@ -88,10 +94,20 @@ TeleVisit24/
    # Edit .env.local with your backend URL
    ```
 
-4. **Start all services**
+4. **Start services**
+
+   Start backend:
    ```bash
-   cd ..
-   ./start-all.sh
+   cd backend-django
+   source .venv/bin/activate
+   cd televisitBackend
+   daphne -b 0.0.0.0 -p 8000 televisitBackend.asgi:application
+   ```
+
+   Start frontend (in new terminal):
+   ```bash
+   cd frontend
+   npm run dev
    ```
 
 ## Deployment
@@ -102,23 +118,13 @@ TeleVisit24/
 - **Backend API:** https://televisit24api.tirok.ir
 - **Admin Panel:** https://televisit24api.tirok.ir/admin
 
-### One-Command Deployment
-
-```bash
-# Start everything (backend, frontend, tunnel)
-./start-all.sh
-
-# Stop everything
-./stop-all.sh
-```
-
-### Manual Deployment
+### Deployment Instructions
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
 
 ### Pre-Deployment Checklist
 
-See [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) for complete checklist.
+See [docs/deployment-checklist.md](docs/deployment-checklist.md) for complete checklist.
 
 ## Configuration
 
@@ -186,13 +192,28 @@ NEXT_PUBLIC_WS_BASE_URL=wss://your-backend-domain.com
 **Backend:**
 ```bash
 cd backend-django
-./start-backend.sh
+source .venv/bin/activate
+cd televisitBackend
+daphne -b 0.0.0.0 -p 8000 televisitBackend.asgi:application
 ```
 
 **Frontend:**
 ```bash
 cd frontend
 npm run dev
+```
+
+**AI Services (optional):**
+```bash
+# Disease Prediction AI (port 8001)
+cd ai-service/disease_ai
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 8001
+
+# Emergency Detection AI (port 8002)
+cd ai-service/is_emergency_ai
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 8002
 ```
 
 **Cloudflare Tunnel:**
@@ -245,7 +266,7 @@ Once the backend is running, API documentation is available at:
 - ✅ File uploads (images, documents)
 - ✅ Admin panel
 - ✅ Multi-language support (i18n)
-- ❌ AI features (disabled for current deployment)
+- ✅ AI-assisted booking (disease prediction & emergency detection)
 
 ## Production Hardening
 
@@ -300,8 +321,9 @@ Before going live in production:
 ### Getting Help
 
 1. Check logs in `logs/` directory
-2. Review [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)
+2. Review [docs/deployment-checklist.md](docs/deployment-checklist.md)
 3. See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions
+4. Review feature documentation in `docs/` directory
 
 ## License
 

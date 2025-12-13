@@ -1,0 +1,5217 @@
+[
+  {
+    "disease": "panic disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vocal cord polyp",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "turner syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cryptorchidism",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to ethylene glycol",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atrophic vaginitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the hand",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "eye alignment disorder",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "headache after lumbar puncture",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pyloric stenosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "salivary gland disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "osteochondrosis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the knee",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "metabolic disorder",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vaginitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sick sinus syndrome",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tinnitus of unknown cause",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "glaucoma",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "eating disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "transient ischemic attack",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "pyelonephritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rotator cuff injury",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic pain disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "problem during pregnancy",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "liver cancer",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atelectasis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the hand",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "choledocholithiasis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the hip",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cirrhosis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thoracic aortic aneurysm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "subdural hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "diabetic retinopathy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fibromyalgia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ischemia of the bowel",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fetal alcohol syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peritonitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the abdomen",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute pancreatitis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "thrombophlebitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "asthma",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "foreign body in the vagina",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "restless leg syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "emphysema",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cysticercosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "induced abortion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "teething syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "infectious gastroenteritis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute sinusitis",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "substance-related mental disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "postpartum depression",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "coronary atherosclerosis",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spondylitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pituitary adenoma",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "uterine fibroids",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic nonmenstrual bleeding",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chalazion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ovarian torsion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "retinopathy due to high blood pressure",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vaginal yeast infection",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mastoiditis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lung contusion",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypertrophic obstructive cardiomyopathy (hocm)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ingrown toe nail",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonary eosinophilia",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "corneal disorder",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "endophthalmitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intestinal malabsorption",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "viral warts",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyperhidrosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stroke",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "pilonidal cyst",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "crushing injury",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "normal pressure hydrocephalus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "alopecia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hashimoto thyroiditis",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "flat feet",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "nonalcoholic liver disease (nash)",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemarthrosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pelvic organ prolapse",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the arm",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "coagulation (bleeding) disorder",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intracranial hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "hyperkalemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cornea infection",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "abscess of the lung",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dengue fever",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic sinusitis",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cholesteatoma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "volvulus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the finger",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to analgesics",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atrial fibrillation",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pinworm infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urethral valves",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the neck",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "achalasia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "abdominal hernia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cerebral palsy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "marijuana abuse",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cryptococcosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "obesity",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "indigestion",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bursitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "esophageal cancer",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonary congestion",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "actinic keratosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute otitis media",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "astigmatism",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tuberous sclerosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "empyema",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "presbyacusis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "neonatal jaundice",
+    "field_slug": "pediatrics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the elbow",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spondylosis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "herpangina",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the shoulder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to antidepressants",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "infection of open wound",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "deep vein thrombosis (dvt)",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "protein deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myoclonus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bone spur of the calcaneous",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "von willebrand disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the back",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "heart block",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "colonic polyp",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "magnesium deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "female infertility of unknown cause",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pericarditis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "attention deficit hyperactivity disorder (adhd)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonic valve disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tietze syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cranial nerve palsy",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the arm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "conversion disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "complex regional pain syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "otosclerosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the trunk",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "primary insomnia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lice",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vitamin b12 deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diabetes",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vulvodynia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "endometriosis",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vasculitis",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "concussion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "oral leukoplakia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic kidney disease",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bladder disorder",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chorioretinitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "priapism",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myositis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mononucleosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "neuralgia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "polycystic kidney disease",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bipolar disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "amyloidosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vitreous hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "poisoning due to antimicrobial drugs",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the mouth",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scleroderma",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myasthenia gravis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypoglycemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic absence of menstruation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the ankle",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "carbon monoxide poisoning",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "panic attack",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "plantar fasciitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyperopia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to sedatives",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pemphigus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peyronie disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hiatal hernia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "extrapyramidal effect of drugs",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "meniere disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anal fissure",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "allergy",
+    "field_slug": "allergy-immunology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic otitis media",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the finger",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hirschsprung disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "polymyalgia rheumatica",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lymphedema",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bladder cancer",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute bronchospasm",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "acute glaucoma",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "open wound of the chest",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the patella",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sciatica",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypercalcemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stress incontinence",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "varicose veins",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "benign kidney cyst",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hydrocele of the testicle",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "degenerative disc disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hirsutism",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the foot",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hydronephrosis",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diverticulosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pain after an operation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "huntington disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lymphoma",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anemia due to chronic kidney disease",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to internal organ",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scleritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pterygium",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "insulin overdose",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "syndrome of inappropriate secretion of adh (siadh)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "foreign body in the ear",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "premenstrual tension syndrome",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "orbital cellulitis",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the leg",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hepatic encephalopathy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bone cancer",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "syringomyelia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonary fibrosis",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mitral valve disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "parkinson disease",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gout",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "otitis media",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug abuse (opioids)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myelodysplastic syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the shoulder",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute kidney injury",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "threatened pregnancy",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intracranial abscess",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gum disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound from surgical incision",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug abuse (methamphetamine)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "torticollis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to antihypertensives",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tension headache",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "alcohol intoxication",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scurvy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "narcolepsy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "food allergy",
+    "field_slug": "allergy-immunology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "labyrinthitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anxiety",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "impulse control disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stenosis of the tear duct",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "abscess of nose",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "omphalitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "leukemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bell palsy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "conjunctivitis due to allergy",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug reaction",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "adrenal cancer",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myopia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thyroid disease",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pharyngitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic rheumatic fever",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypocalcemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "macular degeneration",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pneumonia",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cold sore",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "premature ventricular contractions (pvcs)",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "testicular cancer",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hydrocephalus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "breast cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anemia due to malignancy",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "esophageal varices",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "endometrial cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cystic fibrosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intertrigo (skin condition)",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "parathyroid adenoma",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "glucocorticoid deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "temporomandibular joint disorder",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "wilson disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vesicoureteral reflux",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vitamin a deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gonorrhea",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the rib",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ependymoma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hepatitis due to a toxin",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vaginal cyst",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the shoulder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ectopic pregnancy",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "chronic knee pain",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pinguecula",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypergammaglobulinemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "alcohol abuse",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "carpal tunnel syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pituitary disorder",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "kidney stone",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "autism",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cat scratch disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic glaucoma",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "retinal detachment",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "aplastic anemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "overflow incontinence",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemolytic anemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lateral epicondylitis (tennis elbow)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the eye",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "syphilis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diabetic kidney disease",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "nose disorder",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug withdrawal",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dental caries",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypercholesterolemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the patella",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "kidney failure",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "fracture of the neck",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "muscle spasm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemophilia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyperosmotic hyperketotic state",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peritonsillar abscess",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gastroparesis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "itching of unknown cause",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "polycythemia vera",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thrombocytopenia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "head and neck cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pseudohypoparathyroidism",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "goiter",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urge incontinence",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "edward syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the arm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "muscular dystrophy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mittelschmerz",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "corneal abrasion",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anemia of chronic disease",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dysthymic disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scarlet fever",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypertensive heart disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug abuse (barbiturates)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "polycystic ovarian syndrome (pcos)",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "encephalitis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "cyst of the eyelid",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "balanitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "foreign body in the throat",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug abuse (cocaine)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "optic neuritis",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "alcohol withdrawal",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "premature atrial contractions (pacs)",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemiplegia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hammer toe",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the cheek",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "joint effusion",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the knee",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "meningioma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "brain cancer",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "placental abruption",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "seasonal allergies (hay fever)",
+    "field_slug": "allergy-immunology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lung cancer",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "primary kidney disease",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "uterine cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dry eye of unknown cause",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fibrocystic breast disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tooth abscess",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "envenomation from spider or animal bite",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vacterl syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vertebrobasilar insufficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rectal disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atonic bladder",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "benign paroxysmal positional vertical (bppv)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "blepharospasm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sarcoidosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "trigger finger (finger disorder)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stye",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemochromatosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "osteochondroma",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cushing syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "typhoid fever",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vitreous degeneration",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atrophic skin condition",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "aspergillosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "uterine atony",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "trichinosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "whooping cough",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the lip",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "subacute thyroiditis",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "oral mucosal lesion",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound due to trauma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intracerebral hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "alzheimer disease",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vaginismus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "systemic lupus erythematosis (sle)",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "premature ovarian failure",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "thoracic outlet syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ganglion cyst",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the knee",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "crohn disease",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "postoperative infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "folate deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fluid overload",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atrial flutter",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "skin disorder",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "floaters",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tooth disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "heart attack",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "open wound of the abdomen",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the leg",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "oral thrush (yeast infection)",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pityriasis rosea",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "allergy to animals",
+    "field_slug": "allergy-immunology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "orthostatic hypotension",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "obstructive sleep apnea (osa)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypokalemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "psoriasis",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the shoulder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intussusception",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cervicitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "abscess of the pharynx",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "primary thrombocythemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "arthritis of the hip",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "decubitus ulcer",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypernatremia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic ulcer",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "osteoporosis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ileus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sickle cell crisis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urethritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "prostatitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to anticonvulsants",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "testicular torsion",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tricuspid valve disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urethral stricture",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vitamin d deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hydatidiform mole",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pain disorder affecting the neck",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tuberculosis",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pelvic fistula",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute bronchiolitis",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "presbyopia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dementia",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "insect bite",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "paroxysmal ventricular tachycardia",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "congenital heart defect",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "connective tissue disorder",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "foreign body in the eye",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to gas",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pyogenic skin infection",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "endometrial hyperplasia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acanthosis nigricans",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "central atherosclerosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "viral exanthem",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "noninfectious gastroenteritis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "benign prostatic hyperplasia (bph)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "menopause",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "primary immunodeficiency",
+    "field_slug": "allergy-immunology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ovarian cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cataract",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the hip",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spinal stenosis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intestinal obstruction",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "heart contusion",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "congenital malformation syndrome",
+    "field_slug": "pediatrics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sporotrichosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lymphangitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "wernicke korsakoff syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intestinal disease",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute bronchitis",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "persistent vomiting of unknown cause",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the foot",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "myocarditis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "preeclampsia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ischemic heart disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "neurofibromatosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chickenpox",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pancreatic cancer",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "croup",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic excessive menstruation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "amblyopia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "meckel diverticulum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the wrist",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ear drum damage",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "erectile dysfunction",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "temporary or benign blood in urine",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "kidney disease due to longstanding hypertension",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chondromalacia of the patella",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "onychomycosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urethral disorder",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lyme disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "iron deficiency anemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "toxic multinodular goiter",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the finger",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "autonomic nervous system disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "psychosexual disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tendinitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "common cold",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "amyotrophic lateral sclerosis (als)",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "central retinal artery or vein occlusion",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "paroxysmal supraventricular tachycardia",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "venous insufficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "trichomonas infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acne",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "depression",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug abuse",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urinary tract obstruction",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diabetes insipidus",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "iridocyclitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "varicocele of the testicles",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "irritable bowel syndrome",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the foot",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ovarian cyst",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chlamydia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "parasitic disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the jaw",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lipoma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "female genitalia infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonary hypertension",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thyroid nodule",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "broken tooth",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dumping syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lymphadenitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the face",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "aortic valve disease",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spermatocele",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "impetigo",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "anal fistula",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypothermia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "oppositional disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "migraine",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "testicular disorder",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gestational diabetes",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hidradenitis suppurativa",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "valley fever",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "conjunctivitis due to bacteria",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lewy body dementia",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "multiple myeloma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "head injury",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ascending cholangitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic irregular menstrual cycle",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "interstitial lung disease",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mononeuritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "malaria",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "somatization disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypovolemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "schizophrenia",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "knee ligament or meniscus tear",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "endocarditis",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sepsis",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "heat stroke",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cholecystitis",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cardiac arrest",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cardiomyopathy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "social phobia",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "meningitis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "spherocytosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hormone disorder",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "raynaud disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "reactive arthritis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scabies",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ear wax impaction",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hypertension of pregnancy",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peripheral arterial embolism",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rosacea",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the skull",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "uveitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tracheitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "jaw disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "perirectal infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "breast cyst",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "post-traumatic stress disorder (ptsd)",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "kidney cancer",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vulvar cancer",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "blepharitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "celiac disease",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cystitis",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sickle cell anemia",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "subconjunctival hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "hemorrhoids",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sinus bradycardia",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "high blood pressure",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pelvic inflammatory disease",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "liver disease",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic constipation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thyroid cancer",
+    "field_slug": "endocrinology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "flu",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "friedrich ataxia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tic (movement) disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "skin polyp",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "brachial neuritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cervical cancer",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "adrenal adenoma",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "esophagitis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gas gangrene",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "yeast infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spina bifida",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "drug poisoning due to medication",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "alcoholic liver disease",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "malignant hypertension",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diverticulitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "moyamoya disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "heat exhaustion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "psychotic disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "frostbite",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "atrophy of the corpus cavernosum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "smoking or tobacco addiction",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sprain or strain",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "essential tremor",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the ear",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "foreign body in the nose",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic painful menstruation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "down syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "idiopathic infrequent menstruation",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pneumothorax",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "de quervain disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mumps",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "subarachnoid hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "acute fatty liver of pregnancy (aflp)",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "ectropion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scar",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lactose intolerance",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "eustachian tube dysfunction (ear disorder)",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "appendicitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "graves disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dissociative disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the face",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the vertebra",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "phimosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyperemesis gravidarum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pregnancy",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "thalassemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "placenta previa",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "epidural hemorrhage",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "septic arthritis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "athlete's foot",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pleural effusion",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "aphakia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "vulvar disorder",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sialoadenitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gynecomastia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "urinary tract infection",
+    "field_slug": "nephrology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "histoplasmosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "erythema multiforme",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "scoliosis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bunion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "arrhythmia",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "trigeminal neuralgia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "ankylosing spondylitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peripheral nerve disorder",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sebaceous cyst",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to antipsychotics",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "neurosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "prostate cancer",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cerebral edema",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dislocation of the finger",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "birth trauma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic pancreatitis",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hematoma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "carcinoid syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the head",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "seborrheic keratosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "burn",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spontaneous abortion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "genital herpes",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "adjustment reaction",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gallstone",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "multiple sclerosis",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "zenker diverticulum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the pelvis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pneumoconiosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyperlipidemia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "male genitalia infection",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hpv",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "angina",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury to the spinal cord",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "nasal polyp",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lichen simplex",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "trichiasis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acariasis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "colorectal cancer",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "skin pigmentation disorder",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "factitious disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lymphogranuloma venereum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "galactorrhea of unknown cause",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "g6pd enzyme deficiency",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "nerve impingement near the shoulder",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "toxoplasmosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fibroadenoma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the hand",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "missed abortion",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diabetic ketoacidosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "granuloma inguinale",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "obsessive compulsive disorder (ocd)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "injury of the ankle",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hyponatremia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stricture of the esophagus",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "fracture of the ankle",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "soft tissue sarcoma",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bone disorder",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "epilepsy",
+    "field_slug": "neurology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "personality disorder",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "shingles (herpes zoster)",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tourette syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "avascular necrosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "strep throat",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spinocerebellar ataxia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "osteomyelitis",
+    "field_slug": "orthopedics",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "sjogren syndrome",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "adhesive capsulitis of the shoulder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tonsillar hypertrophy",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "gastritis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "skin cancer",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rheumatic fever",
+    "field_slug": "rheumatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "aphthous ulcer",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "tonsillitis",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "intestinal cancer",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rocky mountain spotted fever",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "stomach cancer",
+    "field_slug": "gastroenterology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "developmental disability",
+    "field_slug": "psychiatry",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "acute stress reaction",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "delirium",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "callus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "guillain barre syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lumbago",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "deviated nasal septum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "hemangioma",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "peripheral arterial disease",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "chronic back pain",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "heart failure",
+    "field_slug": "cardiology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "conjunctivitis",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "herniated disk",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "rhabdomyolysis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "breast infection (mastitis)",
+    "field_slug": "infectious-diseases",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "abdominal aortic aneurysm",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pulmonary embolism",
+    "field_slug": "pulmonology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "conduct disorder",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mastectomy",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "epididymitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "premature rupture of amniotic membrane",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": true
+  },
+  {
+    "disease": "molluscum contagiosum",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "necrotizing fasciitis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "benign vaginal discharge (leukorrhea)",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "bladder obstruction",
+    "field_slug": "urology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "melanoma",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "cervical disorder",
+    "field_slug": "gynecology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "laryngitis",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "dyshidrosis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "poisoning due to opioids",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "diaper rash",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "lichen planus",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "inguinal hernia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "eczema",
+    "field_slug": "dermatology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "asperger syndrome",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "mucositis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "paronychia",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the jaw",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "white blood cell disease",
+    "field_slug": "hematology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "kaposi sarcoma",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "spondylolisthesis",
+    "field_slug": "general-medicine",
+    "confidence": 50,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "pseudotumor cerebri",
+    "field_slug": "oncology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "conjunctivitis due to virus",
+    "field_slug": "ophthalmology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  },
+  {
+    "disease": "open wound of the nose",
+    "field_slug": "ent-otolaryngology",
+    "confidence": 30,
+    "alternatives": [],
+    "is_critical": false
+  }
+]
