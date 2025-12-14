@@ -4,6 +4,7 @@ from .views import (
     CancelAppointmentView, RescheduleAppointmentView,
     ConfirmAppointmentView, CompleteAppointmentView,
     EmergencyBookingView, EmergencyBookingDetailView, BookEmergencySlotView,
+    SymptomSearchView, AIDiseasePredictionView,
     appointment_stats
 )
 
@@ -25,4 +26,8 @@ urlpatterns = [
     path('appointments/emergency/<uuid:pk>/', EmergencyBookingDetailView.as_view(), name='emergency_booking_detail'),
     path('appointments/emergency/<uuid:emergency_id>/book/', BookEmergencySlotView.as_view(),
          name='book_emergency_slot'),
+
+    # AI-Assisted Booking
+    path('appointments/symptoms/search/', SymptomSearchView.as_view(), name='symptom_search'),
+    path('appointments/ai-predict/', AIDiseasePredictionView.as_view(), name='ai_disease_prediction'),
 ]

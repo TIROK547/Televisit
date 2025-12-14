@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Search, Filter, Star, MapPin, Video, Users, Clock, ChevronRight,
-  Award, X, DollarSign, Stethoscope
+  Award, X, DollarSign, Stethoscope, Brain, Sparkles
 } from 'lucide-react';
 import api from '../services/api';
 import Header from '../components/Header';
@@ -40,6 +41,7 @@ interface Doctor {
 }
 
 const DoctorsList: React.FC = () => {
+  const router = useRouter();
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -50,10 +52,18 @@ const DoctorsList: React.FC = () => {
   const [minRating, setMinRating] = useState('');
   const [onlineOnly, setOnlineOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [showAISuggestionModal, setShowAISuggestionModal] = useState(false);
 
   useEffect(() => {
     fetchCategories();
     fetchDoctors();
+
+    // Check if user has dismissed the AI suggestion modal before
+    const hasSeenAISuggestion = localStorage.getItem('hasSeenAISuggestion');
+    if (!hasSeenAISuggestion) {
+      // Show modal after a short delay to let the page load
+      setTimeout(() => setShowAISuggestionModal(true), 1000);
+    }
   }, []);
 
   useEffect(() => {
@@ -99,11 +109,95 @@ const DoctorsList: React.FC = () => {
     setSearchTerm('');
   };
 
+  const handleDismissModal = (dontAskAgain: boolean) => {
+    if (dontAskAgain) {
+      localStorage.setItem('hasSeenAISuggestion', 'true');
+    }
+    setShowAISuggestionModal(false);
+  };
+
+  const handleTryAI = () => {
+    localStorage.setItem('hasSeenAISuggestion', 'true');
+    router.push('/ai-booking');
+  };
+
   const hasActiveFilters = selectedCategory || minPrice || maxPrice || minRating || onlineOnly || searchTerm;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex flex-col">
       <Header />
+
+      {/* AI Suggestion Modal */}
+      {showAISuggestionModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                <Brain className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900">Try Our AI Health Assistant</h3>
+                <p className="text-sm text-gray-600">Get personalized recommendations</p>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-4 mb-4">
+              <div className="flex items-start gap-2 mb-2">
+                <Sparkles className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-gray-700">
+                  Instead of browsing manually, describe your symptoms and let our AI recommend
+                  the right specialist for you!
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2 mb-6">
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                <span>Instant medical field recommendations</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                <span>Emergency detection for urgent cases</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                <span>Save time finding the right doctor</span>
+              </div>
+            </div>
+
+            <div className="flex gap-3 mb-4">
+              <button
+                onClick={handleTryAI}
+                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2"
+              >
+                <Brain className="h-4 w-4" />
+                Try AI Assistant
+              </button>
+              <button
+                onClick={() => handleDismissModal(false)}
+                className="flex-1 bg-gray-200 text-gray-700 py-3 px-4 rounded-xl font-semibold hover:bg-gray-300 transition-all"
+              >
+                Browse Manually
+              </button>
+            </div>
+
+            <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    handleDismissModal(true);
+                  }
+                }}
+                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              />
+              <span>Don't show this again</span>
+            </label>
+          </div>
+        </div>
+      )}
+
       <div className="flex-1 relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

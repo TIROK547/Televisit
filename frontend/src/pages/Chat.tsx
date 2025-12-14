@@ -69,7 +69,11 @@ const Chat: React.FC = () => {
   } = useChatWebSocket({
     conversationId: selectedConversation?.id || '',
     onMessage: (message) => {
-      setMessages((prev) => [...prev, message]);
+      setMessages((prev) => {
+        // Check if message already exists to prevent duplicates
+        if (prev.some(m => m.id === message.id)) return prev;
+        return [...prev, message];
+      });
       scrollToBottom();
     },
     onTyping: (userId, userName, isTyping) => {
@@ -139,6 +143,15 @@ const Chat: React.FC = () => {
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Cleanup typing timeout on component unmount
+  useEffect(() => {
+    return () => {
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+    };
   }, []);
 
   // Check if locked chats should be unlocked

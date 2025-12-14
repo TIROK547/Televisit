@@ -148,6 +148,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     async def handle_chat_message(self, data):
         """Handle chat message"""
+        # Check if conversation allows sending messages
+        can_send = await self.can_send_message_check()
+        if not can_send:
+            await self.send(text_data=json.dumps({
+                'type': 'error',
+                'message': 'Cannot send messages to this conversation',
+                'error_code': 'CONVERSATION_LOCKED_OR_ENDED'
+            }))
+            return
+
         # Check message rate limit
         # Temporarily disabled to fix WebSocket hanging issues
         # is_allowed = await self.check_message_rate_limit()
@@ -291,6 +301,15 @@ class ChatConsumer(AsyncWebsocketConsumer):
             return False
 
     @database_sync_to_async
+    def can_send_message_check(self):
+        """Check if user can send messages to this conversation"""
+        try:
+            conversation = Conversation.objects.get(id=self.conversation_id)
+            return conversation.can_send_message()
+        except Conversation.DoesNotExist:
+            return False
+
+    @database_sync_to_async
     def create_message(self, content, message_type='text', attachment_url=None, attachment_name=None):
         """Create a new message in the database"""
         try:
@@ -351,8 +370,6 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 conversation_id=self.conversation_id,
                 user=self.user
             ).update(is_typing=False)
-        except TypingIndicator.DoesNotExist:
-            pass  # Expected case, no action needed
         except Exception as e:
             log_error(
                 'chat_consumer',

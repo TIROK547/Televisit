@@ -392,3 +392,208 @@ def appointment_stats(request):
         'completed': completed,
         'cancelled': cancelled
     })
+
+
+class SymptomSearchView(APIView):
+    """
+    Search for symptoms - autocomplete endpoint
+    """
+    permission_classes = [IsPatient]
+
+    def post(self, request):
+        query = request.data.get('query', '').strip()
+        limit = request.data.get('limit', 5)
+
+        if not query:
+            return Response({'symptoms': []})
+
+        if len(query) < 2:
+            return Response(
+                {'error': 'Query must be at least 2 characters'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            import requests
+            from django.conf import settings
+
+            # Call Disease AI symptom search
+            response = requests.post(
+                f"{settings.AI_DISEASE_SERVICE_URL}/search-symptoms",
+                json={'query': query, 'limit': limit},
+                timeout=5
+            )
+
+            if response.status_code != 200:
+                return Response(
+                    {'error': 'Symptom search service unavailable'},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
+                )
+
+            return Response(response.json(), status=status.HTTP_200_OK)
+
+        except requests.Timeout:
+            return Response(
+                {'error': 'Service timed out'},
+                status=status.HTTP_504_GATEWAY_TIMEOUT
+            )
+        except requests.RequestException as e:
+            return Response(
+                {'error': f'Service connection error: {str(e)}'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
+
+
+class AIDiseasePredictionView(APIView):
+    """
+    NEW: Disease prediction + Emergency Detection
+    Returns top 3 diseases with medical fields and emergency status
+    """
+    permission_classes = [IsPatient]
+
+    def post(self, request):
+        symptoms = request.data.get('symptoms', [])
+        patient_timezone = request.data.get('timezone', 'UTC')
+
+        if not symptoms or not isinstance(symptoms, list):
+            return Response(
+                {'error': 'Symptoms list is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if len(symptoms) == 0:
+            return Response(
+                {'error': 'At least one symptom is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            import requests
+            from django.conf import settings
+            from doctors.models import Category, DoctorProfile
+
+            # 1. Call Disease Prediction AI
+            disease_response = requests.post(
+                f"{settings.AI_DISEASE_SERVICE_URL}/predict",
+                json={'symptoms': symptoms},
+                timeout=10
+            )
+
+            if disease_response.status_code != 200:
+                return Response(
+                    {'error': 'Disease prediction service unavailable'},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
+                )
+
+            disease_data = disease_response.json()
+
+            # 2. Call Emergency AI (using symptoms text)
+            symptoms_text = ', '.join(symptoms)
+            emergency_response = requests.post(
+                f"{settings.AI_EMERGENCY_SERVICE_URL}/predict",
+                json={'symptoms': symptoms_text},
+                timeout=10
+            )
+
+            emergency_data = {}
+            is_emergency = False
+            emergency_confidence = 0.0
+
+            if emergency_response.status_code == 200:
+                emergency_data = emergency_response.json()
+                is_emergency = emergency_data.get('is_emergency', False)
+                emergency_confidence = emergency_data.get('accuracy', 0.0)
+
+            # Process top predictions
+            top_predictions = disease_data.get('top_predictions', [])
+            processed_predictions = []
+
+            # Check if any predicted disease is critical
+            disease_is_critical = any(pred.get('is_critical', False) for pred in top_predictions)
+
+            # Override emergency status if disease is critical
+            if disease_is_critical and not is_emergency:
+                is_emergency = True
+                emergency_confidence = 0.9  # High confidence from disease criticality
+
+            for pred in top_predictions:
+                field_slug = pred.get('field_slug')
+                field_confidence = pred.get('field_confidence', 50)
+
+                # Get matching category from database
+                try:
+                    category = Category.objects.get(slug=field_slug, is_active=True)
+
+                    # Get doctors count
+                    doctors_count = DoctorProfile.objects.filter(
+                        categories=category,
+                        is_accepting_patients=True,
+                        license_verified=True
+                    ).count()
+
+                    category_data = {
+                        'id': str(category.id),
+                        'name': category.name,
+                        'name_fa': category.name_fa,
+                        'slug': category.slug,
+                        'icon': category.icon,
+                        'doctors_count': doctors_count
+                    }
+                except Category.DoesNotExist:
+                    category_data = None
+
+                processed_predictions.append({
+                    'disease': pred.get('disease'),
+                    'confidence': pred.get('confidence'),
+                    'field_name': pred.get('field_name'),
+                    'field_slug': field_slug,
+                    'field_confidence': field_confidence,
+                    'is_critical': pred.get('is_critical', False),
+                    'category': category_data
+                })
+
+            # Determine urgency score
+            if is_emergency or disease_is_critical:
+                urgency_score = 5
+            elif processed_predictions and processed_predictions[0]['confidence'] >= 0.8:
+                urgency_score = 4
+            elif processed_predictions and processed_predictions[0]['confidence'] >= 0.6:
+                urgency_score = 3
+            else:
+                urgency_score = 2
+
+            response_data = {
+                'symptoms_analyzed': symptoms,
+                'top_predictions': processed_predictions,
+                'primary_recommendation': processed_predictions[0] if processed_predictions else None,
+                'emergency_assessment': {
+                    'is_emergency': is_emergency,
+                    'confidence': emergency_confidence,
+                    'urgency_score': urgency_score,
+                    'message': 'These symptoms may require urgent attention' if is_emergency else 'These symptoms do not appear to be an emergency',
+                    'reason': 'Critical disease detected' if disease_is_critical else 'Based on symptom analysis'
+                },
+                'recommendations': {
+                    'should_use_emergency_booking': is_emergency,
+                    'show_warning': is_emergency,
+                    'allow_regular_booking': True
+                }
+            }
+
+            return Response(response_data, status=status.HTTP_200_OK)
+
+        except requests.Timeout:
+            return Response(
+                {'error': 'AI service timed out. Please try again.'},
+                status=status.HTTP_504_GATEWAY_TIMEOUT
+            )
+        except requests.RequestException as e:
+            return Response(
+                {'error': f'AI service connection error: {str(e)}'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
+        except Exception as e:
+            return Response(
+                {'error': f'Unexpected error: {str(e)}'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )

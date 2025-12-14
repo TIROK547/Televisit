@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Calendar, Users, CheckCircle, Clock, TrendingUp, Plus,
   Search, AlertTriangle, Video, Heart, Activity, Menu, Bell,
-  Star, Award, DollarSign
+  Star, Award, DollarSign, Brain
 } from 'lucide-react';
 import api from '../services/api';
 import Sidebar from '../components/Sidebar';
@@ -327,7 +327,14 @@ const Dashboard: React.FC = () => {
                           : "Your schedule is clear"}
                       </p>
                       {user?.is_patient && (
-                        <div className="flex gap-3 justify-center">
+                        <div className="flex gap-3 justify-center flex-wrap">
+                          <button
+                            onClick={() => router.push('/ai-booking')}
+                            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-xl transition inline-flex items-center gap-2"
+                          >
+                            <Brain className="h-4 w-4" />
+                            AI Assistant
+                          </button>
                           <button
                             onClick={() => router.push('/doctors')}
                             className="bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-6 rounded-xl transition inline-flex items-center gap-2"
@@ -400,6 +407,13 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-3">
                   {user?.is_patient ? (
                     <>
+                      <button
+                        onClick={() => router.push('/ai-booking')}
+                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-xl transition flex items-center gap-3"
+                      >
+                        <Brain className="h-5 w-5" />
+                        AI Health Assistant
+                      </button>
                       <button
                         onClick={() => router.push('/doctors')}
                         className="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-4 rounded-xl transition flex items-center gap-3"

@@ -354,6 +354,12 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@televisit24.c
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
 
 # ============================================
+# AI SERVICES URLs
+# ============================================
+AI_DISEASE_SERVICE_URL = config('AI_DISEASE_SERVICE_URL', default='http://localhost:8001')  # New Disease Prediction AI
+AI_EMERGENCY_SERVICE_URL = config('AI_EMERGENCY_SERVICE_URL', default='http://localhost:8002')
+
+# ============================================
 # LOGGING
 # ============================================
 LOGGING = {

@@ -6,6 +6,7 @@ from rest_framework.exceptions import PermissionDenied
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.db import transaction
 from rest_framework.views import APIView
 import os
 from django.conf import settings
@@ -185,16 +186,17 @@ class ConversationViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # End the chat
-        conversation.end_chat(ended_by_user=user, diagnosis=diagnosis)
+        # End the chat and create system message atomically
+        with transaction.atomic():
+            conversation.end_chat(ended_by_user=user, diagnosis=diagnosis)
 
-        # Create system message about chat ending
-        system_message = Message.objects.create(
-            conversation=conversation,
-            sender=user,
-            content=f"🏁 **Chat Ended**\n\n**Diagnosis:**\n{diagnosis}\n\n_This consultation has been completed._",
-            message_type='system'
-        )
+            # Create system message about chat ending
+            system_message = Message.objects.create(
+                conversation=conversation,
+                sender=user,
+                content=f"🏁 **Chat Ended**\n\n**Diagnosis:**\n{diagnosis}\n\n_This consultation has been completed._",
+                message_type='system'
+            )
 
         # Broadcast chat ended status to WebSocket group
         channel_layer = get_channel_layer()
@@ -222,6 +224,9 @@ class ConversationViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def check_unlock(self, request, pk=None):
         """Check if chat should be unlocked based on appointment time"""
+        from channels.layers import get_channel_layer
+        from asgiref.sync import async_to_sync
+
         conversation = self.get_object()
 
         if conversation.status == 'locked' and conversation.is_unlocked():
@@ -233,6 +238,20 @@ class ConversationViewSet(viewsets.ModelViewSet):
                     sender=conversation.doctor,
                     content="🔓 **Chat Unlocked**\n\nThe appointment time has arrived. You can now start chatting.",
                     message_type='system'
+                )
+
+                # Broadcast conversation status change to WebSocket clients
+                channel_layer = get_channel_layer()
+                conversation_group_name = f'chat_{conversation.id}'
+
+                async_to_sync(channel_layer.group_send)(
+                    conversation_group_name,
+                    {
+                        'type': 'conversation_status_changed',
+                        'conversation_id': str(conversation.id),
+                        'status': conversation.status,
+                        'unlocked': True
+                    }
                 )
 
         serializer = self.get_serializer(conversation)
@@ -254,8 +273,13 @@ class UnreadCountView(APIView):
         else:
             return Response({'unread_count': 0})
 
-        # Sum up unread counts from all conversations
-        total_unread = sum(conv.get_unread_count(user) for conv in conversations)
+        # Use aggregated query to count unread messages across all conversations
+        # This prevents N+1 queries
+        total_unread = Message.objects.filter(
+            conversation__in=conversations,
+            is_read=False,
+            is_deleted=False
+        ).exclude(sender=user).count()
 
         return Response({'unread_count': total_unread})
 

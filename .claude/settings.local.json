@@ -33,7 +33,17 @@
       "Bash(DJANGO_SETTINGS_MODULE=televisitBackend.settings python:*)",
       "Bash(kill:*)",
       "Bash(git checkout:*)",
-      "Bash(ssh:*)"
+      "Bash(ssh:*)",
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)",
+      "Bash(tee:*)",
+      "Bash(xargs kill -9)",
+      "Bash(nvidia-smi:*)",
+      "Bash(top:*)",
+      "Bash(daphne:*)",
+      "Bash(rm:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

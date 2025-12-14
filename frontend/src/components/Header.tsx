@@ -6,7 +6,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import {
   Heart, User, LogIn, UserPlus, Settings, Bell,
   AlertCircle, LogOut, ChevronDown, Home, Stethoscope,
-  Calendar, MessageSquare
+  Calendar, MessageSquare, Brain
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -66,6 +66,15 @@ const Header: React.FC = () => {
                   <Home className="h-4 w-4" />
                   <span>{t('common.home')}</span>
                 </Link>
+                {user && !user.is_doctor && (
+                  <Link
+                    href="/ai-booking"
+                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 rounded-xl font-semibold transition-all"
+                  >
+                    <Brain className="h-4 w-4" />
+                    <span>AI Assistant</span>
+                  </Link>
+                )}
                 <Link
                   href="/doctors"
                   className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-xl font-semibold transition-all"

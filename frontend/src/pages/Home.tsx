@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Heart, Video, Clock, Shield, Star,
   CheckCircle, Zap, Award, TrendingUp,
-  ArrowRight, Play, Sparkles, Users as UsersIcon
+  ArrowRight, Play, Sparkles, Users as UsersIcon, Brain
 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -94,14 +94,21 @@ const Home: React.FC = () => {
                 {t('home.hero.subtitle')}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12 flex-wrap">
+                <Link
+                  href="/ai-booking"
+                  className="group bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center"
+                >
+                  <Brain className="h-5 w-5 mr-2" />
+                  AI Health Assistant
+                  <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition" />
+                </Link>
                 <Link
                   href="/doctors"
                   className="group bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center"
                 >
                   <Video className="h-5 w-5 mr-2" />
                   {t('home.hero.cta')}
-                  <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition" />
                 </Link>
                 <Link
                   href="/emergency"
