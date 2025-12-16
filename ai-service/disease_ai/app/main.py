@@ -1,11 +1,11 @@
 """
-FastAPI Disease Prediction Service
-Replaces the old triage AI service
+FastAPI Disease Prediction Service with Medical Safety
+Version 3.0.0 - Production-Safe Medical AI
 """
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Optional, Dict
 import torch
 import torch.nn as nn
 import json
@@ -13,7 +13,13 @@ import pickle
 import numpy as np
 from pathlib import Path
 
-app = FastAPI(title="Disease Prediction AI", version="2.0.0")
+from .triage_engine import (
+    TriageEngine,
+    SeverityLevel,
+    LikelihoodLevel
+)
+
+app = FastAPI(title="Disease Prediction AI", version="3.0.0")
 
 # Add CORS middleware
 app.add_middleware(
@@ -24,13 +30,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Global variables for model and data
+# Global variables
 model = None
 label_encoder = None
 symptoms_list = None
 disease_field_mapping = None
 critical_diseases_set = None
 device = None
+triage_engine = None
 
 
 class DiseaseClassifier(nn.Module):
@@ -78,9 +85,13 @@ class DiseaseClassifier(nn.Module):
 
 def load_model_and_data():
     """Load trained model and supporting data"""
-    global model, label_encoder, symptoms_list, disease_field_mapping, critical_diseases_set, device
+    global model, label_encoder, symptoms_list, disease_field_mapping, critical_diseases_set, device, triage_engine
 
-    print("🚀 Loading Disease Prediction AI...")
+    print("🚀 Loading Disease Prediction AI v3.0...")
+
+    # Initialize triage engine
+    triage_engine = TriageEngine()
+    print("   ✓ Triage engine initialized")
 
     # Set device
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -126,7 +137,7 @@ def load_model_and_data():
     model.eval()
     print(f"   ✓ Loaded trained model")
 
-    print("✅ Disease Prediction AI ready!")
+    print("✅ Disease Prediction AI ready with safety gates!")
 
 
 @app.on_event("startup")
@@ -145,22 +156,44 @@ class SymptomSearchResponse(BaseModel):
     symptoms: List[str]
 
 
-class DiseasePredictionRequest(BaseModel):
-    symptoms: List[str]  # List of selected symptom names
+class TriageRequest(BaseModel):
+    symptoms: List[str]
+    age: Optional[int] = None
+    duration: Optional[str] = None
+    context: Optional[Dict[str, str]] = None  # Additional context
 
 
-class DiseasePrediction(BaseModel):
-    disease: str
-    confidence: float
+class ConditionAssessment(BaseModel):
+    """Individual condition assessment"""
+    condition: str
+    likelihood: str  # "very_low", "low", "moderate", "high", "very_high"
+    likelihood_label: str  # Human-readable
+    reasoning: str
     field_slug: str
     field_name: str
-    field_confidence: int
-    is_critical: bool
+    severity: str  # "self_care", "monitor", "urgent"
+    requires_emergency_symptoms: bool
+    missing_criteria: Optional[str] = None
 
 
-class DiseasePredictionResponse(BaseModel):
-    top_predictions: List[DiseasePrediction]
+class TriageResponse(BaseModel):
+    """Safe triage response with follow-up questions"""
+    # Emergency screening
+    has_emergency_red_flags: bool
+    emergency_red_flags: List[str]
+
+    # Follow-up questions
+    needs_more_info: bool
+    followup_questions: List[str]
+
+    # Assessment
+    possible_conditions: List[ConditionAssessment]
+    severity_level: str  # Overall severity
+    recommendation: str  # User-facing guidance
+
+    # Metadata
     symptoms_analyzed: List[str]
+    confidence_note: str
 
 
 # API Endpoints
@@ -169,8 +202,9 @@ def root():
     """Health check"""
     return {
         "service": "Disease Prediction AI",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "status": "running",
+        "safety_features": "enabled",
         "model_loaded": model is not None
     }
 
@@ -201,18 +235,26 @@ def search_symptoms(request: SymptomSearchRequest):
     return SymptomSearchResponse(symptoms=results)
 
 
-@app.post("/predict", response_model=DiseasePredictionResponse)
-def predict_disease(request: DiseasePredictionRequest):
+@app.post("/triage", response_model=TriageResponse)
+def triage_assessment(request: TriageRequest):
     """
-    Predict top 3 diseases based on selected symptoms
+    Safe triage with emergency screening and follow-up questions
     """
-    if model is None or label_encoder is None:
+    if model is None or label_encoder is None or triage_engine is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
 
     if not request.symptoms:
         raise HTTPException(status_code=400, detail="No symptoms provided")
 
-    # Create symptom vector
+    symptoms_set = set(request.symptoms)
+
+    # STEP 1: Emergency Red Flag Screening
+    has_red_flags, red_flags = triage_engine.check_emergency_red_flags(symptoms_set)
+
+    # STEP 2: Check if follow-up questions needed
+    needs_followup, followup_questions = triage_engine.should_ask_followup(symptoms_set)
+
+    # STEP 3: Get AI predictions (but filter them)
     symptom_vector = np.zeros(len(symptoms_list), dtype=np.float32)
 
     for symptom in request.symptoms:
@@ -220,7 +262,6 @@ def predict_disease(request: DiseasePredictionRequest):
             symptom_idx = symptoms_list.index(symptom)
             symptom_vector[symptom_idx] = 1.0
         except ValueError:
-            # Symptom not in list, ignore
             pass
 
     if symptom_vector.sum() == 0:
@@ -232,23 +273,51 @@ def predict_disease(request: DiseasePredictionRequest):
         outputs = model(input_tensor)
         probabilities = torch.softmax(outputs, dim=1).cpu().numpy()[0]
 
-    # Get top 3 predictions
-    top_indices = np.argsort(probabilities)[-3:][::-1]
-    top_predictions = []
+    # Get top 5 candidates (we'll filter them)
+    top_indices = np.argsort(probabilities)[-5:][::-1]
+
+    assessments = []
+    max_severity = SeverityLevel.SELF_CARE
 
     for idx in top_indices:
         disease = str(label_encoder.classes_[idx])
         confidence = float(probabilities[idx])
 
-        # Get field mapping
+        # Get disease info
         disease_info = disease_field_mapping.get(disease, {})
         field_slug = disease_info.get('field_slug', 'general-medicine')
-        field_confidence = disease_info.get('confidence', 50)
-
-        # Check if critical
         is_critical = disease.lower() in critical_diseases_set
 
-        # Map field slug to field name
+        # STEP 4: Apply safety gate
+        gate_result = triage_engine.check_disease_gate(disease, symptoms_set)
+
+        # Skip conditions that don't meet criteria (unless confidence is very high)
+        if not gate_result['allowed'] and confidence < 0.15:
+            continue
+
+        # STEP 5: Calculate evidence-based likelihood
+        likelihood = triage_engine.calculate_likelihood(
+            confidence,
+            gate_result['allowed'],
+            len(request.symptoms)
+        )
+
+        # STEP 6: Classify severity
+        severity = triage_engine.classify_severity(
+            disease, confidence, symptoms_set, is_critical
+        )
+
+        # Track highest severity
+        severity_order = [SeverityLevel.SELF_CARE, SeverityLevel.MONITOR, SeverityLevel.URGENT]
+        if severity_order.index(severity) > severity_order.index(max_severity):
+            max_severity = severity
+
+        # STEP 7: Generate clinical reasoning
+        reasoning = triage_engine.generate_reasoning(
+            disease, symptoms_set, likelihood, severity, gate_result
+        )
+
+        # Field name mapping
         field_names = {
             'cardiology': 'Cardiology',
             'dermatology': 'Dermatology',
@@ -272,21 +341,62 @@ def predict_disease(request: DiseasePredictionRequest):
             'general-medicine': 'General Medicine'
         }
 
-        field_name = field_names.get(field_slug, 'General Medicine')
+        likelihood_labels = {
+            LikelihoodLevel.VERY_LOW: "Very Unlikely",
+            LikelihoodLevel.LOW: "Unlikely",
+            LikelihoodLevel.MODERATE: "Possible",
+            LikelihoodLevel.HIGH: "Likely",
+            LikelihoodLevel.VERY_HIGH: "Very Likely"
+        }
 
-        top_predictions.append(DiseasePrediction(
-            disease=disease,
-            confidence=confidence,
+        assessments.append(ConditionAssessment(
+            condition=disease,
+            likelihood=likelihood.value,
+            likelihood_label=likelihood_labels[likelihood],
+            reasoning=reasoning,
             field_slug=field_slug,
-            field_name=field_name,
-            field_confidence=field_confidence,
-            is_critical=is_critical
+            field_name=field_names.get(field_slug, 'General Medicine'),
+            severity=severity.value,
+            requires_emergency_symptoms=not gate_result['allowed'],
+            missing_criteria=gate_result.get('missing_criteria')
         ))
 
-    return DiseasePredictionResponse(
-        top_predictions=top_predictions,
-        symptoms_analyzed=request.symptoms
+        # Limit to top 3 shown conditions
+        if len(assessments) >= 3:
+            break
+
+    # STEP 8: Generate overall recommendation
+    recommendation = triage_engine.format_severity_message(
+        max_severity,
+        needs_followup
     )
+
+    # Confidence disclaimer
+    confidence_note = "This assessment is for guidance only and is not a medical diagnosis. "
+    if len(request.symptoms) <= 2:
+        confidence_note += "With limited symptoms, additional information would improve accuracy. "
+    confidence_note += "Always consult a healthcare provider for medical advice."
+
+    return TriageResponse(
+        has_emergency_red_flags=has_red_flags,
+        emergency_red_flags=red_flags,
+        needs_more_info=needs_followup,
+        followup_questions=followup_questions,
+        possible_conditions=assessments,
+        severity_level=max_severity.value,
+        recommendation=recommendation,
+        symptoms_analyzed=request.symptoms,
+        confidence_note=confidence_note
+    )
+
+
+# Legacy endpoint (for backwards compatibility)
+@app.post("/predict")
+def predict_legacy(request: TriageRequest):
+    """
+    Legacy prediction endpoint - redirects to triage
+    """
+    return triage_assessment(request)
 
 
 if __name__ == "__main__":

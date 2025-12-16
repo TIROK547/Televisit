@@ -43,7 +43,15 @@
       "Bash(daphne:*)",
       "Bash(rm:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(tar:*)",
+      "Bash(ai-service/disease_ai/ )",
+      "Bash(ai-service/is_emergency_ai/app/ )",
+      "Bash(ai-service/is_emergency_ai/README.md )",
+      "Bash(ai-service/is_emergency_ai/requirements.txt )",
+      "Bash(ai-service/data/ )",
+      "Bash(ai-service/README.md )",
+      "Bash(scp:*)"
     ],
     "deny": [],
     "ask": []

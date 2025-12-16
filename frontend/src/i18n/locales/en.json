@@ -80,7 +80,7 @@
   },
   "home": {
     "hero": {
-      "trusted": "Trusted by 50,000+ patients",
+      "trusted": "Trusted by 40,000+ patients",
       "title": "Healthcare",
       "titleHighlight": "Made Simple",
       "subtitle": "Connect with top-rated doctors instantly. Get expert medical care from the comfort of your home with our AI-powered platform.",
@@ -88,7 +88,7 @@
       "emergency": "Emergency Care",
       "nextAvailable": "Next available",
       "in15Min": "In 15 minutes",
-      "doctorsOnline": "500+ Doctors",
+      "doctorsOnline": "8000+ Doctors",
       "onlineNow": "Online now"
     },
     "features": {

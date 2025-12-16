@@ -116,21 +116,21 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <Mail className="h-5 w-5 text-primary-400 flex-shrink-0 mt-0.5" />
-                <a href="mailto:support@televisit24.com" className="text-sm hover:text-primary-400 transition-colors">
-                  support@televisit24.com
+                <a href="mailto:support@televisit.me" className="text-sm hover:text-primary-400 transition-colors">
+                  support@televisit.me
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="h-5 w-5 text-primary-400 flex-shrink-0 mt-0.5" />
-                <a href="tel:+1234567890" className="text-sm hover:text-primary-400 transition-colors">
-                  +1 (234) 567-890
+                <a href="tel:+989124984728" className="text-sm hover:text-primary-400 transition-colors">
+                  +98 912 4984 728
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 text-primary-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
-                  123 Healthcare Ave,<br />
-                  Medical City, MC 12345
+                Unit 6, No. 273, Intersection of Motahari St. and Sohrevardi St., Tehran, Iran <br />
+                Postal Code: 1567713117
                 </span>
               </li>
             </ul>

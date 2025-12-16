@@ -597,3 +597,96 @@ class AIDiseasePredictionView(APIView):
                 {'error': f'Unexpected error: {str(e)}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+
+
+class AITriageView(APIView):
+    """
+    NEW v3.0: Safe AI Triage with Follow-up Questions
+    Returns conditions with likelihood categories, follow-up questions, and emergency screening
+    """
+    permission_classes = [IsPatient]
+
+    def post(self, request):
+        symptoms = request.data.get('symptoms', [])
+        age = request.data.get('age')
+        duration = request.data.get('duration')
+        context = request.data.get('context', {})
+
+        if not symptoms or not isinstance(symptoms, list):
+            return Response(
+                {'error': 'Symptoms list is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if len(symptoms) == 0:
+            return Response(
+                {'error': 'At least one symptom is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            import requests
+            from django.conf import settings
+            from doctors.models import Category, DoctorProfile
+
+            # Call Disease AI triage endpoint
+            triage_response = requests.post(
+                f"{settings.AI_DISEASE_SERVICE_URL}/triage",
+                json={
+                    'symptoms': symptoms,
+                    'age': age,
+                    'duration': duration,
+                    'context': context
+                },
+                timeout=10
+            )
+
+            if triage_response.status_code != 200:
+                return Response(
+                    {'error': 'AI triage service unavailable'},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
+                )
+
+            triage_data = triage_response.json()
+
+            # Enrich conditions with category information
+            for condition in triage_data.get('possible_conditions', []):
+                field_slug = condition.get('field_slug')
+
+                try:
+                    category = Category.objects.get(slug=field_slug, is_active=True)
+
+                    doctors_count = DoctorProfile.objects.filter(
+                        categories=category,
+                        is_accepting_patients=True,
+                        license_verified=True
+                    ).count()
+
+                    condition['category'] = {
+                        'id': str(category.id),
+                        'name': category.name,
+                        'name_fa': category.name_fa,
+                        'slug': category.slug,
+                        'icon': category.icon,
+                        'doctors_count': doctors_count
+                    }
+                except Category.DoesNotExist:
+                    condition['category'] = None
+
+            return Response(triage_data, status=status.HTTP_200_OK)
+
+        except requests.Timeout:
+            return Response(
+                {'error': 'AI service timed out. Please try again.'},
+                status=status.HTTP_504_GATEWAY_TIMEOUT
+            )
+        except requests.RequestException as e:
+            return Response(
+                {'error': f'AI service connection error: {str(e)}'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
+        except Exception as e:
+            return Response(
+                {'error': f'Unexpected error: {str(e)}'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
