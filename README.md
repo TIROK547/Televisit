@@ -325,6 +325,3 @@ Before going live in production:
 3. See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions
 4. Review feature documentation in `docs/` directory
 
-## License
-
-[Add your license here]
