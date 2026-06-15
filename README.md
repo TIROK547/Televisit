@@ -328,7 +328,3 @@ Before going live in production:
 ## License
 
 [Add your license here]
-
-## Contributors
-
-[Add contributors here]
