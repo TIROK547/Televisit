@@ -472,7 +472,9 @@ class FileUploadView(APIView):
 
         ext = os.path.splitext(file_obj.name)[1].lower()
 
-        mime_type, encoding = mimetypes.guess_type(file_obj.name)
+        mime_type, _ = mimetypes.guess_type(file_obj.name)
+        if ext == '.webm' and file_obj.content_type == 'audio/webm':
+            mime_type = 'audio/webm'
 
         if not mime_type:
             return Response({'error': 'could not detect file type'}, status=status.HTTP_400_BAD_REQUEST)

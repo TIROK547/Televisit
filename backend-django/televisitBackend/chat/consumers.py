@@ -305,7 +305,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         """Check if user can send messages to this conversation"""
         try:
             conversation = Conversation.objects.get(id=self.conversation_id)
-            return conversation.can_send_message()
+            return conversation.can_send_message(self.user)
         except Conversation.DoesNotExist:
             return False
 

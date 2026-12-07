@@ -505,7 +505,7 @@ const Chat: React.FC = () => {
           // Create file from blob
           const audioFile = new File(
             [audioBlob],
-            `voice-${Date.now()}.${mimeType.includes('webm') ? 'webm' : 'mp4'}`,
+            `voice-${Date.now()}.${mimeType.includes('webm') ? 'webm' : 'm4a'}`,
             { type: mimeType }
           );
 
